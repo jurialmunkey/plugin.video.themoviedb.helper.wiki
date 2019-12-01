@@ -102,3 +102,9 @@ Types: `person`
 `plugin://plugin.video.themoviedb.helper?info=collection&amp;type=movie&amp;query=$INFO[ListItem.Set]`
 
 Types: `movie`  
+
+#### Search  
+Provides a list of items with titles matching the search query.  
+`plugin://plugin.video.themoviedb.helper?info=search&amp;type=movie&amp;query=$INFO[ListItem.Label]`  
+
+Types: `movie` `tv` `person`
