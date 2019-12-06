@@ -1,7 +1,16 @@
 ## Detailed Item  
 `plugin://plugin.video.themoviedb.helper/?info=details&amp;type=movie&amp;query=$INFO[ListItem.Title]`  
 
-Provides additional details about the current item. 
+Provides additional details about a specific item.
+Require `&amp;type=` parameter to be specified. Type can be `movie` `tv` or `person`
+
+An additional parameter is required to specify the item that the list will be based upon:  
+`&amp;query=$INFO[ListItem.Title]`  
+`&amp;imdb_id=$INFO[ListItem.IMDBNumber]`  
+`&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]`  
+
+Skinners can also specify the optional `&amp;year=` parameter to get more precise results when using `&amp;query=`. However, it is recommended to use tmdb_id or IMDBNumber where possible.
+
 
 **InfoLabels**  
 `ListItem.Title`  
