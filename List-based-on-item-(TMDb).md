@@ -24,9 +24,7 @@ Must specify either query, imdb_id, or tmdb_id. Use year param with query for mo
 | Fanart | `plugin://plugin.video.themoviedb.helper?info=fanart&amp;type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]` | `movie` `tv` |
 | Seasons | `plugin://plugin.video.themoviedb.helper?info=seasons&amp;type=tv&amp;query=$INFO[ListItem.TvShowTitle]` | `tv` |
 | Episodes in Season | `plugin://plugin.video.themoviedb.helper?info=episodes&amp;type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;season=2` | `tv` |
-Requires: `&amp;season=`  
 | Episode Cast | `plugin://plugin.video.themoviedb.helper?info=episode_cast&amp;type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;season=2&amp;episode=1` | `tv` |
-Requires: `&amp;season=` `&amp;episode=`  
 | Episode Thumbs | `plugin://plugin.video.themoviedb.helper?info=episode_thumbs&amp;type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;season=2&amp;episode=1` | `tv` |
 Requires: `&amp;season=` `&amp;episode=`  
 | Movies an Actor is Cast in | `plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp;query=$INFO[ListItem.Label]` | `person` |
