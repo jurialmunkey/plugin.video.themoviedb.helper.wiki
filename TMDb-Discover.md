@@ -1,10 +1,14 @@
-## Discover  
-| `plugin://plugin.video.themoviedb.helper?info=discover&amp;type=movie&amp;with_cast=$INFO[ListItem.Label]` | Types: `movie` `tv` |
+## Discover
+
+| Example | `plugin://plugin.video.themoviedb.helper?info=discover&amp;type=movie&amp;with_cast=$INFO[ListItem.Label]` |
+| :--- | :--- |
 
 ## Optional parameters
 Discover allows for complex searches using the following parameters
+
 | Param | Description |
 | :--- | :--- |
+| `&amp;type=` | Type of item. Required! Must be `movie` or `tv` |
 | `&amp;with_cast=` | Includes items that have one of the specified people as a cast member |
 | `&amp;with_crew=` | Includes items that have one of the specified people as a crew member |
 | `&amp;with_people=` | Includes items that have one of the specified people as a cast or crew member |
