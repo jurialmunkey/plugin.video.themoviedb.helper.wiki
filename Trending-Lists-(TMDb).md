@@ -1,5 +1,5 @@
 ## Default Lists  
-These lists are based upon trends such as recent releases or popularity. Only a type param is required.
+These lists are taken from TMDb and are based upon trends such as recent releases or popularity. Only a type param is required.
 
 | Name | Path | Types |
 | :--- | :--- | :--- |
