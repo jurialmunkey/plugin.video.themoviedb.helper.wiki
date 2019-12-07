@@ -19,3 +19,9 @@ Discover allows for complex searches using the following parameters
 | `&amp;with_separator=OR`  | By default, if multiple values separated by a slash "/" are passed as params, discover will only return items matching ALL those values. To instead return items matching ANY of those values, change with_separator to OR |
 | `&amp;with_separator=AND`  | Default behaviour |
 | `&amp;with_separator=NONE`  | Only match with the first value in list of separated values |
+
+## Optional Exclusion and Filter Parameters
+| Param | Description |
+| :--- | :--- |
+| `&amp;filter_key=KEY&amp;filter_value=VALUE` | Only include items that have the specified key that matches the specified value. |
+| `&amp;exclude_key=KEY&amp;exclude_value=VALUE` | Exclude all items that have the specified key that matches the specified value. |
