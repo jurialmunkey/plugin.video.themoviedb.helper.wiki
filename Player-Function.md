@@ -45,6 +45,7 @@ Curly brace {keys} are used to format the url with the appropriate info.
 | {thumbnail} | `thumb image` |
 | {poster} | `poster image` |
 | {fanart} | `fanart image` |
+| {title} | `episode title` |
 | {epid} | `tvdb episode id` |
 | {epimdb} | `imdb episode id` |
 | {eptmdb} | `tmdb episode id` |
