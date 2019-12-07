@@ -101,7 +101,7 @@ Provides the following infolabels
 | ListItem.Property(imdb_votes) | Number of votes on IMDb (OMDb) |
 | ListItem.Property(rottentomatoes_rating) | Rotten Tomatoes Rating (OMDb) |
 | ListItem.Property(rottentomatoes_image) | Rotten Tomatoes Rotten/Fresh Image Boolean (OMDb) |
-| ListItem.Property(rottentomatoes_reviewtotal) | Rotten Tomatoes Number of Reviews (OMDb) |
+| ListItem.Property(rottentomatoes_reviewstotal) | Rotten Tomatoes Number of Reviews (OMDb) |
 | ListItem.Property(rottentomatoes_reviewsfresh) | Rotten Tomatoes Number of Fresh Reviews (OMDb) |
 | ListItem.Property(rottentomatoes_reviewsrotten) | Rotten Tomatoes Number of Rotten Reviews (OMDb) |
 | ListItem.Property(rottentomatoes_consensus) | Rotten Tomatoes Critics' Consensus (OMDb) |
