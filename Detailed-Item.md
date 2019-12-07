@@ -77,11 +77,11 @@ Provides the following infolabels
 | ListItem.Property(creator.X.name) | Name of creator at number X |
 | ListItem.Property(creator.X.tmdb_id) | TMDb ID of creator at number X |
 | ListItem.Property(genre.X.name) | Name of genre at number X |
-| ListItem.Property(genre.X.name) | TMDb ID of genre at number X |
+| ListItem.Property(genre.X.tmdb_id) | TMDb ID of genre at number X |
 | ListItem.Property(studio.X.name) | Name of studio at number X |
-| ListItem.Property(studio.X.name) | TMDb ID of studio at number X |
+| ListItem.Property(studio.X.tmdb_id) | TMDb ID of studio at number X |
 | ListItem.Property(country.X.name) | Name of country at number X |
-| ListItem.Property(country.X.name) | TMDb ID of country at number X |
+| ListItem.Property(country.X.tmdb_id) | TMDb ID of country at number X |
 | ListItem.Property(language.X.name) | Name of language at number X |
 | ListItem.Property(language.X.iso) | ISO code of language at number X |
 | ListItem.Property(known_for) | Titles person is known for |
