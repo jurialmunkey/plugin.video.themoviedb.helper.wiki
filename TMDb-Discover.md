@@ -3,7 +3,7 @@
 | Example | `plugin://plugin.video.themoviedb.helper?info=discover&amp;type=movie&amp;with_cast=$INFO[ListItem.Label]` |
 | :--- | :--- |
 
-## Optional parameters
+## Available parameters
 Discover allows for complex searches using the following parameters
 
 | Param | Description |
