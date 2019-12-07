@@ -7,7 +7,7 @@ Some lists require a user to authenticate their Trakt account
 | History | `plugin://plugin.video.themoviedb.helper?info=trakt_history&amp;type=movie` | `movie` `tv`  |
 | Most Watched| `plugin://plugin.video.themoviedb.helper?info=trakt_mostwatched&amp;type=movie` | `movie` `tv`  |
 | In-Progress  | `plugin://plugin.video.themoviedb.helper?info=trakt_inprogress&amp;type=tv` | `tv`  |
-| Recommendations  | `plugin://plugin.video.themoviedb.helper?info=trakt_recommendations&amp;type=movie` | `movie` `tv`  |
+| Recommended | `plugin://plugin.video.themoviedb.helper?info=trakt_recommendations&amp;type=movie` | `movie` `tv`  |
 | Your Shows Airing This Week  | `plugin://plugin.video.themoviedb.helper?info=trakt_myairing&amp;type=tv` | `tv`  |
 | Trending  | `plugin://plugin.video.themoviedb.helper?info=trakt_trending&amp;type=movie` | `movie` `tv`  |
 | Popular (Across all Users)  | `plugin://plugin.video.themoviedb.helper?info=trakt_popular&amp;type=movie` | `movie` `tv`  |
