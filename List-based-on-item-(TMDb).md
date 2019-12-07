@@ -12,6 +12,8 @@ TMDbHelper provides several ways to get TMDb lists related to another item. All 
 Must specify either query, imdb_id, or tmdb_id. Use year param with query for more precise results.
 
 
+## Available Lists
+
 | Name | Path | Types |
 | :--- | :--- | :--- |
 | Recommend | `plugin://plugin.video.themoviedb.helper?info=recommendations&amp;type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]` | `movie` `tv` |
