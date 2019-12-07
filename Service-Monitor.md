@@ -9,6 +9,14 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
 
 
+## Check if Service Monitor is updating
+
+| Command | Description |
+| :--- | :--- |
+| !String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor is updating |
+| String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor finished updating |
+
+
 ## Properties returned
 
 TMDbHelper Service Monitor returns the properties of the detailed item as a home window property.
