@@ -14,7 +14,6 @@ Must specify either query, imdb_id, or tmdb_id. Use year param with query for mo
 
 | Name | Path | Types |
 | :--- | :--- | :--- |
-
 | Recommendations | `plugin://plugin.video.themoviedb.helper?info=recommendations&amp;type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]` | `movie` `tv` |
 | Similar | `plugin://plugin.video.themoviedb.helper?info=similar&amp;type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]` | `movie` `tv` |
 | Cast | `plugin://plugin.video.themoviedb.helper?info=cast&amp;type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]` | `movie` `tv` |
