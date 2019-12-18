@@ -17,8 +17,8 @@ For an example player, see the default [Netflix Player](https://github.com/juria
 | plugin | plugin ID which is used to check if addon is installed.  |
 | search_movie | movie plugin url passed to `ActivateWindow(videos, url, return)` |
 | search_episode | episode plugin url passed to `ActivateWindow(videos, url, return)` |
-| play_movie | movie plugin url passed to `PlayMedia(url)` |
-| play_episode | episode plugin url passed to `PlayMedia(url)` |
+| play_movie | movie plugin url passed to `RunPlugin(url)` |
+| play_episode | episode plugin url passed to `RunPlugin(url)` |
 
 Use play_movie/episode if the url will directly play the item (will display as "Play with NAME").
 Use search_movie/episode if the url will open a search folder of items (will display as "Search NAME").
