@@ -80,6 +80,7 @@ Provides the following infolabels
 | ListItem.Property(genre.X.tmdb_id) | TMDb ID of genre at number X |
 | ListItem.Property(studio.X.name) | Name of studio at number X |
 | ListItem.Property(studio.X.tmdb_id) | TMDb ID of studio at number X |
+| ListItem.Property(studio.X.icon) | Logo of studio at number X |
 | ListItem.Property(country.X.name) | Name of country at number X |
 | ListItem.Property(country.X.tmdb_id) | TMDb ID of country at number X |
 | ListItem.Property(language.X.name) | Name of language at number X |
