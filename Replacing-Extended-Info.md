@@ -4,15 +4,15 @@ With some custom window tricks, it is possible to use TMDbHelper to replace Exte
 
 The basic implementation is as follows
 
-### Onclick Action for TMDbHelper Lists
-```
+#### Onclick Action for TMDbHelper Lists
+`
 <onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_id=1150,prevent_del)</onclick>
-```
+`
 This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and then calls `ActivateWindow(1150)`. You can change the call_id to any custom window ID that you wish to use.
 
 
 
-### Custom Window 1150
+#### Custom Window 1150
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window" id="1150">
@@ -26,7 +26,7 @@ This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path
 ```
 This window calls custom window 1140. The main purpose of this window is to first unload 1140 from memory, forcing it to be reloaded when it is called. Again, you can use any custom window ID that you wish.
 
-### Custom Window 1140
+#### Custom Window 1140
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window" id="1140">
@@ -51,10 +51,8 @@ This window has a hidden list with TMDbHelper.Path.Current as added by our oncli
 
 
 
-### DialogVideoInfo
-```
-<onunload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">RunScript(plugin.video.themoviedb.helper,del_path,call_id=1150)</onunload>
-```
+#### DialogVideoInfo
+`<onunload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">RunScript(plugin.video.themoviedb.helper,del_path,call_id=1150)</onunload>`
 Finally, in DialogVideoInfo you need an onunload condition to clear the path on back. This action deletes the path in TMDbHelper.Path.Current and replaces it with the previous path held in the path history.
 
 
