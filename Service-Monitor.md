@@ -9,6 +9,7 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
 | !String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor is updating |
 | String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor finished updating |
+| SetProperty(TMDbHelper.WidgetContainer,WIDGET_ID,Home) | Specify a widget container ID to load info for. Note that the service monitor works automatically for dialogvideoinfo without a container ID specified. |
 
 
 ## Properties returned
