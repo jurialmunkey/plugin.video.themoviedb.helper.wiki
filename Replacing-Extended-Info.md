@@ -60,3 +60,7 @@ Finally, in DialogVideoInfo you need an onunload condition to clear the path on 
 
 ### Additional Person Info Page
 If you wish to add paths for people, you will need to create a fake person information dialog. Look at the implementation in Arctic Zephyr 2 for ideas: https://github.com/jurialmunkey/skin.arctic.zephyr.2/blob/master/1080i/Custom_1136_TMDB_Info.xml
+
+
+### Additional Script Functions
+See the [Script Functions Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Script-Functions) for more details on the script functions.
