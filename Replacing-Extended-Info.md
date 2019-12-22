@@ -58,9 +58,9 @@ This window has a hidden list with TMDbHelper.Path.Current as added by our oncli
 Finally, in DialogVideoInfo you need an onunload condition to clear the path on back. This action deletes the path in TMDbHelper.Path.Current and replaces it with the previous path held in the path history.
 
 
-### Additional Person Info Page
+#### Additional Person Info Page
 If you wish to add paths for people, you will need to create a fake person information dialog. Look at the implementation in Arctic Zephyr 2 for ideas: https://github.com/jurialmunkey/skin.arctic.zephyr.2/blob/master/1080i/Custom_1136_TMDB_Info.xml
 
 
-### Additional Script Functions
+#### Additional Script Functions
 See the [Script Functions Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Script-Functions) for more details on the script functions.
