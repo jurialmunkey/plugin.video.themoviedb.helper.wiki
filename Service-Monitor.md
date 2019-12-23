@@ -105,6 +105,8 @@ Replace "PROPERTY" with the property name from the table below
 | Metacritic_Rating | Metacritic rating (OMDb) |
 | IMDb_Rating | IMDb average rating (OMDb) |
 | IMDb_Votes | Number of votes on IMDb (OMDb) |
+| Trakt_Rating | Trakt average rating (Trakt) |
+| Trakt_Votes | Number of votes on Trakt (Trakt) |
 | RottenTomatoes_Rating | Rotten Tomatoes Rating (OMDb) |
 | RottenTomatoes_Image | Rotten Tomatoes Rotten/Fresh Image Boolean (OMDb) |
 | RottenTomatoes_ReviewsTotal | Rotten Tomatoes Number of Reviews (OMDb) |
