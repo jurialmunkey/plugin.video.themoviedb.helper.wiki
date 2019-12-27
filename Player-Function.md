@@ -63,3 +63,41 @@ These special suffixes will replaces spaces in the value of a key with a special
 | {KEY_-} | replaces spaces with `-` |
 | {KEY_escaped} | replaces spaces with `%2520` |
 | {KEY_escaped+} | replaces spaces with `%252B` |
+
+
+## Additional Steps
+Some plugins do not expose a playable plugin path directly. Instead it is necessary to "step" through the plugin to reach a playable path. Steps are defined by placing actions within a list using square brackets `[]`. Actions are separated by a comma. Actions are defined by curly brace key/value dictionary pairs.
+
+See the netflix player for example:
+```
+{
+    "name"              : "Netflix",
+    "plugin"            : "plugin.video.netflix",
+    "play_movie"        : [
+                            "plugin://plugin.video.netflix/directory/search/search/{title}/",
+                            {"title": "{title}", "year": "{year}"}
+                          ],
+    "play_episode"      : [
+                            "plugin://plugin.video.netflix/directory/search/search/{showname}/",
+                            {"title": "{showname}"},
+                            {"position": "{season}"},
+                            {"season": "{season}", "episode": "{episode}"}
+                          ],
+    "search_movie"      : "plugin://plugin.video.netflix/directory/search/search/{title}/",
+    "search_episode"    : "plugin://plugin.video.netflix/directory/search/search/{showname}/"
+}
+```
+
+In the `play_movie` example above, the steps are as follows:
+1. The base plugin path searching for the `{title}` is called with `"plugin://plugin.video.netflix/directory/search/search/{title}/"`
+2. In that directory, the plugin searches for an item where `ListItem.Title` matches `{title}` and `ListItem.Year` matches `{year}`.
+3. If a matching item is found, it is played.
+
+In the `play_episode` example above, the steps are as follows:
+1. The base plugin path searching for the `{showname}` is called with `"plugin://plugin.video.netflix/directory/search/search/{showname}/"`
+2. In that directory, the plugin searches for an item where `ListItem.Title` matches `{showname}` and opens the folder.
+3. In that directory, the plugin opens the folder at the position which matches the `{season}` number.
+4. In that directory, the plugin searches for an item where `ListItem.Season` matches `{season}` and `ListItem.Episode` matches `{episode}`
+5. If a matching item is found, it is played.
+
+As you can see in the `play_episode` example, there is a special action called "position" which opens the item found at a specified position. This action can be useful if you need to do open the first item in a list or, as in the case here, there isn't an appropriate infolabel to check against but you can be fairly certain that the item will be at a specified position.
