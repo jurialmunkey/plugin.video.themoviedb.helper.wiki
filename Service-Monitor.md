@@ -53,6 +53,45 @@ Replace "PROPERTY" with the property name from the table below
 | TMDb_ID | TMDb ID |
 | IMDb_ID | IMDb ID |
 | TVDb_ID | TVDb ID |
+| Cast.X.Name | Name of Cast Member at number X |
+| Cast.X.Role | Role of Cast Member at number X |
+| Cast.X.Thumb | Thumb of Cast Member at number X |
+| Crew.X.Name | Name of Crew Member at number X |
+| Crew.X.Role | Role of Crew Member at number X |
+| Crew.X.Department | Department of Crew Member at number X |
+| Crew.X.Thumb | Thumb of Crew Member at number X |
+| Director.X.Name | Name of Director at number X |
+| Director.X.Role | Role of Director at number X |
+| Director.X.Department | Department of Director at number X |
+| Director.X.Thumb | Thumb of Director at number X |
+| Writer.X.Name | Name of Writer at number X |
+| Writer.X.Role | Role of Writer at number X |
+| Writer.X.Department | Department of Writer at number X |
+| Writer.X.Thumb | Thumb of Writer at number X |
+| Screenplay.X.Name | Name of Screenplay Writer at number X |
+| Screenplay.X.Role | Role of Screenplay Writer at number X |
+| Screenplay.X.Department | Department of Screenplay Writer at number X |
+| Screenplay.X.Thumb | Thumb of Screenplay Writer at number X |
+| Producer.X.Name | Name of Producer at number X |
+| Producer.X.Role | Role of Producer at number X |
+| Producer.X.Department | Department of Producer at number X |
+| Producer.X.Thumb | Thumb of Producer at number X |
+| Editor.X.Name | Name of Editor at number X |
+| Editor.X.Role | Role of Editor at number X |
+| Editor.X.Department | Department of Editor at number X |
+| Editor.X.Thumb | Thumb of Editor at number X |
+| Sound_Department.X.Name | Name of Sound_Department at number X |
+| Sound_Department.X.Role | Role of Sound_Department at number X |
+| Sound_Department.X.Department | Department of Sound_Department at number X |
+| Sound_Department.X.Thumb | Thumb of Sound_Department at number X |
+| Art_Department.X.Name | Name of Art_Department at number X |
+| Art_Department.X.Role | Role of Art_Department at number X |
+| Art_Department.X.Department | Department of Art_Department at number X |
+| Art_Department.X.Thumb | Thumb of Art_Department at number X |
+| Photography.X.Name | Name of Director of Photography at number X |
+| Photography.X.Role | Role of Director of Photography at number X |
+| Photography.X.Department | Department of Director of Photography at number X |
+| Photography.X.Thumb | Thumb of Director of Photography at number X |
 | Biography | Biography of person |
 | Age | Age of person |
 | Birthday | Date of person's birth |
@@ -86,6 +125,7 @@ Replace "PROPERTY" with the property name from the table below
 | Genre.X.TMDb_ID | TMDb ID of genre at number X |
 | Studio.X.Name | Name of studio at number X |
 | Studio.X.TMDb_ID | TMDb ID of studio at number X |
+| Studio.X.Icon | Icon of studio at number X |
 | Country.X.Name | Name of country at number X |
 | Country.X.TMDb_ID | TMDb ID of country at number X |
 | Language.X.Name | Name of language at number X |
