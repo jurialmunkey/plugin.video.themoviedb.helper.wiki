@@ -73,6 +73,45 @@ Provides the following infolabels
 | ListItem.Property(next_aired.plot) | Plot of next aired episode |
 | ListItem.Property(next_aired.season) | Season number of next aired episode |
 | ListItem.Property(next_aired.thumb) | Thumbnail of next aired episode |
+| ListItem.Property(Cast.X.Name) | Name of Cast Member at number X |
+| ListItem.Property(Cast.X.Role) | Role of Cast Member at number X |
+| ListItem.Property(Cast.X.Thumb) | Thumb of Cast Member at number X |
+| ListItem.Property(Crew.X.Name) | Name of Crew Member at number X |
+| ListItem.Property(Crew.X.Role) | Role of Crew Member at number X |
+| ListItem.Property(Crew.X.Department) | Department of Crew Member at number X |
+| ListItem.Property(Crew.X.Thumb) | Thumb of Crew Member at number X |
+| ListItem.Property(Director.X.Name) | Name of Director at number X |
+| ListItem.Property(Director.X.Role) | Role of Director at number X |
+| ListItem.Property(Director.X.Department) | Department of Director at number X |
+| ListItem.Property(Director.X.Thumb) | Thumb of Director at number X |
+| ListItem.Property(Writer.X.Name) | Name of Writer at number X |
+| ListItem.Property(Writer.X.Role) | Role of Writer at number X |
+| ListItem.Property(Writer.X.Department) | Department of Writer at number X |
+| ListItem.Property(Writer.X.Thumb) | Thumb of Writer at number X |
+| ListItem.Property(Screenplay.X.Name) | Name of Screenplay Writer at number X |
+| ListItem.Property(Screenplay.X.Role) | Role of Screenplay Writer at number X |
+| ListItem.Property(Screenplay.X.Department) | Department of Screenplay Writer at number X |
+| ListItem.Property(Screenplay.X.Thumb) | Thumb of Screenplay Writer at number X |
+| ListItem.Property(Producer.X.Name) | Name of Producer at number X |
+| ListItem.Property(Producer.X.Role) | Role of Producer at number X |
+| ListItem.Property(Producer.X.Department) | Department of Producer at number X |
+| ListItem.Property(Producer.X.Thumb) | Thumb of Producer at number X |
+| ListItem.Property(Editor.X.Name) | Name of Editor at number X |
+| ListItem.Property(Editor.X.Role) | Role of Editor at number X |
+| ListItem.Property(Editor.X.Department) | Department of Editor at number X |
+| ListItem.Property(Editor.X.Thumb) | Thumb of Editor at number X |
+| ListItem.Property(Sound_Department.X.Name) | Name of Sound_Department at number X |
+| ListItem.Property(Sound_Department.X.Role) | Role of Sound_Department at number X |
+| ListItem.Property(Sound_Department.X.Department) | Department of Sound_Department at number X |
+| ListItem.Property(Sound_Department.X.Thumb) | Thumb of Sound_Department at number X |
+| ListItem.Property(Art_Department.X.Name) | Name of Art_Department at number X |
+| ListItem.Property(Art_Department.X.Role) | Role of Art_Department at number X |
+| ListItem.Property(Art_Department.X.Department) | Department of Art_Department at number X |
+| ListItem.Property(Art_Department.X.Thumb) | Thumb of Art_Department at number X |
+| ListItem.Property(Photography.X.Name) | Name of Director of Photography at number X |
+| ListItem.Property(Photography.X.Role) | Role of Director of Photography at number X |
+| ListItem.Property(Photography.X.Department) | Department of Director of Photography at number X |
+| ListItem.Property(Photography.X.Thumb) | Thumb of Director of Photography at number X |
 | ListItem.Property(creator) | List of tvshow creators |
 | ListItem.Property(creator.X.name) | Name of creator at number X |
 | ListItem.Property(creator.X.tmdb_id) | TMDb ID of creator at number X |
