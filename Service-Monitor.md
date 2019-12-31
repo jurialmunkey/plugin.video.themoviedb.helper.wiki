@@ -53,6 +53,32 @@ Replace "PROPERTY" with the property name from the table below
 | TMDb_ID | TMDb ID |
 | IMDb_ID | IMDb ID |
 | TVDb_ID | TVDb ID |
+| Biography | Biography of person |
+| Age | Age of person |
+| Birthday | Date of person's birth |
+| Deathday | Date of person's death |
+| Aliases | Other names the person is known by |
+| Character | Character person plays |
+| Department | Department person works in |
+| Job | Job person has |
+| Role | Character, job, or department |
+| Born | Place person was born |
+| Last_Aired | Date of last aired episode |
+| Last_Aired.Episode | Episode number of last aired episode |
+| Last_Aired.Name |  Name of last aired episode |
+| Last_Aired.Tmdb_Id | TMDb ID of last aired episode |
+| Last_Aired.Plot | Plot of last aired episode |
+| Last_Aired.Season | Season number of last aired episode |
+| Last_Aired.Rating | TMDb average rating of last aired episode |
+| Last_Aired.Votes | TMDb number of votes of last aired episode |
+| Last_Aired.Thumb | Thumbnail of last aired episode |
+| Next_Aired | Date of next aired episode |
+| Next_Aired.Episode | Episode number of next aired episode |
+| Next_Aired.Name |  Name of next aired episode |
+| Next_Aired.TMDb_ID | TMDb ID of next aired episode |
+| Next_Aired.Plot | Plot of next aired episode |
+| Next_Aired.Season | Season number of next aired episode |
+| Next_Aired.Thumb | Thumbnail of next aired episode |
 | Cast.X.Name | Name of Cast Member at number X |
 | Cast.X.Role | Role of Cast Member at number X |
 | Cast.X.Thumb | Thumb of Cast Member at number X |
@@ -92,32 +118,6 @@ Replace "PROPERTY" with the property name from the table below
 | Photography.X.Role | Role of Director of Photography at number X |
 | Photography.X.Department | Department of Director of Photography at number X |
 | Photography.X.Thumb | Thumb of Director of Photography at number X |
-| Biography | Biography of person |
-| Age | Age of person |
-| Birthday | Date of person's birth |
-| Deathday | Date of person's death |
-| Aliases | Other names the person is known by |
-| Character | Character person plays |
-| Department | Department person works in |
-| Job | Job person has |
-| Role | Character, job, or department |
-| Born | Place person was born |
-| Last_Aired | Date of last aired episode |
-| Last_Aired.Episode | Episode number of last aired episode |
-| Last_Aired.Name |  Name of last aired episode |
-| Last_Aired.Tmdb_Id | TMDb ID of last aired episode |
-| Last_Aired.Plot | Plot of last aired episode |
-| Last_Aired.Season | Season number of last aired episode |
-| Last_Aired.Rating | TMDb average rating of last aired episode |
-| Last_Aired.Votes | TMDb number of votes of last aired episode |
-| Last_Aired.Thumb | Thumbnail of last aired episode |
-| Next_Aired | Date of next aired episode |
-| Next_Aired.Episode | Episode number of next aired episode |
-| Next_Aired.Name |  Name of next aired episode |
-| Next_Aired.TMDb_ID | TMDb ID of next aired episode |
-| Next_Aired.Plot | Plot of next aired episode |
-| Next_Aired.Season | Season number of next aired episode |
-| Next_Aired.Thumb | Thumbnail of next aired episode |
 | Creator | List of tvshow creators |
 | Creator.X.Name | Name of creator at number X |
 | Creator.X.TMDb_ID | TMDb ID of creator at number X |
