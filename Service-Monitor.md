@@ -19,142 +19,196 @@ TMDbHelper Service Monitor returns the properties of the detailed item as a home
 | $INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)] |
 | :--- |
 
-Replace "PROPERTY" with the property name from the table below
+Replace "PROPERTY" with the property name from the tables below
 
+### General
 | Property | Description |
 | :--- | :--- |
 | Label | Label |
 | Icon | Icon |
-| Poster | Poster Image |
-| Thumb | Episode Thumb |
-| Fanart | Fanart |
-| Cast | Cast list |
+| Thumb | Thumb | 
 | Title | Title |
 | OriginalTitle | Original Language Title |
-| TvShowTitle | Title of Tv Show |
 | Plot | Plot |
-| Rating | Average TMDb rating |
-| Votes | Number of votes on TMDb |
-| Premiered | YYYY-MM-DD for Movie Release Date, Episode Air Date, TvShow First Aired Date |
-| Year | YYYY only of ListItem.Premiered |
-| IMDbNumber | IMDb ID |
-| Tagline | Movie Tagline |
-| Status | Airing Status of TvShow - Continuing, Ended, Airing |
-| Episode | Episode number or TvShow total number of episodes |
-| Season | Season number or TvShow total number of seasons |
-| Duration | Runtime |
-| Set | Name of collection movie belongs to |
-| Studio | List of studios or networks |
-| Country | Production or origin country |
-| MPAA | Parental guidance rating |
-| Writer | List of writers |
-| Director | List of directors |
-| Genre | List of genres |
+| Rating | TMDb Average Rating |
+| Votes | TMDb Number of Votes |
+| Premiered | Premiered |
+| Year | Year |
+| IMDbNumber | IMDb Number |
+| Status | Status Airing Cancelled etc. |
+| Genre | List of Genres |
+| Duration | Duration |
+| Studio | List of Studios |
+| Country | List of Countries |
+| MPAA | Certification |
+| Trailer | Youtube Trailer |
+| Cast | List of Cast Members |
+| Director | List of Directors |
+| Writer | List of Writers |
+| PlayCount | Playcount (Trakt) |
+| Overlay | Watched Indicator (Trakt) |
+| LastPlayed | Last Played Date (Trakt) |
 | TMDb_ID | TMDb ID |
 | IMDb_ID | IMDb ID |
 | TVDb_ID | TVDb ID |
-| Biography | Biography of person |
-| Age | Age of person |
-| Birthday | Date of person's birth |
-| Deathday | Date of person's death |
-| Aliases | Other names the person is known by |
-| Character | Character person plays |
-| Department | Department person works in |
-| Job | Job person has |
-| Role | Character, job, or department |
-| Born | Place person was born |
-| Last_Aired | Date of last aired episode |
-| Last_Aired.Episode | Episode number of last aired episode |
-| Last_Aired.Name |  Name of last aired episode |
-| Last_Aired.Tmdb_Id | TMDb ID of last aired episode |
-| Last_Aired.Plot | Plot of last aired episode |
-| Last_Aired.Season | Season number of last aired episode |
-| Last_Aired.Rating | TMDb average rating of last aired episode |
-| Last_Aired.Votes | TMDb number of votes of last aired episode |
-| Last_Aired.Thumb | Thumbnail of last aired episode |
-| Next_Aired | Date of next aired episode |
-| Next_Aired.Episode | Episode number of next aired episode |
-| Next_Aired.Name |  Name of next aired episode |
-| Next_Aired.TMDb_ID | TMDb ID of next aired episode |
-| Next_Aired.Plot | Plot of next aired episode |
-| Next_Aired.Season | Season number of next aired episode |
-| Next_Aired.Thumb | Thumbnail of next aired episode |
-| Cast.X.Name | Name of Cast Member at number X |
-| Cast.X.Role | Role of Cast Member at number X |
-| Cast.X.Thumb | Thumb of Cast Member at number X |
-| Crew.X.Name | Name of Crew Member at number X |
-| Crew.X.Role | Role of Crew Member at number X |
-| Crew.X.Department | Department of Crew Member at number X |
-| Crew.X.Thumb | Thumb of Crew Member at number X |
-| Director.X.Name | Name of Director at number X |
-| Director.X.Role | Role of Director at number X |
-| Director.X.Department | Department of Director at number X |
-| Director.X.Thumb | Thumb of Director at number X |
-| Writer.X.Name | Name of Writer at number X |
-| Writer.X.Role | Role of Writer at number X |
-| Writer.X.Department | Department of Writer at number X |
-| Writer.X.Thumb | Thumb of Writer at number X |
-| Screenplay.X.Name | Name of Screenplay Writer at number X |
-| Screenplay.X.Role | Role of Screenplay Writer at number X |
-| Screenplay.X.Department | Department of Screenplay Writer at number X |
-| Screenplay.X.Thumb | Thumb of Screenplay Writer at number X |
-| Producer.X.Name | Name of Producer at number X |
-| Producer.X.Role | Role of Producer at number X |
-| Producer.X.Department | Department of Producer at number X |
-| Producer.X.Thumb | Thumb of Producer at number X |
-| Editor.X.Name | Name of Editor at number X |
-| Editor.X.Role | Role of Editor at number X |
-| Editor.X.Department | Department of Editor at number X |
-| Editor.X.Thumb | Thumb of Editor at number X |
-| Sound_Department.X.Name | Name of Sound_Department at number X |
-| Sound_Department.X.Role | Role of Sound_Department at number X |
-| Sound_Department.X.Department | Department of Sound_Department at number X |
-| Sound_Department.X.Thumb | Thumb of Sound_Department at number X |
-| Art_Department.X.Name | Name of Art_Department at number X |
-| Art_Department.X.Role | Role of Art_Department at number X |
-| Art_Department.X.Department | Department of Art_Department at number X |
-| Art_Department.X.Thumb | Thumb of Art_Department at number X |
-| Photography.X.Name | Name of Director of Photography at number X |
-| Photography.X.Role | Role of Director of Photography at number X |
-| Photography.X.Department | Department of Director of Photography at number X |
-| Photography.X.Thumb | Thumb of Director of Photography at number X |
-| Creator | List of tvshow creators |
-| Creator.X.Name | Name of creator at number X |
-| Creator.X.TMDb_ID | TMDb ID of creator at number X |
-| Genre.X.Name | Name of genre at number X |
-| Genre.X.TMDb_ID | TMDb ID of genre at number X |
-| Studio.X.Name | Name of studio at number X |
-| Studio.X.TMDb_ID | TMDb ID of studio at number X |
-| Studio.X.Icon | Icon of studio at number X |
-| Country.X.Name | Name of country at number X |
-| Country.X.TMDb_ID | TMDb ID of country at number X |
-| Language.X.Name | Name of language at number X |
-| Language.X.ISO | ISO code of language at number X |
-| Known_For | Titles person is known for |
-| Known_For.X.Title | Title at number X person is known for |
-| Known_For.X.TMDb_ID | TMDB ID of title at number X person is known for |
-| Known_For.X.Rating | Average rating of title at number X person is known for |
-| Known_For.X.TMDb_Type | Type of item the title at number X person is known for |
-| Budget | Comma separated dollar value of budget |
-| Revenue | Comma separated dollar value of total revenue |
-| Set.TMDb_ID | TMDb ID of collection movie belongs to |
-| Set.Name | Name of collection movie belongs to |
-| Set.Poster | Poster of collection movie belongs to |
-| Set.Fanart | Fanart of collection movie belongs to |
-| Awards | Awards (OMDb) |
-| Metacritic_Rating | Metacritic rating (OMDb) |
-| IMDb_Rating | IMDb average rating (OMDb) |
-| IMDb_Votes | Number of votes on IMDb (OMDb) |
-| Trakt_Rating | Trakt average rating (Trakt) |
-| Trakt_Votes | Number of votes on Trakt (Trakt) |
-| RottenTomatoes_Rating | Rotten Tomatoes Rating (OMDb) |
-| RottenTomatoes_Image | Rotten Tomatoes Rotten/Fresh Image Boolean (OMDb) |
-| RottenTomatoes_ReviewsTotal | Rotten Tomatoes Number of Reviews (OMDb) |
-| RottenTomatoes_ReviewsFresh | Rotten Tomatoes Number of Fresh Reviews (OMDb) |
-| RottenTomatoes_ReviewsRotten | Rotten Tomatoes Number of Rotten Reviews (OMDb) |
-| RottenTomatoes_Consensus | Rotten Tomatoes Critics' Consensus (OMDb) |
-| RottenTomatoes_UserMeter | Rotten Tomatoes Average User Rating (OMDb) |
-| RottenTomatoes_UserReviews | Rotten Tomatoes Number of User Reviews (OMDb) |
+| Genre.X.Name | Name of Genre at X position |
+| Genre.X.TMDb_ID | TMDb_ID of Genre at X position |
+| Studio.X.Name | Name of Studio at X position |
+| Studio.X.Icon | Icon of Studio at X position |
+| Studio.X.TMDb_ID | TMDb_ID of Studio at X position |
+| Country.X.Name | Name of Country at X position |
+| Country.X.TMDb_ID | TMDb_ID of Country at X position |
+| Language.X.Name | Name of Language at X position |
+| Language.X.ISO | ISO of Language at X position |
+| Cast.X.Name | Name of Cast at X position |
+| Cast.X.Role | Role of Cast at X position |
+| Cast.X.Character | Character of Cast at X position |
+| Cast.X.Thumb | Thumb of Cast at X position |
+| Crew.X.Name | Name of Crew at X position |
+| Crew.X.Role | Role of Crew at X position |
+| Crew.X.Job | Job of Crew at X position |
+| Crew.X.Department | Department of Crew at X position |
+| Crew.X.Thumb | Thumb of Crew at X position |
+| Screenplay.X.Name | Name of Screenplay at X position |
+| Screenplay.X.Role | Role of Screenplay at X position |
+| Screenplay.X.Job | Job of Screenplay at X position |
+| Screenplay.X.Department | Department of Screenplay at X position |
+| Screenplay.X.Thumb | Thumb of Screenplay at X position |
+| Director.X.Name | Name of Director at X position |
+| Director.X.Role | Role of Director at X position |
+| Director.X.Job | Job of Director at X position |
+| Director.X.Department | Department of Director at X position |
+| Director.X.Thumb | Thumb of Director at X position |
+| Writer.X.Name | Name of Writer at X position |
+| Writer.X.Role | Role of Writer at X position |
+| Writer.X.Job | Job of Writer at X position |
+| Writer.X.Department | Department of Writer at X position |
+| Writer.X.Thumb | Thumb of Writer at X position |
+| Producer.X.Name | Name of Producer at X position |
+| Producer.X.Role | Role of Producer at X position |
+| Producer.X.Job | Job of Producer at X position |
+| Producer.X.Department | Department of Producer at X position |
+| Producer.X.Thumb | Thumb of Producer at X position |
+| Sound_Department.X.Name | Name of Sound_Department at X position |
+| Sound_Department.X.Role | Role of Sound_Department at X position |
+| Sound_Department.X.Job | Job of Sound_Department at X position |
+| Sound_Department.X.Department | Department of Sound_Department at X position |
+| Sound_Department.X.Thumb | Thumb of Sound_Department at X position |
+| Art_Department.X.Name | Name of Art_Department at X position |
+| Art_Department.X.Role | Role of Art_Department at X position |
+| Art_Department.X.Job | Job of Art_Department at X position |
+| Art_Department.X.Department | Department of Art_Department at X position |
+| Art_Department.X.Thumb | Thumb of Art_Department at X position |
+| Photography.X.Name | Name of Photography at X position |
+| Photography.X.Role | Role of Photography at X position |
+| Photography.X.Job | Job of Photography at X position |
+| Photography.X.Department | Department of Photography at X position |
+| Photography.X.Thumb | Thumb of Photography at X position |
+| Editor.X.Name | Name of Editor at X position |
+| Editor.X.Role | Role of Editor at X position |
+| Editor.X.Job | Job of Editor at X position |
+| Editor.X.Department | Department of Editor at X position |
+| Editor.X.Thumb | Thumb of Editor at X position |
+
+### Movie Specific
+| Property | Description |
+| :--- | :--- |
+| Set | Name of Set Movie Belongs To|
+| Tagline | Tagline |
+| Budget | Budget |
+| Revenue | Revenue |
+| Set.TMDb_ID | TMDb_ID of Set Movie Belongs To |
+| Set.Name | Name of Set Movie Belongs To |
+| Set.Poster | Poster of Set Movie Belongs To |
+| Set.Fanart | Fanart of Set Movie Belongs To |
+
+### TvShow Specific
+| Property | Description |
+| :--- | :--- |
+| Episode | Episode Number |
+| Season | Season Number |
+| Last_Aired | Last Aired Date |
+| Last_Aired.Episode | Last Aired Episode |
+| Last_Aired.Name | Last Aired Name |
+| Last_Aired.TMDb_ID | Last Aired TMDb_ID |
+| Last_Aired.Plot | Last Aired Plot |
+| Last_Aired.Season | Last Aired Season |
+| Last_Aired.Rating | Last Aired Rating |
+| Last_Aired.Votes | Last Aired Votes |
+| Last_Aired.Thumb | Last Aired Thumb |
+| Next_Aired | Next Aired Date|
+| Next_Aired.Episode | Next Aired Episode |
+| Next_Aired.Name | Next Aired Name |
+| Next_Aired.TMDb_ID | Next Aired TMDb_ID |
+| Next_Aired.Plot | Next Aired Plot |
+| Next_Aired.Season | Next Aired Season |
+| Next_Aired.Thumb | Next Aired Thumb |
+| Creator | List of TvShow Creators |
+| Creator.X.Name | Name of Creator at X Position |
+| Creator.X.TMDb_ID | TMDb ID of Creator at X Position |
+| Creator.X.Thumb | Thumb of Creator at X Position |
+| Air_Time | Time Program Airs (Trakt) |
+| UnWatchedEpisodes | Number of Episodes Remaining (Trakt) |
+
+### Person Specific
+| Property | Description |
+| :--- | :--- |
+| Biography | Biography |
+| Age | Age |
+| Birthday | Date of Birth |
+| Deathday | Date of Death |
+| Character | Character Person is Known For |
+| Department | Department Most Commonly Associated With Person |
+| Job | Job Most Commonly Associated With Person |
+| Known_For | List of Title Person is Known For |
+| Role | Role Person is Known For |
+| Born | Place Person Was Born |
+| Gender | Gender |
+| Aliases | Other Names Person is Known By |
+| Known_For.X.Title | Title of Known For Item at X Position |
+| Known_For.X.TMDb_ID | TMDb ID of Known For Item at X Position |
+| Known_For.X.Rating | Rating of Known For Item at X Position |
+| Known_For.X.TMDb_Type | TMDb Type of Known For Item at X Position |
+
+### Movie Set Specific
+| Property | Description |
+| :--- | :--- |
+| Set.X.Title | Title of Movie at X Position in Set |
+| Set.X.TMDb_ID | TMDb_ID of Movie at X Position in Set |
+| Set.X.OriginalTitle | OriginalTitle of Movie at X Position in Set |
+| Set.X.Plot | Plot of Movie at X Position in Set |
+| Set.X.Premiered | Premiered of Movie at X Position in Set |
+| Set.X.Year | Year of Movie at X Position in Set |
+| Set.X.Rating | Rating of Movie at X Position in Set |
+| Set.X.Votes | Votes of Movie at X Position in Set |
+| Set.X.Poster | Poster of Movie at X Position in Set |
+| Set.X.Fanart | Fanart of Movie at X Position in Set |
+| Set.Year.First | Year of First Movie in Set |
+| Set.Year.Last | Year of Last Movie in Set |
+| Set.Years | Earliest and Latest Years |
+| Set.Rating | Average of Ratings for All Movies in Set |
+| Set.Votes | Total Votes for All Movies in Set |
+| Set.NumItems | Number of Items in Set |
+
+### Ratings Specific
+| Property | Description |
+| :--- | :--- |
+| Awards | Oscars and Other Awards/Nominations (OMDb) |
+| TMDb_Rating | TMDb Rating |
+| TMDb_Votes | TMDb Votes |
+| Trakt_Rating | Trakt Rating (Trakt) |
+| Trakt_Votes | Trakt Votes (Trakt) |
+| Metacritic_Rating | Metacritic Rating (OMDb) |
+| IMDb_Rating | IMDb_Rating (OMDb) |
+| IMDb_Votes | IMDb_Votes (OMDb) |
+| RottenTomatoes_Rating | RottenTomatoes_Rating (OMDb) |
+| RottenTomatoes_Image | RottenTomatoes_Image (OMDb) |
+| RottenTomatoes_ReviewsTotal | RottenTomatoes_ReviewsTotal (OMDb) |
+| RottenTomatoes_ReviewsFresh | RottenTomatoes_ReviewsFresh (OMDb) |
+| RottenTomatoes_ReviewsRotten | RottenTomatoes_ReviewsRotten (OMDb) |
+| RottenTomatoes_Consensus | RottenTomatoes_Consensus (OMDb) |
+| RottenTomatoes_UserMeter | RottenTomatoes_UserMeter (OMDb) |
+| RottenTomatoes_UserReviews | RottenTomatoes_UserReviews (OMDb) |
 
 
 
