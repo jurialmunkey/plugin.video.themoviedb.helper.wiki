@@ -1,66 +1,54 @@
 ## Using TMDbHelper to Replace ExtendedInfo Script
+TMDbHelper provides a simple window manager to act as an Extended Info replacement.
 
-With some custom window tricks, it is possible to use TMDbHelper to replace ExtendedInfo.
-
-The basic implementation is as follows
+The basic implementation is as follows:
 
 #### Onclick Action for TMDbHelper Lists
 ```xml
-<onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_id=1150,prevent_del)</onclick>
+<onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
 ```
-This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and then calls `ActivateWindow(1150)`. You can change the call_id to any custom window ID that you wish to use.
+This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and then calls `ActivateWindow(1190)`. You can change the call_auto to use any custom ID.
 
 
+#### Onclick Action for Kodi Library Paths and Other Plugins
+```xml
+<onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[ListItem.Label],type=person,call_auto=1190)</onclick>
+```
+This action will look-up the correct detailed item for the query. If multiple items are found, it will present the user with a dialog box to select the correct one. The path that is found will be passed to the add_path method.
 
-#### Custom Window 1150
+When using add_query, make sure to also specify either `type=person` `type=movie` `type=tv`
+
+
+#### Custom Window 1190
+This window will form the base. It should be empty other than for a hidden list, a background, and a busy indicator. It can be any custom window ID. I've used 1190 here. The control list id must be 9999
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="window" id="1150">
+<window type="window" id="1190">
     <defaultcontrol always="true">9999</defaultcontrol>
     <controls>
-        <control type="button" id="9999">
-            <onfocus>ReplaceWindow(1140)</onfocus>
-        </control>
-    </controls>
-</window>
-```
-This window calls custom window 1140. The main purpose of this window is to first unload 1140 from memory, forcing it to be reloaded when it is called. Again, you can use any custom window ID that you wish.
-
-#### Custom Window 1140
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<window type="window" id="1140">
-    <defaultcontrol always="true">9999</defaultcontrol>
-    <controls>
+        <include>Global_Background</include>
+        <include>Topbar</include>
         <control type="list" id="9999">
+            <top>-1000</top>
+            <left>-1000</left>
             <width>1</width>
             <height>1</height>
-            <left>-1000</left>
-            <top>-1000</top>
-            <onfocus condition="!Integer.IsEqual(Container(9999).NumItems,0) + !Container(9999).IsUpdating + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">Action(Info)</onfocus>
-            <onfocus condition="[Integer.IsEqual(Container(9999).NumItems,0) | Container(9999).IsUpdating] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">AlarmClock(doinfo,SetFocus(9999),00:01,silent)</onfocus>
-            <onfocus condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">Action(Back)</onfocus>
             <itemlayout />
             <focusedlayout />
-            <content limit="1" target="videos">$INFO[Window(Home).Property(TMDbHelper.Path.Current)]</content>
+            <content target="videos">$INFO[Window(Home).Property(TMDbHelper.Path.Current)]</content>
+        </control>
+        <control type="group">
+            <visible>Container(9999).IsUpdating</visible>
+            <visible>!Window.IsVisible(DialogVideoInfo.xml)</visible>
+            <include>Dialog_Busy</include>
         </control>
     </controls>
 </window>
 ```
-This window has a hidden list with TMDbHelper.Path.Current as added by our onclick action above. It sits in a focus loop until the item loads and then calls Action(Info) to open the info dialog.
 
+#### Person Info
+The call_auto method calls the VideoInfo dialog for all types of content. Since this dialog usually doesn't have person information (and so most of the lists and infolabels won't be relevant), you will need to modify it. You can use the condition `String.Contains(ListItem.FolderPath,type=person)` to check if the person info dialog is active.
 
-
-#### DialogVideoInfo
-```xml
-<onunload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">RunScript(plugin.video.themoviedb.helper,del_path,call_id=1150)</onunload>
-```
-Finally, in DialogVideoInfo you need an onunload condition to clear the path on back. This action deletes the path in TMDbHelper.Path.Current and replaces it with the previous path held in the path history.
-
-
-#### Additional Person Info Page
-If you wish to add paths for people, you will need to create a fake person information dialog. Look at the implementation in Arctic Zephyr 2 for ideas: https://github.com/jurialmunkey/skin.arctic.zephyr.2/blob/master/1080i/Custom_1136_TMDB_Info.xml
-
-
-#### Additional Script Functions
-See the [Script Functions Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Script-Functions) for more details on the script functions.
+#### Closing the Info Dialog
+If you need to close the info dialog for any reason (e.g. to play a video) then use the following command to reset all the paths and close the window manager:
+`<onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>`
