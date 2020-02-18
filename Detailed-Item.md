@@ -123,6 +123,7 @@ Provides the following infolabels
 | ListItem.Episode | Episode Number |
 | ListItem.Season | Season Number |
 | ListItem.Property(Last_Aired) | Last Aired Date |
+| ListItem.Property(Last_Aired.Day) | Last Aired Day |
 | ListItem.Property(Last_Aired.Episode) | Last Aired Episode |
 | ListItem.Property(Last_Aired.Name) | Last Aired Name |
 | ListItem.Property(Last_Aired.TMDb_ID) | Last Aired TMDb_ID |
@@ -132,6 +133,7 @@ Provides the following infolabels
 | ListItem.Property(Last_Aired.Votes) | Last Aired Votes |
 | ListItem.Property(Last_Aired.Thumb) | Last Aired Thumb |
 | ListItem.Property(Next_Aired) | Next Aired Date|
+| ListItem.Property(Next_Aired.Day) | Next Aired Day |
 | ListItem.Property(Next_Aired.Episode) | Next Aired Episode |
 | ListItem.Property(Next_Aired.Name) | Next Aired Name |
 | ListItem.Property(Next_Aired.TMDb_ID) | Next Aired TMDb_ID |
