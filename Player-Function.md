@@ -102,3 +102,21 @@ In the `play_episode` example above, the steps are as follows:
 5. If a matching item is found, it is played.
 
 As you can see in the `play_episode` example, there is a special action called "position" which opens the item found at a specified position. This action can be useful if you need to do open the first item in a list or, as in the case here, there isn't an appropriate infolabel to check against but you can be fairly certain that the item will be at a specified position.
+
+## Steps Actions
+These are all the action keys that can be used in a step
+
+| Action | Description |
+| :--- | :--- |
+| "position": "{key}" | Match position in list to {key} |
+| "dialog": "True" | Open a dialog to select item |
+| "title": "{key}" | Match ListItem.Title to {key} |
+| "year": "{key}" | Match ListItem.Year to {key} |
+| "originaltitle": "{key}" | Match ListItem.OriginalTitle to {key} |
+| "imdbnumber": "{key}" | Match ListItem.IMDbNumber to {key} |
+| "premiered": "{key}" | Match ListItem.Premiered to {key} |
+| "firstaired": "{key}" | Match first aired date to {key} |
+| "season": "{key}" | Match ListItem.Season to {key} |
+| "episode": "{key}" | Match ListItem.Episode to {key} |
+| "file": "{key}" | Match ListItem.FileNameAndPath to {key} |
+| "showtitle": "{key}" | Match ListItem.TvShowTitle to {key} |
