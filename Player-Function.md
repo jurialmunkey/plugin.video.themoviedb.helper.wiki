@@ -19,6 +19,8 @@ For an example player, see the default [Netflix Player](https://github.com/juria
 | search_episode | episode plugin url passed to `ActivateWindow(videos, url, return)` |
 | play_movie | movie plugin url passed to `PlayMedia(url)` |
 | play_episode | episode plugin url passed to `PlayMedia(url)` |
+| assert | only show player if these item keys are available |
+| fallback | specify a fallback if player fails or is unavailable |
 
 Use play_movie/episode if the url will directly play the item (will display as "Play with NAME").
 Use search_movie/episode if the url will open a search folder of items (will display as "Search NAME").
@@ -66,6 +68,36 @@ These special suffixes will replaces spaces in the value of a key with a special
 | {KEY_url} | url (percent) encoded key |
 
 
+
+
+
+
+## Assert Keys
+Occasionally some IDs might not be available for some items. To prevent a player from displaying if it requires a specific key, you can assert the key values for the player.
+
+For instance, to only display the play_movie player if IMDb ID and Year are available:
+```
+"assert": {"play_movie": ["imdb", "year"]}
+```
+
+You may also wish to show a different player if some info is not available. To do so add `!` to the key name. For instance, to also only show the `search_movie` player if IMDB ID is *not* available:
+
+```
+"assert": {"play_movie": ["imdb", "year"],
+           "search_movie": ["!imdb"]}
+```
+
+
+
+## Fallback Player
+You can specify a fallback player if the player fails to find a playable item (or if the default player is not available due to an empty asserted key value).
+
+For instance, to have the Netflix play_movie player fallback to Youtube search_movie player, add to the Netflix player file:
+```
+"fallback": {"play_movie": "youtube.json search_movie"}
+```
+
+
 ## Additional Steps
 Some plugins do not expose a playable plugin path directly. Instead it is necessary to "step" through the plugin to reach a playable path. Steps are defined by placing actions within a list using square brackets `[]`. Actions are separated by a comma. Actions are defined by curly brace key/value dictionary pairs.
 
@@ -110,6 +142,7 @@ These are all the action keys that can be used in a step
 | :--- | :--- |
 | "position": "{key}" | Match position in list to {key} |
 | "dialog": "True" | Open a dialog to select item |
+| "dialog": "Auto" | Play if only one item otherwise open dialog |
 | "title": "{key}" | Match ListItem.Title to {key} |
 | "year": "{key}" | Match ListItem.Year to {key} |
 | "originaltitle": "{key}" | Match ListItem.OriginalTitle to {key} |
@@ -120,3 +153,4 @@ These are all the action keys that can be used in a step
 | "episode": "{key}" | Match ListItem.Episode to {key} |
 | "file": "{key}" | Match ListItem.FileNameAndPath to {key} |
 | "showtitle": "{key}" | Match ListItem.TvShowTitle to {key} |
+
