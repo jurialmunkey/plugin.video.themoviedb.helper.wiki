@@ -191,6 +191,10 @@ Provides the following infolabels
 | InfoLabel | Description |
 | :--- | :--- |
 | ListItem.Property(Awards) | Oscars and Other Awards/Nominations (OMDb) |
+| ListItem.Property(Oscar_Wins) | Number of Oscar wins (OMDb) |
+| ListItem.Property(Oscar_Nominations) | Number of Oscar nominations (OMDb) |
+| ListItem.Property(Award_Wins) | Number of other award wins (OMDb) |
+| ListItem.Property(Award_Nominations) | Number of other award nominations (OMDb) |
 | ListItem.Property(TMDb_Rating) | TMDb Rating |
 | ListItem.Property(TMDb_Votes) | TMDb Votes |
 | ListItem.Property(Trakt_Rating) | Trakt Rating (Trakt) |
