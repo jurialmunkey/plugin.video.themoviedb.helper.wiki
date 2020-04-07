@@ -43,6 +43,10 @@ Provides the following infolabels
 | ListItem.PlayCount | Playcount (Trakt) |
 | ListItem.Overlay | Watched Indicator (Trakt) |
 | ListItem.LastPlayed | Last Played Date (Trakt) |
+| ListItem.Property(Container.Info) | The `info=` param value of Container.FolderPath |
+| ListItem.Property(Container.Type) | The `type=` param value of Container.FolderPath |
+| ListItem.Property(Item.Info) | The `info=` param value of ListItem.Folderpath |
+| ListItem.Property(Item.Type) | The `type=` param value of ListItem.Folderpath |
 | ListItem.Property(TMDb_ID) | TMDb ID |
 | ListItem.Property(IMDb_ID) | IMDb ID |
 | ListItem.Property(TVDb_ID) | TVDb ID |
