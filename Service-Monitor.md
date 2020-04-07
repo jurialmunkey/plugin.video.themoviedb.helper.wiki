@@ -194,6 +194,10 @@ Replace "PROPERTY" with the property name from the tables below
 | Property | Description |
 | :--- | :--- |
 | Awards | Oscars and Other Awards/Nominations (OMDb) |
+| Oscar_Wins | Number of Oscar wins (OMDb) |
+| Oscar_Nominations | Number of Oscar nominations (OMDb) |
+| Award_Wins | Number of other award wins (OMDb) |
+| Award_Nominations | Number of other award nominations (OMDb) |
 | TMDb_Rating | TMDb Rating |
 | TMDb_Votes | TMDb Votes |
 | Trakt_Rating | Trakt Rating (Trakt) |
