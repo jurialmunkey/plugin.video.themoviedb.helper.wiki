@@ -176,13 +176,15 @@ See the YouTube player for an example of regex matching
     "search_episode"    : "plugin://plugin.video.youtube/search/?q={name}&search_type=notvalid"
 ```
 
-In the YouTube player, the play_movie actions search youtube for `{name}` and then look for any item with ListItem.Title that begins with the `{title}` key. The `(?i)` regex tells the re.match module to ignore case - e.g. "YoUTuBe tiTLe NaME" will match "YouTube Title".
+In the YouTube player, the play_movie actions search youtube for `{name}` and then look for any item with ListItem.Title that begins with the `{title}` key. The `(?i)` regex tells the re.match module to ignore case so that, for example, `YoUTuBe tiTLe NaME` will match `YouTube Title`.
 
 In the play_episode actions, the pipe `|` means OR. So for S01E01 of a show the regex will match any of the combinations:
+```
 ShowName - S01E01
 ...SHOWName S1E1
 S1E1 - -- ShownaME (best evA scene!!!1111!)
 --Showname --- Episode titLE
+```
 
 See here for an easy starter regex guide:
 https://dl.icewarp.com/online_help/203030104.htm
