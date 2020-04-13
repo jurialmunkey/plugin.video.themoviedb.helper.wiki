@@ -155,3 +155,34 @@ These are all the action keys that can be used in a step
 | "file": "{key}" | Match ListItem.FileNameAndPath to {key} |
 | "showtitle": "{key}" | Match ListItem.TvShowTitle to {key} |
 
+
+## Regex Matching in Actions
+Info keys in actions will also now accept regular expressions (regex) to perform matching. Matching is done using the python module re.match which matches from the start of the string by default (you can use `.*` wild card at the start if you need match within the string).
+
+See the YouTube player for an example of regex matching
+```
+{
+    "name"              : "YouTube",
+    "plugin"            : "plugin.video.youtube",
+    "play_movie"        : [
+                            "plugin://plugin.video.youtube/search/?q={name}&search_type=notvalid",
+                            {"title": "(?i){title}"}
+                          ],
+    "play_episode"      : [
+                            "plugin://plugin.video.youtube/search/?q={name}&search_type=notvalid",
+                            {"title": "(?i).*{showname}.*S.*{season}E.*{episode}|(?i).*S.*{season}E.*{episode}.*{showname}|(?i).*{showname}.*{title}"}
+                          ],
+    "search_movie"      : "plugin://plugin.video.youtube/search/?q={name}&search_type=notvalid",
+    "search_episode"    : "plugin://plugin.video.youtube/search/?q={name}&search_type=notvalid"
+```
+
+In the YouTube player, the play_movie actions search youtube for `{name}` and then look for any item with ListItem.Title that begins with the `{title}` key. The `(?i)` regex tells the re.match module to ignore case - e.g. "YoUTuBe tiTLe NaME" will match "YouTube Title".
+
+In the play_episode actions, the pipe `|` means OR. So for S01E01 of a show the regex will match any of the combinations:
+ShowName - S01E01
+...SHOWName S1E1
+S1E1 - -- ShownaME (best evA scene!!!1111!)
+--Showname --- Episode titLE
+
+See here for an easy starter regex guide:
+https://dl.icewarp.com/online_help/203030104.htm
