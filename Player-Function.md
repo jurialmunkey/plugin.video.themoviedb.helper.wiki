@@ -63,10 +63,11 @@ These special suffixes will replaces spaces in the value of a key with a special
 | :--- | :--- |
 | {KEY_+} | replaces spaces with `+` |
 | {KEY_-} | replaces spaces with `-` |
-| {KEY_escaped} | replaces spaces with `%2520` |
-| {KEY_escaped+} | replaces spaces with `%252B` |
-| {KEY_url} | url percent encode keys with spaces as `%20` |
-| {KEY_url+} | url percent encode keys with spaces as `+` |
+| {KEY_url} | url percent encode keys - spaces as `%20` |
+| {KEY_url+} | url percent encode keys - spaces as `%2B` i.e. `+` |
+| {KEY_escaped} | double url percent encode keys - spaces as `%2520` |
+| {KEY_escaped+} | double url percent encode keys - spaces as `%252B` i.e. `+` |
+
 
 
 
