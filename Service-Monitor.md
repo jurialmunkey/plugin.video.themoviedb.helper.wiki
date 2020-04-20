@@ -1,12 +1,15 @@
 ## Service Monitor
 
-TMDbHelper provides a ListItem service monitor that provides details about the current item from online APIs. By default, the service monitor will be in an idle state. To use the service monitor, enable the skin setting `TMDbHelper.Service` in your skin.
+TMDbHelper provides a ListItem service monitor that provides details about the current item from online APIs. By default, the service monitor will be in an idle state. To use the service monitor, enable the skin setting `TMDbHelper.Service` in your skin. You can also disable some parts of the service monitor such as additional artwork lookups if not needed.
 
 | Command | Description |
 | :--- | :--- |
 | Skin.SetBool(TMDbHelper.Service) | Set service monitor to ACTIVE state |
 | Skin.Reset(TMDbHelper.Service) | Set service monitor to IDLE state |
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
+| Skin.ToggleSetting(TMDbHelper.DisableArtwork) | Disable additional artwork lookups |
+| Skin.ToggleSetting(TMDbHelper.DisablePersonStats) | Disable kodi db person statistics |
+| Skin.ToggleSetting(TMDbHelper.DisableExtendedProperties) | Disable additional properties such as Director.X.Name |
 | !String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor is updating |
 | String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor finished updating |
 | SetProperty(TMDbHelper.WidgetContainer,WIDGET_ID,Home) | Specify a widget container ID to load info for. Note that the service monitor works automatically for dialogvideoinfo without a container ID specified. |
