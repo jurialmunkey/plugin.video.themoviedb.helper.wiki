@@ -35,7 +35,7 @@ In the tmdbhelper-variables.json you create a template like so
 
 | Key | Purpose |
 | :--- | :--- |
-| "name" | The name of the variable to build. One variable will be built for each specified container and each listitem position in the range specified. Variables follow the naming pattern `{name}_C{container}_{listitemposition}` |
+| "name" | The name of the variable to build. One variable will be built for each specified container and each listitem position in the range specified. Variables follow the naming pattern `{name}_C{containerID}_{listitemposition}` |
 | "containers" | Each of the container IDs that you wish to build a variable for. A variable will also be built without a specified container |
 | "listitems" | Builds a variable for each listitem position in the range. A variable will also be built for a listitem without a specified position. |
 | "values" | The rules of the variable. In each pair, the left side is the `<value condition="CONDITION">` and the right side is the resulting value. |
