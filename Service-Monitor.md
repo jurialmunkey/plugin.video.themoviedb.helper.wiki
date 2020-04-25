@@ -237,7 +237,8 @@ SetProperty(TMDbHelper.Blur.SourceImage,poster,Home)
 | poster | Art(tvshow.poster), Art(poster), Art(thumb) |
 | fanart | Art(fanart), Art(thumb) |
 | landscape | Art(landscape), Art(fanart), Art(thumb) |
-  
+
+The blurred artwork is taken from the active item in the service monitor. If you set a widget container ID property, it will take the source image for that item.
 
 ### Fallback Source Image
 ```
