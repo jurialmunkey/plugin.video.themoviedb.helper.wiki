@@ -7,6 +7,7 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.SetBool(TMDbHelper.Service) | Set service monitor to ACTIVE state |
 | Skin.Reset(TMDbHelper.Service) | Set service monitor to IDLE state |
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
+| Skin.ToggleSetting(TMDbHelper.EnableBlur) | Enable blur image |
 | Skin.ToggleSetting(TMDbHelper.DisableArtwork) | Disable additional artwork lookups |
 | Skin.ToggleSetting(TMDbHelper.DisablePersonStats) | Disable kodi db person statistics |
 | Skin.ToggleSetting(TMDbHelper.DisableExtendedProperties) | Disable additional properties such as Director.X.Name |
@@ -216,6 +217,35 @@ Replace "PROPERTY" with the property name from the tables below
 | RottenTomatoes_Consensus | RottenTomatoes_Consensus (OMDb) |
 | RottenTomatoes_UserMeter | RottenTomatoes_UserMeter (OMDb) |
 | RottenTomatoes_UserReviews | RottenTomatoes_UserReviews (OMDb) |
+  
 
 
+## Blur Monitor
+TMDbHelper also provides a simple blur monitor.
+```
+Skin.ToggleSetting(TMDbHelper.EnableBlur)
+```
 
+### Source image
+```
+SetProperty(TMDbHelper.Blur.SourceImage,poster,Home)
+```
+
+| Key | Order of artwork used |
+| :--- | :--- |
+| thumb | Art(thumb) |
+| poster | Art(tvshow.poster), Art(poster), Art(thumb) |
+| fanart | Art(fanart), Art(thumb) |
+| landscape | Art(landscape), Art(fanart), Art(thumb) |
+  
+
+
+It is also possible to set a fallback image to use if none of the above are available.
+```
+SetProperty(TMDbHelper.Blur.SourceImage,special://skin/extras/backgrounds/background.jpg,Home)
+```
+
+### Output Blur Image
+```
+$INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
+```
