@@ -239,11 +239,11 @@ SetProperty(TMDbHelper.Blur.SourceImage,poster,Home)
 | landscape | Art(landscape), Art(fanart), Art(thumb) |
   
 
-
-It is also possible to set a fallback image to use if none of the above are available.
+### Fallback Source Image
 ```
-SetProperty(TMDbHelper.Blur.SourceImage,special://skin/extras/backgrounds/background.jpg,Home)
+SetProperty(TMDbHelper.Blur.Fallback,special://skin/extras/backgrounds/background.jpg,Home)
 ```
+This image will be used for the blur if the specified source images are not available.
 
 ### Output Blur Image
 ```
