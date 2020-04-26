@@ -240,7 +240,7 @@ SetProperty(TMDbHelper.Blur.SourceImage,poster,Home)
 
 The blurred artwork is taken from the active item in the service monitor. If you set a widget container ID property, it will take the source image for that item.
 
-As of v2.4.37 it is also now possible to set a pipe `|` separated custom order of source artwork properties
+As of v2.4.37 it is possible to set a pipe `|` separated custom order of source artwork properties
 ```
 SetProperty(TMDbHelper.Blur.SourceImage,Art(tvshow.fanart)|Art(fanart)|Art(tvshow.poster),Home)
 ```
