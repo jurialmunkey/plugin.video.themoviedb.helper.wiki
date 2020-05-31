@@ -47,7 +47,7 @@ This window will form the base. It should be empty other than for a hidden list,
 ```
 
 #### Person Info
-The call_auto method calls the VideoInfo dialog for all types of content. Since this dialog usually doesn't have person information (and so most of the lists and infolabels won't be relevant), you will need to modify it. You can use the condition `String.Contains(ListItem.FolderPath,type=person)` to check if the person info dialog is active.
+The call_auto method calls the VideoInfo dialog for all types of content. Since this dialog usually doesn't have person information (and so most of the lists and infolabels won't be relevant), you will need to modify it. You can use the condition `String.IsEqual(ListItem.Property(item.type),person)` to check if the person info dialog is active.
 
 #### Closing the Info Dialog
 If you need to close the info dialog for any reason (e.g. to play a video) then use the following command to reset all the paths and close the window manager:
