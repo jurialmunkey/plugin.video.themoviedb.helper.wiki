@@ -145,6 +145,7 @@ These are all the action keys that can be used in a step
 | "position": "{key}" | Match position in list to {key} |
 | "dialog": "True" | Open a dialog to select item |
 | "dialog": "Auto" | Play if only one item otherwise open dialog |
+| "keyboard": "{key}" | Input {key} into a pop-up keyboard dialog |
 | "title": "{key}" | Match ListItem.Title to {key} |
 | "year": "{key}" | Match ListItem.Year to {key} |
 | "originaltitle": "{key}" | Match ListItem.OriginalTitle to {key} |
