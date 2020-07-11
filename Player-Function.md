@@ -153,6 +153,7 @@ These are all the action keys that can be used in a step
 | "firstaired": "{key}" | Match first aired date to {key} |
 | "season": "{key}" | Match ListItem.Season to {key} |
 | "episode": "{key}" | Match ListItem.Episode to {key} |
+| "label": "{key}" | Match ListItem.Label to {key} |
 | "file": "{key}" | Match ListItem.FileNameAndPath to {key} |
 | "showtitle": "{key}" | Match ListItem.TvShowTitle to {key} |
 
