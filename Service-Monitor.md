@@ -132,6 +132,8 @@ Replace "PROPERTY" with the property name from the tables below
 | Episode | Episode Number |
 | Season | Season Number |
 | Last_Aired | Last Aired Date |
+| Last_Aired.Day | Last Aired Day |
+| Last_Aired.Long | Last Aired Long Format Date |
 | Last_Aired.Episode | Last Aired Episode |
 | Last_Aired.Name | Last Aired Name |
 | Last_Aired.TMDb_ID | Last Aired TMDb_ID |
@@ -140,7 +142,9 @@ Replace "PROPERTY" with the property name from the tables below
 | Last_Aired.Rating | Last Aired Rating |
 | Last_Aired.Votes | Last Aired Votes |
 | Last_Aired.Thumb | Last Aired Thumb |
-| Next_Aired | Next Aired Date|
+| Next_Aired | Next Aired Date |
+| Next_Aired.Day | Next Aired Day |
+| Next_Aired.Long | Next Aired Long Format Date |
 | Next_Aired.Episode | Next Aired Episode |
 | Next_Aired.Name | Next Aired Name |
 | Next_Aired.TMDb_ID | Next Aired TMDb_ID |
