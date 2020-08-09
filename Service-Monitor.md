@@ -273,7 +273,9 @@ Desaturate image. Usage is same as blur monitor
 | Output | `$INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]` |
 
 ## Color Monitor
-Match colors of image. Usage is same as blur monitor
+Match colors of image. Usage is same as blur monitor.
+Outputs main colour of image and a complimentary triadic colour using a 120 degree hue shift.
+Luminance and Saturation values can be fixed to a floating point value between 0.0 and 1.0
 
 | Color Monitor | |
 | :--- | :--- |
@@ -283,4 +285,4 @@ Match colors of image. Usage is same as blur monitor
 | Fixed Luminance (0.0 - 1.0) | `Skin.SetString(TMDbHelper.Colors.Luminance,0.75)` |
 | Fixed Saturation (0.0 - 1.0) | `Skin.SetString(TMDbHelper.Colors.Saturation,0.75)` |
 | Output Main | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Main)]` |
-| Output Complimentary (triadic 120 degree shift) | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Comp)]` |
+| Output Complimentary | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Comp)]` |
