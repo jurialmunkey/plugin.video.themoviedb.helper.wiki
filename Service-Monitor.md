@@ -263,20 +263,24 @@ $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
 ```
 
 ## Desaturate Monitor
+Desaturate image. Usage is same as blur monitor
 
-| DesaturateMonitor | TMDbHelper can also desaturate an image. This function works the same as the blur. |
+| Desaturate Monitor | |
 | :--- | :--- |
 | Enable | `Skin.ToggleSetting(TMDbHelper.EnableDesaturate)` |
 | Source | `SetProperty(TMDbHelper.Desaturate.SourceImage,poster,Home)` |
-| Fallback | `SetProperty(TMDbHelper.Desaturate.Fallback,special://skin/extras/backgrounds/background.jpg,Home)` |
-| Output | $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)] |
+| Fallback | `SetProperty(TMDbHelper.Desaturate.Fallback,path/image.jpg,Home)` |
+| Output | `$INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]` |
 
 ## Color Monitor
-TMDbHelper can also pull colors from a monitor image
+Match colors of image. Usage is same as blur monitor
 
-| | |
+| Color Monitor | |
 | :--- | :--- |
-| Enable | `Skin.ToggleSetting(TMDbHelper.EnableDesaturate)` |
-| Source | `SetProperty(TMDbHelper.Desaturate.SourceImage,poster,Home)` |
-| Fallback | `SetProperty(TMDbHelper.Desaturate.Fallback,special://skin/extras/backgrounds/background.jpg,Home)` |
-| Output | $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)] |
+| Enable | `Skin.ToggleSetting(TMDbHelper.EnableColors)` |
+| Source | `SetProperty(TMDbHelper.Colors.SourceImage,poster,Home)` |
+| Fallback | `SetProperty(TMDbHelper.Colors.Fallback,path/image.jpg,Home)` |
+| Fixed Luminance (0.0 - 1.0) | `Skin.SetString(TMDbHelper.Colors.Luminance,0.75)` |
+| Fixed Saturation (0.0 - 1.0) | `Skin.SetString(TMDbHelper.Colors.Saturation,0.75)` |
+| Output Main | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Main)]` |
+| Output Complimentary (triadic 120 degree shift) | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Comp)]` |
