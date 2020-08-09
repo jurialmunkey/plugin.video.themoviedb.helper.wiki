@@ -265,7 +265,6 @@ $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
 ## Desaturate Monitor
 TMDbHelper can also desaturate an image. This function works the same as the blur.
 
-| | |
 | :--- | :--- |
 | Enable | `Skin.ToggleSetting(TMDbHelper.EnableDesaturate)` |
 | Source | `SetProperty(TMDbHelper.Desaturate.SourceImage,poster,Home)` |
