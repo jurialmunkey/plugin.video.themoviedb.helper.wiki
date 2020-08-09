@@ -8,6 +8,8 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.Reset(TMDbHelper.Service) | Set service monitor to IDLE state |
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
 | Skin.ToggleSetting(TMDbHelper.EnableBlur) | [Enable blur image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#blur-monitor) |
+| Skin.ToggleSetting(TMDbHelper.EnableDesaturate) | [Enable desaturated image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#desaturate-monitor) |
+| Skin.ToggleSetting(TMDbHelper.EnableDesaturate) | [Enable desaturated image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#desaturate-monitor) |
 | Skin.ToggleSetting(TMDbHelper.DisableArtwork) | Disable additional artwork lookups |
 | Skin.ToggleSetting(TMDbHelper.DisablePersonStats) | Disable kodi db person statistics |
 | Skin.ToggleSetting(TMDbHelper.DisableExtendedProperties) | Disable additional properties such as Director.X.Name |
@@ -259,3 +261,13 @@ This image will be used for the blur if the specified source images are not avai
 ```
 $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
 ```
+
+## Desaturate Monitor
+TMDbHelper can also desaturate an image. This function works the same as the blur.
+
+| | |
+| :--- | :--- |
+| Enable | `Skin.ToggleSetting(TMDbHelper.EnableDesaturate)` |
+| Source | `SetProperty(TMDbHelper.Desaturate.SourceImage,poster,Home)` |
+| Fallback | `SetProperty(TMDbHelper.Desaturate.Fallback,special://skin/extras/backgrounds/background.jpg,Home)` |
+| Output | $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)] |
