@@ -80,7 +80,7 @@ For instance, to specify an additional German (de) look-up we would place `"lang
     "plugin"            : "plugin.video.youtube",
 ```
 
-Now when this player is used, TMDbHelper will grab the German translation of the title and plot and place. The translations are placed into the corresponding keys with the language code at the front - e.g. `{de_title}` `{de_plot}` etc.
+Now when this player is used, TMDbHelper will grab the German translation of the title and plot. The translated values are placed into the corresponding keys with the language code at the front - e.g. `{de_title}` `{de_plot}` etc.
 
 The following keys get translations:
 `title` `showname` `clearname` `tvshowtitle` `name` `plot`
