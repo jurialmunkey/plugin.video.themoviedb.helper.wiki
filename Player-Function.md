@@ -69,6 +69,26 @@ These special suffixes will replaces spaces in the value of a key with a special
 | {KEY_escaped+} | double url percent encode keys - spaces as `%252B` i.e. `+` |
 
 
+## Translations of Item Keys
+By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might require specific translated values. To help with these plugins it is possible to also specify an iso_639_1 two letter language code. By specifying a language code, the player file will do an additional request to TMDb to get translated values for title and plot.
+
+For instance, to specify an additional German (de) look-up we would place `"language": "de"` into the player like so:
+```json
+{
+    "name"              : "YouTube",
+    "language"          : "de",
+    "plugin"            : "plugin.video.youtube",
+```
+
+Now when this player is used, TMDbHelper will grab the German translation of the title and plot and place. The translations are placed into the corresponding keys with the language code at the front - e.g. `{de_title}` `{de_plot}` etc.
+
+The following keys get translations:
+`title` `showname` `clearname` `tvshowtitle` `name` `plot`
+
+It is also possible to get url encoded versions of the keys - e.g.
+`{de_title_-}` `{de_title_escaped}` `{de_title_meta_url+}` etc.
+
+If no translation is available for that particular key, the value falls back to the default value e.g. `{de_title}` will return `{title}` if there is no German translation available for the title.
 
 
 
