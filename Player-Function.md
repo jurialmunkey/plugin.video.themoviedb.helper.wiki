@@ -112,12 +112,14 @@ You may also wish to show a different player if some info is not available. To d
 
 
 ## Fallback Player
-You can specify a fallback player if the player fails to find a playable item (or if the default player is not available due to an empty asserted key value).
+You can specify a fallback player if the player fails to retrieve a url to open (or if the default player is not available due to an empty asserted key value).
 
 For instance, to have the Netflix play_movie player fallback to Youtube search_movie player, add to the Netflix player file:
 ```
 "fallback": {"play_movie": "youtube.json search_movie"}
 ```
+
+NOTE: Fallback is only used if TMDbHelper fails to retrieve a URL from the plugin being called. It does NOT check if the plugin being called was able to successfully play a file if that URL first runs a script. For instance, suppose a plugin that needs to scrape sources before playing. Because TMDbHelper received a URL and was able to run it successfully then it will NOT use the fallback even if ultimately no playable sources were found in the plugin.
 
 
 ## Additional Steps
