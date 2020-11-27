@@ -176,8 +176,8 @@ These are all the action keys that can be used in a step
 | "file": "{key}" | Match ListItem.FileNameAndPath to {key} |
 | "showtitle": "{key}" | Match ListItem.TvShowTitle to {key} |
 
-| Special Action | Description |
-| :----------------------- | :--- |
+| Special Action ----------------------- | Description |
+| :--- | :--- |
 | "position": "{key}" | Matches based upon index position of item list. Value in {key} is index position to use. Useful to match season or episode in plugins that don't give season or episode numbers to match. |
 | "dialog": "True" | Open a dialog to select item. Useful for plugins that open into a folder of selectable sources. Also useful for plugins where matching in one of the steps is difficult and user input is preferred to select item. Optionally can use "Auto" instead of "True" for automatic selection of single items when only one result returned. |
 | "keyboard": "{key}" | Input {key} into a pop-up keyboard dialog. Useful for plugins that only allow searching via keyboard input and don't expose a search end point that allows passing the query directly to the plugin url.  |
