@@ -57,7 +57,7 @@ Curly brace {keys} are used to format the url with the appropriate info.
 
 
 ## Special Suffixes
-These special suffixes will replaces spaces in the value of a key with a special character
+These special suffixes will replaces spaces and urlencode the values of a key
 
 | Key | Description |
 | :--- | :--- |
