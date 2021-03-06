@@ -215,6 +215,7 @@ Replace "PROPERTY" with the property name from the tables below
 | Metacritic_Rating | Metacritic Rating (OMDb) |
 | IMDb_Rating | IMDb_Rating (OMDb) |
 | IMDb_Votes | IMDb_Votes (OMDb) |
+| Top250 | IMDb Top250 Rank (Trakt) |
 | RottenTomatoes_Rating | RottenTomatoes_Rating (OMDb) |
 | RottenTomatoes_Image | RottenTomatoes_Image (OMDb) |
 | RottenTomatoes_ReviewsTotal | RottenTomatoes_ReviewsTotal (OMDb) |
