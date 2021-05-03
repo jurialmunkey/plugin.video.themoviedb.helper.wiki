@@ -226,6 +226,20 @@ Replace "PROPERTY" with the property name from the tables below
 | RottenTomatoes_UserReviews | RottenTomatoes_UserReviews (OMDb) |
   
 
+### Artwork
+| Property | Description |
+| :--- | :--- |
+| icon | icon |
+| poster | poster |
+| thumb | thumb |
+| fanart | fanart |
+| discart | discart |
+| clearart | clearart |
+| clearlogo | clearlogo |
+| landscape | landscape |
+| banner | banner |
+
+Note: Many of these artwork types are only available if the user enables Fanart TV lookups for the service monitor in TMDbH settings. Otherwise only artwork from TMDb is used (poster/fanart/thumb).
 
 ## Blur Monitor
 TMDbHelper also provides a simple blur monitor.
