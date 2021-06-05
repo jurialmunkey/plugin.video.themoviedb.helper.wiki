@@ -43,8 +43,8 @@ Curly brace {keys} are used to format the url with the appropriate info.
 | {premiered} | `premiered date YYYY-MM-DD` |
 | {released} | `release data YYYY-MM-DD` |
 | {showname} | `tvshow title` |
-| {showyear} | `tvshow pilot year` |
-| {showpremiered} | `tvshow pilot premiered` |
+| {showyear} | `tvshow year (of first season / pilot episode)` |
+| {showpremiered} | `tvshow premiered (pilot episode date)` |
 | {clearname} | `title` `tvshow title` |
 | {thumbnail} | `thumb image` |
 | {poster} | `poster image` |
