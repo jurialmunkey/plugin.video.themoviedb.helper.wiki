@@ -36,20 +36,20 @@ Curly brace {keys} are used to format the url with the appropriate info. The {ke
 | {tvdb} | `tvdb id` |
 | {trakt} | `trakt number id` |
 | {slug} | `trakt slug id` |
-| {name} | `title (year)` `title S01E01` |
-| {year} | `year only` |
+| {name} | `movie title (year)` `tvshow title S01E01` |
+| {year} | `year` |
 | {season} | `season number` |
 | {episode} | `episode number` |
-| {premiered} | `premiered date YYYY-MM-DD` |
-| {released} | `release data YYYY-MM-DD` |
+| {premiered} | `premiered date in YYYY-MM-DD format` |
+| {released} | `release date in YYYY-MM-DD format` |
 | {showname} | `tvshow title` |
-| {showyear} | `tvshow year (of first season / pilot episode)` |
-| {showpremiered} | `tvshow premiered (pilot episode date)` |
-| {clearname} | `title` `tvshow title` |
+| {showyear} | `tvshow year of pilot episode` |
+| {showpremiered} | `tvshow premiered date of pilot episode` |
+| {clearname} | `movie title` `tvshow title` |
 | {thumbnail} | `thumb image` |
 | {poster} | `poster image` |
 | {fanart} | `fanart image` |
-| {title} | `title` `episode title` |
+| {title} | `movie title` `episode title` |
 | {epid} | `tvdb episode id` |
 | {epimdb} | `imdb episode id` |
 | {eptmdb} | `tmdb episode id` |
