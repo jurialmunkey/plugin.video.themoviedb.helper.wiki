@@ -26,7 +26,7 @@ Use play_movie/episode if the url will directly play the item (will display as "
 Use search_movie/episode if the url will open a search folder of items (will display as "Search NAME").
 
 ## Available Keys
-Curly brace {keys} are used to format the url with the appropriate info.
+Curly brace {keys} are used to format the url with the appropriate info. The {key} is replaced by the info about the item as specified in the below table. Where there are two info values in the table below, the first is used for movies and the second for tvshows.
 
 | Key | Info |
 | :--- | :--- |
@@ -49,7 +49,7 @@ Curly brace {keys} are used to format the url with the appropriate info.
 | {thumbnail} | `thumb image` |
 | {poster} | `poster image` |
 | {fanart} | `fanart image` |
-| {title} | `movie / episode title` |
+| {title} | `title` `episode title` |
 | {epid} | `tvdb episode id` |
 | {epimdb} | `imdb episode id` |
 | {eptmdb} | `tmdb episode id` |
