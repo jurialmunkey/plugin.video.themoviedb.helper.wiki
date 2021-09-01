@@ -111,7 +111,7 @@ URL encoded versions of the keys are also generated and accepted in the player f
 
 If no translation is available for that particular key, the value falls back to the default value e.g. `{de_title}` will return `{title}` if there is no German translation available for the title.
 
-
+NOTE: Because the default language of the TMDb API is English, English translations are not provided in the get translations API call. If your TMDbH language is set to a language other than English and you have a player which requires English titles, you will need to use the slower api_language override option above instead.
 
 
 
