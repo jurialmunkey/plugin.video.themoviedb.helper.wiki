@@ -82,7 +82,7 @@ You can specify the language and country override using the api_language option 
 ```json
 {
     "name"              : "YouTube",
-    "api_language"      : "en_US",
+    "api_language"      : "en-US",
     "plugin"            : "plugin.video.youtube",
 ```
 
