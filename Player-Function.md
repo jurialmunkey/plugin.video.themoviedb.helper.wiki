@@ -75,7 +75,7 @@ These special suffixes will replaces spaces and urlencode the values of a key
 ## API Language and Country
 By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might require information from a specific region and language. As of v4.3.38 there are two methods to do so: the slower API language override method; and the faster translation method.
 
-### Force API Language and Country Override (Slower) 
+#### Force API Language and Country Override (Slower) 
 You can use this method to force the player to look up ALL the item details again using the specified language and country code. The original values will be overwritten with the new values.
 
 You can specify the language and country override using the api_language option like so (this example will force the lookup to be English US).
@@ -88,7 +88,7 @@ You can specify the language and country override using the api_language option 
 
 If your player only requires the movie/tvshow/episode title to be translated to a language other than English, you should use the faster title key translation method listed below instead.
 
-### Title Key Translation (Faster)
+#### Title Key Translation (Faster)
 You can get the player to lookup foreign language translations for the Movie/TvShow/Episode title. Unlike the above forced override, this method instead adds the translated title as a separate key.
 
 You can specify the translation lookup using the "language" option like so (this example will get German ("de") translations of the title)
