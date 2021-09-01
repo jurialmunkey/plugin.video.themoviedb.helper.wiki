@@ -72,10 +72,26 @@ These special suffixes will replaces spaces and urlencode the values of a key
 | {KEY_escaped+} | double url percent encode keys - spaces as `%252B` i.e. `+` |
 
 
-## Translations of Item Keys
-By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might only accept values in a specific language. To help with these plugins it is possible to also specify an iso_639_1 two letter language code in the player file. When the user attempts to play using a player with a language specified, TMDbHelper will do an additional lookup to get the translated values from TMDb.
+## API Language and Country
+By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might require information from a specific region and language. As of v4.3.38 there are two methods to do so: the slower API language override method; and the faster translation method.
 
-For instance, to specify an additional German (de) look-up we would place `"language": "de"` into the player like so:
+### Force API Language and Country Override (Slower) 
+You can use this method to force the player to look up ALL the item details again using the specified language and country code. The original values will be overwritten with the new values.
+
+You can specify the language and country override using the api_language option like so (this example will force the lookup to be English US).
+```json
+{
+    "name"              : "YouTube",
+    "api_language"      : "en_US",
+    "plugin"            : "plugin.video.youtube",
+```
+
+If your player only requires the movie/tvshow/episode title to be translated to a language other than English, you should use the faster title key translation method listed below instead.
+
+### Title Key Translation (Faster)
+You can get the player to lookup foreign language translations for the Movie/TvShow/Episode title. Unlike the above forced override, this method instead adds the translated title as a separate key.
+
+You can specify the translation lookup using the "language" option like so (this example will get German ("de") translations of the title)
 ```json
 {
     "name"              : "YouTube",
@@ -83,7 +99,7 @@ For instance, to specify an additional German (de) look-up we would place `"lang
     "plugin"            : "plugin.video.youtube",
 ```
 
-Now when this player is used, TMDbHelper will do an additional lookup specifically to retrieve the German translation of the title and plot. The translated values are placed into the corresponding keys with the language code at the front - e.g. `{de_title}` `{de_plot}`
+For this player TMDbHelper will add a translation lookup to retrieve the German translation of the title and plot in _addition_ to the language and country specified in the settings. The translated values are placed into the corresponding keys with the language code at the front - e.g. `{de_title}` `{de_plot}`. This option has the added advantage of allowing you to mix the translated title with your default language, something which can be particularly useful for regex matching using an OR operator (e.g. you could check "{title}|{de_title}")
 
 Translations are retrieved for the following keys: 
 `title` `showname` `clearname` `tvshowtitle` `name` `plot`
