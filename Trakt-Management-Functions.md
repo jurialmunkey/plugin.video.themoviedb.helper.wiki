@@ -7,7 +7,7 @@ RunScript(plugin.video.themoviedb.helper,sync_trakt,type=movie,tmdb_id=ID)
 RunScript(plugin.video.themoviedb.helper,sync_trakt,type=tv,tmdb_id=ID)
 RunScript(plugin.video.themoviedb.helper,sync_trakt,type=tv,tmdb_id=ID,season=SEASON,episode=EPISODE)
 ```
-Replace ID|SEASON|EPISODE with the appropriate $INFO[ListItem.Infolabel]
+Replace ID|SEASON|EPISODE with the appropriate $INFO[]
 
 If you do not have TMDb ID, you can do a lookup using a combination of query|imdb_id|tvdb_id|year instead
 
