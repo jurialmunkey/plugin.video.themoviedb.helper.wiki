@@ -7,6 +7,8 @@ TMDbHelper provides lists to retrieve episodes airing on a certain day or within
 | Library | `plugin://plugin.video.themoviedb.helper?info=library_nextaired&amp;startdate=0&amp;days=1` |
 | Trakt | `plugin://plugin.video.themoviedb.helper?info=trakt_calendar&amp;startdate=0&amp;days=1` |
 
+These lists are particularly useful if you want to create a Custom Skin Window as a replacement for Next Aired. Because the lists are provided as plugin paths, there is greater degree of flexibility in choosing which lists to display.
+
 ## Available parameters
 
 | Param | Description |
