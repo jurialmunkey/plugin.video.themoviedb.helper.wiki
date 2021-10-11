@@ -1,0 +1,44 @@
+## Next Aired Calendar
+
+TMDbHelper provides lists to retrieve episodes airing on a certain day or within a certain range. These lists can be based off the library or the user's trakt account.
+
+| Examples |  |
+| :--- | :--- |
+| Library | `plugin://plugin.video.themoviedb.helper?info=library_nextaired&amp;startdate=0&amp;days=1` |
+| Trakt | `plugin://plugin.video.themoviedb.helper?info=trakt_calendar&amp;startdate=0&amp;days=1` |
+
+## Available parameters
+
+| Param | Description |
+| :--- | :--- |
+| `&amp;startdate=` | The number of days from today to start the range from. `startdate=0` is Today, `startdate=1` is Tomorrow. Accepts negative values e.g. `startdate=-1` is Yesterday and `startdate=-7` is one week ago. |
+| `&amp;days=1` | The number of days to include in the range starting from the startdate. e.g. `startdate=0&amp;days=1` contains episodes airing today; `startdate=0&amp;days=7`contains episodes airing this week; `startdate=-14&amp;days=14`contains episodes airing in the last fortnight |
+
+## Special ListItem.Infolabels for Calendar episodes
+
+| Infolabel | Description |
+| :--- | :--- |
+| `ListItem.Property(air_date)` | Formatted air date using "Long date format" setting in Kodi Settings > Interface > Region > |
+| `ListItem.Property(air_time)` | Formatted air time using "Time format" setting in Kodi Settings > Interface > Region > |
+| `ListItem.Property(air_day)` | Formatted air day using "%A" e.g. "Monday" "Tuesday" etc. |
+| `ListItem.Property(air_day_short)` | Formatted air day using "%a" e.g. "Mon" "Tues" etc. |
+| `ListItem.Property(air_date_short)` | Formatted air date using "%d %b" e.g. "25-Oct" "05-Sep" etc. |
+| `ListItem.Year` | Formatted air date using "%Y" e.g. "2021" |
+| `ListItem.Premiered` | Formatted air date using "Short date format" setting in Kodi Settings > Interface > Region >  |
+| `ListItem.Property(widget)` | Contains information about the calendar list startdate and days setting. See below table for possible values |
+
+
+## ListItem.Property(widget)
+
+| Params | Output |
+| :--- | :--- |
+| `&amp;days=1&amp;startdate=-1` | "Yesterday" |
+| `&amp;days=1&amp;startdate=0` | "Today" |
+| `&amp;days=1&amp;startdate=1` | "Tomorrow" |
+| `&amp;days=1&amp;startdate=[<-1|>1]` | "Monday" "Tuesday" etc. |
+| `&amp;days=7&amp;startdate=0` | "This Week" |
+| `&amp;days=7&amp;startdate=-7` | "Last Week" |
+| `&amp;days=14&amp;startdate=0` | "This Fortnight" |
+| `&amp;days=14&amp;startdate=-14` | "Last Fortnight" |
+| `&amp;days=30&amp;startdate=0` | "This Month" |
+| `&amp;days=30&amp;startdate=-30` | "Last Month" |
