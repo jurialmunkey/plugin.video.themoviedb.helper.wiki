@@ -35,7 +35,7 @@ TMDbHelper provides lists to retrieve episodes airing on a certain day or within
 | `&amp;days=1&amp;startdate=-1` | "Yesterday" |
 | `&amp;days=1&amp;startdate=0` | "Today" |
 | `&amp;days=1&amp;startdate=1` | "Tomorrow" |
-| `&amp;days=1&amp;startdate=[<-1|>1]` | "Monday" "Tuesday" etc. |
+| `&amp;days=1&amp;startdate=[<-1 OR >1]` | "Monday" "Tuesday" etc. |
 | `&amp;days=7&amp;startdate=0` | "This Week" |
 | `&amp;days=7&amp;startdate=-7` | "Last Week" |
 | `&amp;days=14&amp;startdate=0` | "This Fortnight" |
