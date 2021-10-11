@@ -14,7 +14,7 @@ These lists are particularly useful if you want to create a Custom Skin Window a
 | Param | Description |
 | :--- | :--- |
 | `&amp;startdate=` | The number of days from today to start the range from. e.g. `startdate=0` is Today, `startdate=1` is Tomorrow. Accepts negative values e.g. `startdate=-1` is from Yesterday and `startdate=-7` is from one week ago. |
-| `&amp;days=` | The number of days to include in the range starting from the startdate. Any combination can be used to capture a specific range e.g. `startdate=0&amp;days=1` contains episodes airing today; `startdate=0&amp;days=7`contains episodes airing this week; `startdate=-1&amp;days=8`contains episodes airing this week and also includes yesterday; `startdate=-7&amp;days=14`contains episodes airing from last week AND this week; etc. |
+| `&amp;days=` | The number of days to include in the range starting from the startdate. Any combination can be used to capture a specific range e.g. `startdate=0&amp;days=1` contains episodes airing today; `startdate=1&amp;days=1` contains episodes airing tomorrow; `startdate=0&amp;days=7`contains episodes airing this week; `startdate=-1&amp;days=8`contains episodes airing this week and also includes yesterday; `startdate=-7&amp;days=14`contains episodes airing from last week AND this week; etc. |
 
 ## Special ListItem.Infolabels for Calendar episodes
 
