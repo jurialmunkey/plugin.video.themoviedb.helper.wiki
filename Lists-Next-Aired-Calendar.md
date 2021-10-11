@@ -32,7 +32,9 @@ These lists are particularly useful if you want to create a Custom Skin Window a
 
 ## ListItem.Property(widget)
 
-| Params | Output |
+This property contains a formatted label based upon the settings of the particular list. It is useful if you want to show a "heading" label for the list.
+
+| Plugin Path Params | Output in Property(widget) |
 | :--- | :--- |
 | `&amp;days=1&amp;startdate=-1` | "Yesterday" |
 | `&amp;days=1&amp;startdate=0` | "Today" |
