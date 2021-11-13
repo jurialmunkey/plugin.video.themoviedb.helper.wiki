@@ -297,8 +297,8 @@ Desaturate image. Usage is same as blur monitor
 | Enable | `Skin.ToggleSetting(TMDbHelper.EnableDesaturate)` |
 | Source | `SetProperty(TMDbHelper.Desaturate.SourceImage,poster,Home)` |
 | Fallback | `SetProperty(TMDbHelper.Desaturate.Fallback,path/image.jpg,Home)` |
-| Output | `$INFO[Window(Home).Property(TMDbHelper.ListItem.DesaturateImage)]` |
-| Output | `$INFO[Window(Home).Property(TMDbHelper.ListItem.DesaturateImage.Original)]` |
+| Output Image | `$INFO[Window(Home).Property(TMDbHelper.ListItem.DesaturateImage)]` |
+| Original Image | `$INFO[Window(Home).Property(TMDbHelper.ListItem.DesaturateImage.Original)]` |
 
 ## Color Monitor
 Match colors of image. Usage is same as blur monitor.
