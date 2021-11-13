@@ -39,11 +39,16 @@ Replace "PROPERTY" with the property name from the tables below
 | Rating | TMDb Average Rating |
 | Votes | TMDb Number of Votes |
 | Premiered | Premiered |
+| Premiered_Long | Premiered formatted with Kodi longdate settings |
+| Premiered_Custom | Premiered formatted using custom strftime `Skin.SetString(TMDbHelper.Date.Format,%d %b %Y)` see https://strftime.org/ for formatting string options |
 | Year | Year |
 | IMDbNumber | IMDb Number |
 | Status | Status Airing Cancelled etc. |
 | Genre | List of Genres |
-| Duration | Duration |
+| Duration | Total Minutes e.g. 3hr12m will return 192 |
+| Duration_H | Hours Portion e.g. 3hr12m will return 3 |
+| Duration_M | Minutes Portion e.g. 3hr12m will return 12 |
+| Duration_HHMM | Formatted HH:MM e.g. 3hr12m will return 03:12 |
 | Studio | List of Studios |
 | Country | List of Countries |
 | MPAA | Certification |
@@ -271,6 +276,11 @@ SetProperty(TMDbHelper.Blur.SourceImage,Art(tvshow.fanart)|Art(fanart)|Art(tvsho
 SetProperty(TMDbHelper.Blur.Fallback,special://skin/extras/backgrounds/background.jpg,Home)
 ```
 This image will be used for the blur if the specified source images are not available.
+
+### Manual RunScript
+```
+RunScript(plugin.video.themoviedb.helper,blur_image=special://skin/extras/backgrounds/background.jpg)
+```
 
 ### Output Blur Image
 ```
