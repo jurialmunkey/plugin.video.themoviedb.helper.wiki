@@ -9,7 +9,7 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
 | Skin.ToggleSetting(TMDbHelper.EnableBlur) | [Enable blur image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#blur-monitor) |
 | Skin.ToggleSetting(TMDbHelper.EnableDesaturate) | [Enable desaturated image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#desaturate-monitor) |
-| Skin.ToggleSetting(TMDbHelper.EnableDesaturate) | [Enable desaturated image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#desaturate-monitor) |
+| Skin.ToggleSetting(TMDbHelper.EnableColors) | [Enable color monitor image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#color-monitor) |
 | Skin.ToggleSetting(TMDbHelper.DisableArtwork) | Disable additional artwork lookups |
 | Skin.ToggleSetting(TMDbHelper.DisablePersonStats) | Disable kodi db person statistics |
 | Skin.ToggleSetting(TMDbHelper.DisableExtendedProperties) | Disable additional properties such as Director.X.Name |
