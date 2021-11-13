@@ -285,7 +285,9 @@ RunScript(plugin.video.themoviedb.helper,blur_image=special://skin/extras/backgr
 ### Output Blur Image
 ```
 $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
+$INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage.Original)]
 ```
+Original contains the unblurred image to allow syncing of image change with blur
 
 ## Desaturate Monitor
 Desaturate image. Usage is same as blur monitor
@@ -296,6 +298,7 @@ Desaturate image. Usage is same as blur monitor
 | Source | `SetProperty(TMDbHelper.Desaturate.SourceImage,poster,Home)` |
 | Fallback | `SetProperty(TMDbHelper.Desaturate.Fallback,path/image.jpg,Home)` |
 | Output | `$INFO[Window(Home).Property(TMDbHelper.ListItem.DesaturateImage)]` |
+| Output | `$INFO[Window(Home).Property(TMDbHelper.ListItem.DesaturateImage.Original)]` |
 
 ## Color Monitor
 Match colors of image. Usage is same as blur monitor.
