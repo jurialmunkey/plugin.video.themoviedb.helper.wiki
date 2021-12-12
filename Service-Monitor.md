@@ -7,6 +7,7 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.SetBool(TMDbHelper.Service) | Set service monitor to ACTIVE state |
 | Skin.Reset(TMDbHelper.Service) | Set service monitor to IDLE state |
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
+| SetProperty(TMDbHelper.ServicePause,1) | Pause the service monitor while the current window is active and has sfocus. Use with <onload> to stop a custom dialog from updating the service monitor. Optionally can specify a window ID `SetProperty(TMDbHelper.ServicePause,1,WINDOWID)` to set for a specific window before activating. |
 | Skin.ToggleSetting(TMDbHelper.EnableBlur) | [Enable blur image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#blur-monitor) |
 | Skin.ToggleSetting(TMDbHelper.EnableDesaturate) | [Enable desaturated image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#desaturate-monitor) |
 | Skin.ToggleSetting(TMDbHelper.EnableColors) | [Enable color monitor](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#color-monitor) |
