@@ -233,7 +233,9 @@ Replace "PROPERTY" with the property name from the tables below
 
 
 ### Watched Providers
-Information is provided by JustWatch via the TMDb API for services on which the item is available for streaming, download, rent or buy. You *MUST* display the JustWatch logo and attribute this data as being from JustWatch whenever you use it.
+Information is provided by JustWatch via the TMDb API for services on which the item is available for streaming, download, rent or buy. You *MUST* display the JustWatch logo and attribute this data as being from JustWatch whenever you use it.  
+
+
 ![](https://i.imgur.com/ORdr24P.png)
 
 | Property | Description |
