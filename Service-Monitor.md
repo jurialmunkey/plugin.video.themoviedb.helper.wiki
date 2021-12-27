@@ -230,7 +230,19 @@ Replace "PROPERTY" with the property name from the tables below
 | RottenTomatoes_Consensus | RottenTomatoes_Consensus (OMDb) |
 | RottenTomatoes_UserMeter | RottenTomatoes_UserMeter (OMDb) |
 | RottenTomatoes_UserReviews | RottenTomatoes_UserReviews (OMDb) |
-  
+
+
+### Watched Providers
+Information is provided by JustWatch via the TMDb API for services on which the item is available for streaming, download, rent or buy. You *MUST* display the JustWatch logo and attribute this data as being from JustWatch whenever you use it.
+![](https://i.imgur.com/ORdr24P.png)
+
+| Property | Description |
+| :--- | :--- |
+| Provider.X.Name | Name of the provider |
+| Provider.X.Icon | Icon of the provider |
+| Provider.X.Type | The format the provider has the item e.g. Rent, Buy, Flatrate |
+| Provider.X.ID | The ID of the provider on JustWatch |
+
 
 ### Artwork
 | Property | Description |
