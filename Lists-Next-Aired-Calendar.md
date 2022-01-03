@@ -29,6 +29,21 @@ These lists are particularly useful if you want to create a Custom Skin Window a
 | `ListItem.Premiered` | Formatted air date using "Short date format" setting in Kodi Settings > Interface > Region >  |
 | `ListItem.Property(widget)` | Contains information about the calendar list startdate and days setting. See below table for possible values |
 
+NOTE: By default a tvshow with multiple episodes airing on the same day will be "stacked" into a single item in the calendar. The following `stacked_` properties are only available if the item has been stacked.
+
+| Infolabel | Description |
+| :--- |  :--- |
+| ListItem.Property(stacked_count) | Number of episodes in the stack |
+| ListItem.Property(stacked_labels) | Comma separated list of episode labels e.g. `5x01 - Ep1Title, 5x02 - Ep2Title, 5x03 - Ep3Title` |
+| ListItem.Property(stacked_titles) |  Comma separated list of episode titles e.g. `Ep1Title, Ep2Title, Ep3Title` |
+| ListItem.Property(stacked_episodes) | Comma separated lists of episode numbers e.g. `5x01, 5x02, 5x03` |
+| ListItem.Property(stacked_first) | First episode number in the stack e.g. `5x01` |
+| ListItem.Property(stacked_last) | Last episode number in the stack e.g. `5x03` |
+| ListItem.Property(stacked_first_episode) | First episode number in the stack without formatting e.g. `1` |
+| ListItem.Property(stacked_last_episode) | Last episode number in the stack without formatting e.g. `3` |
+| ListItem.Property(stacked_first_season) | First season number in the stack without formatting e.g. `5` |
+| ListItem.Property(stacked_last_season) | Last season number in the stack without formatting e.g. `5` |
+
 
 ## ListItem.Property(widget)
 
