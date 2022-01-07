@@ -19,5 +19,3 @@ Some lists require a user to authenticate their Trakt account
 | Liked Lists  | `plugin://plugin.video.themoviedb.helper?info=trakt_likedlists&amp;type=both` | `both`  |
 | Your Lists  | `plugin://plugin.video.themoviedb.helper?info=trakt_mylists&amp;type=both` | `both`  |
 | Specific List by a User  | `plugin://plugin.video.themoviedb.helper?info=trakt_userlist&amp;type=both&amp;list_slug=get-to-the-choppa&amp;user_slug=justin` | `both`  |
-
-
