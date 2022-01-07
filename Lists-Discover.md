@@ -3,7 +3,7 @@
 | Example | `plugin://plugin.video.themoviedb.helper?info=discover&amp;type=movie&amp;with_cast=$INFO[ListItem.Label]` |
 | :--- | :--- |
 
-## Available parameters
+## Available Parameters
 Discover allows for complex searches using the following parameters
 
 | Param | Description |
@@ -26,7 +26,7 @@ Discover allows for complex searches using the following parameters
 | `&amp;filter_key=KEY&amp;filter_value=VALUE` | Only include items that have the specified key that matches the specified value. |
 | `&amp;exclude_key=KEY&amp;exclude_value=VALUE` | Exclude all items that have the specified key that matches the specified value. |
 
-## Additional Widget Params
+## Additional Widget Parameters
 | Param | Description |
 | :--- | :--- |
 | `&amp;nextpage=true` | Displays the "Next Page" item at the end of lists with a next page. Set to `false` to override any user settings and force the nextpage item to be hidden. |
