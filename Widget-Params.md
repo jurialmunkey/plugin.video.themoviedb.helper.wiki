@@ -1,6 +1,5 @@
 ## Additional Params
-TMDbHelper provides some additional params for use with widgets. All below params are set to False by default. Only include the param if you wish to set it to True. 
-
+TMDbHelper provides some additional params for use with widgets.
 
 | Param | Description |
 | :--- | :--- |
