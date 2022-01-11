@@ -4,9 +4,14 @@ Some lists require a user to authenticate their Trakt account
 | Name | Path | Types |
 | :--- | :--- | :--- |
 | Watchlist  | `plugin://plugin.video.themoviedb.helper?info=trakt_watchlist&amp;type=movie` | `movie` `tv`  |
+| In-Progress (Unfinished Shows / Movies) | `plugin://plugin.video.themoviedb.helper?info=trakt_inprogress&amp;type=tv` | `movie` `tv`  |
+| On Deck (Unfinished Episodes)  | `plugin://plugin.video.themoviedb.helper?info=trakt_ondeck&amp;type=tv` | `tv`  |
+| Still to Watch (Watchlist + In-Progress) | `plugin://plugin.video.themoviedb.helper?info=trakt_towatch&amp;type=movie` | `movie` `tv`  |
+| Next Episodes | `plugin://plugin.video.themoviedb.helper?info=trakt_nextepisodes&amp;type=tv` | `tv`  |
+| Recommended Because You Recently Watched | `plugin://plugin.video.themoviedb.helper?info=trakt_becauseyouwatched&amp;type=tv` | `movie` `tv`  |
+| Recommended Because You Most Watched | `plugin://plugin.video.themoviedb.helper?info=trakt_becausemostwatched&amp;type=tv` | `movie` `tv`  |
 | History | `plugin://plugin.video.themoviedb.helper?info=trakt_history&amp;type=movie` | `movie` `tv`  |
 | Most Watched| `plugin://plugin.video.themoviedb.helper?info=trakt_mostwatched&amp;type=movie` | `movie` `tv`  |
-| In-Progress  | `plugin://plugin.video.themoviedb.helper?info=trakt_inprogress&amp;type=tv` | `tv`  |
 | Recommend | `plugin://plugin.video.themoviedb.helper?info=trakt_recommendations&amp;type=movie` | `movie` `tv`  |
 | Your Shows Airing This Week  | `plugin://plugin.video.themoviedb.helper?info=trakt_myairing&amp;type=tv` | `tv`  |
 | Trending  | `plugin://plugin.video.themoviedb.helper?info=trakt_trending&amp;type=movie` | `movie` `tv`  |
