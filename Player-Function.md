@@ -1,10 +1,21 @@
 ## Player Function
 | Type | Path |
 | :--- | :--- |
-| Movie | `RunPlugin(plugin://plugin.video.themoviedb.helper?info=play&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;type=movie)` |
-| Episode | `RunPlugin(plugin://plugin.video.themoviedb.helper?info=play&amp;tmdb_id=$INFO[ListItem.Property(tvshow.tmdb_id)]&amp;type=episode&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])` 
+| Movie | `Runscript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
+| Episode | `Runscript(plugin.video.themoviedb.helper,play=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
 
-The player function will automatically play the local file if found in the library. If the item is not found, the plugin will display a pop-up dialog for the user to select from a list of external players.
+Optional params to help identify the item to play
+`query=`, `year=`, `ep_year=`, `imdb_id=`, `tmdb_id=`, `tvdb_id=`
+
+By default the play function will attempt to play using the default player settings. You can override the default player and force the player dialog by adding `ignore_default=true` param.
+
+Alternatively, you can play using a specific player with `play_using=` instead of play:
+| Type | Path |
+| :--- | :--- |
+| Movie | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
+| Episode | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
+
+The `play_using` function will use the `play_episode|movie` method of the player. You can use the `search_episode|movie` methods by adding `mode=search` param.
 
 ## Player Files
 Put user created player files in `userdata/addon_data/plugin.video.themoviedb.helper/players/`
