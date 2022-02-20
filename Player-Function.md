@@ -39,7 +39,7 @@ Use search_movie/episode if the url will open a search folder of items (will dis
 ## Available Keys
 Curly brace {keys} are used to format the url with the appropriate info. The {key} is replaced by the info about the item as specified in the below table. Where there are two info values in the table below, the first is used for movies and the second for tvshows.
 
-For plugin:// URLs you will need to make sure that you are using the correct encoding that the plugin expects. See the "Special Suffixes" section below.
+For plugin:// URLs you will need to make sure that you are using the correct encoding that the plugin expects. See the [Special Suffixes](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Player-Function#special-suffixes) section for more details.
 
 | Key | Info |
 | :--- | :--- |
