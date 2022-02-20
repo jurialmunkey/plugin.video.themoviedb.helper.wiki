@@ -39,6 +39,8 @@ Use search_movie/episode if the url will open a search folder of items (will dis
 ## Available Keys
 Curly brace {keys} are used to format the url with the appropriate info. The {key} is replaced by the info about the item as specified in the below table. Where there are two info values in the table below, the first is used for movies and the second for tvshows.
 
+For plugin:// URLs you will need to make sure that you are using the correct encoding that the plugin expects. See the "Special Suffixes" section below.
+
 | Key | Info |
 | :--- | :--- |
 | {id} | `tmdb id` `tvdb id` |
@@ -71,7 +73,7 @@ Curly brace {keys} are used to format the url with the appropriate info. The {ke
 
 
 ## Special Suffixes
-These special suffixes will replaces spaces and urlencode the values of a key
+Many plugins expect the plugin:// URI to have a specific encoding. You can apply different encoding types by appending an encoding suffix to the key name as listed in the table below. 
 
 | Key | Description |
 | :--- | :--- |
@@ -81,6 +83,10 @@ These special suffixes will replaces spaces and urlencode the values of a key
 | {KEY_url+} | url percent encode keys - spaces as `%2B` i.e. `+` |
 | {KEY_escaped} | double url percent encode keys - spaces as `%2520` |
 | {KEY_escaped+} | double url percent encode keys - spaces as `%252B` i.e. `+` |
+
+The following keys can have encoding applied: `{name}` `{showname}` `{clearname}` `{tvshowtitle}` `{title}` `{thumbnail}` `{poster}` `{fanart}` `{originaltitle}` `{plot}` `{cast}` `{actors}`
+
+For instance `{plot}` can be substituted for `{plot_+}` `{plot_-}` `{plot_url}` `{plot_url+}` `{plot_escaped}` or `{plot_escape+}`
 
 
 ## API Language and Country
