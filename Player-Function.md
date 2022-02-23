@@ -214,12 +214,13 @@ These are all the action keys that can be used in a step
 | "file": "{key}" | Match ListItem.FileNameAndPath to {key} |
 | "showtitle": "{key}" | Match ListItem.TvShowTitle to {key} |
 
-| Special Action -------------------- | Description |
+| Special Action | Description |
 | :--- | :--- |
 | "position": "{key}" | Matches based upon index position of item list. Value in {key} is index position to use. Useful to match season or episode in plugins that don't give season or episode numbers to match. |
 | "dialog": "True" | Open a dialog to select item. Useful for plugins that open into a folder of selectable sources. Also useful for plugins where matching in one of the steps is difficult and user input is preferred to select item. Optionally can use "Auto" instead of "True" for automatic selection of single items when only one result returned. |
 | "keyboard": "{key}" | Input {key} into a pop-up keyboard dialog. Useful for plugins that only allow searching via keyboard input and don't expose a search end point that allows passing the query directly to the plugin url.  |
 | "direction": "rtl" | Use in tandem with keyboard input step to mirror text for rtl language keys, e.g. `{"keyboard": "{he_key}", "direction": "rtl"}` |
+| "return": "true" | Specifies an early return step where if a match is found the player will exit and play the file. However, if a match is NOT found then the player continues onto the next step as if the return step did not occur. Useful for addons where single season shows and miniseries skip the seasons step and open directly into episodes. |
 
 
 ## Regex Matching in Actions
