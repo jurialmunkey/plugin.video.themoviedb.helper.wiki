@@ -25,7 +25,7 @@ TMDbHelper Service Monitor returns the properties of the detailed item as a home
 
 **`$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]`**
 
-Replace "PROPERTY" with the property name from detailed items page. See examples:
+Replace "PROPERTY" with the property name from [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general). See examples below:
 
 | `$INFO[ListItem.Property(PROPERTY)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]` |
 | :--- | :--- |
@@ -34,7 +34,6 @@ Replace "PROPERTY" with the property name from detailed items page. See examples
 | `$INFO[ListItem.Art(clearlogo)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.clearlogo)]` |
 | `$INFO[ListItem.Studio]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Studio)]` |
 
-Additional properties only available in the service monitor are listed below
 
 ### Special Additional Properties
 | Property | Description |
