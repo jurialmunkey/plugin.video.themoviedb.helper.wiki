@@ -23,12 +23,11 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 
 TMDbHelper Service Monitor returns the properties of the detailed item as a home window property. See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
 
-**`$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]`**
+**$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]**
 
 Replace "PROPERTY" with the property name from [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general). 
 
-As of v4.6.44 it is also possible to get details of the now playing item by switching "ListItem" with "Player" in the window property:  
-**`$INFO[Window(Home).Property(TMDbHelper.Player.PROPERTY)]`**
+As of v4.6.44 it is also possible to get details of the now playing item by switching "ListItem" with "Player" in the window property: $INFO[Window(Home).Property(TMDbHelper.**Player**.PROPERTY)]
 
 Examples:
 
