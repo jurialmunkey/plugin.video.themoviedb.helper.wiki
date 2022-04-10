@@ -50,9 +50,9 @@ Provides the following infolabels
 | ListItem.Property(TVDb_ID) | TVDb ID |
 | ListItem.Property(Genre.X.Name) | Name of Genre at X position |
 | ListItem.Property(Genre.X.TMDb_ID) | TMDb_ID of Genre at X position |
-| ListItem.Property(Studio.X.Name) | Name of Studio at X position |
-| ListItem.Property(Studio.X.Icon) | Icon of Studio at X position |
-| ListItem.Property(Studio.X.TMDb_ID) | TMDb_ID of Studio at X position |
+| ListItem.Property(Studio.X.Name) | Name of Studio at X position. Note for tvshows "Studio" field combines Network + Production Studios. |
+| ListItem.Property(Studio.X.Icon) | Icon of Studio at X position. Note for tvshows "Studio" field combines Network + Production Studios. |
+| ListItem.Property(Studio.X.TMDb_ID) | TMDb_ID of Studio at X position. Note for tvshows "Studio" field combines Network + Production Studios. |
 | ListItem.Property(Country.X.Name) | Name of Country at X position |
 | ListItem.Property(Country.X.TMDb_ID) | TMDb_ID of Country at X position |
 | ListItem.Property(Language.X.Name) | Name of Language at X position |
@@ -150,6 +150,10 @@ Provides the following infolabels
 | ListItem.Property(Creator.X.Name) | Name of Creator at X Position |
 | ListItem.Property(Creator.X.TMDb_ID) | TMDb ID of Creator at X Position |
 | ListItem.Property(Creator.X.Thumb) | Thumb of Creator at X Position |
+| ListItem.Property(Network) | List of Networks. Note for tvshows `Studio` field combines Release TV Network + Production Studios. Use `Network` to get only Networks |
+| ListItem.Property(Network.X.Name) | Name of Network at X position |
+| ListItem.Property(Network.X.Icon) | Icon of Network at X position |
+| ListItem.Property(Network.X.TMDb_ID) | TMDb_ID of Network at X position |
 | ListItem.Property(Air_Time) | Time Program Airs (Trakt) |
 | ListItem.Property(UnWatchedEpisodes) | Number of Episodes Remaining (Trakt) |
 
