@@ -44,10 +44,7 @@ Provides the following infolabels
 | ListItem.PlayCount | Playcount (Trakt) |
 | ListItem.Overlay | Watched Indicator (Trakt) |
 | ListItem.LastPlayed | Last Played Date (Trakt) |
-| ListItem.Property(Container.Info) | The `info=` param value of Container.FolderPath |
-| ListItem.Property(Container.Type) | The `type=` param value of Container.FolderPath |
-| ListItem.Property(Item.Info) | The `info=` param value of ListItem.Folderpath |
-| ListItem.Property(Item.Type) | The `type=` param value of ListItem.Folderpath |
+| ListItem.Property(Param.Info) | The value of the `info=` param key in Container.FolderPath. Works with other params. Replace `Info` with desired param |
 | ListItem.Property(TMDb_ID) | TMDb ID |
 | ListItem.Property(IMDb_ID) | IMDb ID |
 | ListItem.Property(TVDb_ID) | TVDb ID |
@@ -127,9 +124,10 @@ Provides the following infolabels
 | :--- | :--- |
 | ListItem.Episode | Episode Number |
 | ListItem.Season | Season Number |
-| ListItem.Property(Last_Aired) | Last Aired Date |
+| ListItem.Property(Last_Aired) | Last Aired Date in Kodi System Short Format |
 | ListItem.Property(Last_Aired.Day) | Last Aired Day |
-| ListItem.Property(Last_Aired.Long) | Last Aired Long Format Date |
+| ListItem.Property(Last_Aired.Long) | Last Aired Date in Kodi System Long Format |
+| ListItem.Property(Last_Aired.Short) | Last Aired in `%d %b` format e.g. `6 May` |
 | ListItem.Property(Last_Aired.Episode) | Last Aired Episode |
 | ListItem.Property(Last_Aired.Name) | Last Aired Name |
 | ListItem.Property(Last_Aired.TMDb_ID) | Last Aired TMDb_ID |
@@ -138,9 +136,10 @@ Provides the following infolabels
 | ListItem.Property(Last_Aired.Rating) | Last Aired Rating |
 | ListItem.Property(Last_Aired.Votes) | Last Aired Votes |
 | ListItem.Property(Last_Aired.Thumb) | Last Aired Thumb |
-| ListItem.Property(Next_Aired) | Next Aired Date|
+| ListItem.Property(Next_Aired) | Next Aired Date in Kodi System Short Format |
 | ListItem.Property(Next_Aired.Day) | Next Aired Day |
-| ListItem.Property(Next_Aired.Long) | Next Aired Long Format Date |
+| ListItem.Property(Next_Aired.Long) | Next Aired Date in Kodi System Long Format |
+| ListItem.Property(Next_Aired.Short) | Next Aired Date in `%d %b` format e.g. `6 May` |
 | ListItem.Property(Next_Aired.Episode) | Next Aired Episode |
 | ListItem.Property(Next_Aired.Name) | Next Aired Name |
 | ListItem.Property(Next_Aired.TMDb_ID) | Next Aired TMDb_ID |
