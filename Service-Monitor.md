@@ -45,9 +45,6 @@ Additional properties only available in the service monitor are listed below
 | Duration_H | Hours Portion e.g. 3hr12m will return 3 |
 | Duration_M | Minutes Portion e.g. 3hr12m will return 12 |
 | Duration_HHMM | Formatted HH:MM e.g. 3hr12m will return 03:12 |
-| TMDb_ID | TMDb ID |
-| IMDb_ID | IMDb ID |
-| TVDb_ID | TVDb ID |
 
 
 ### Watched Providers
