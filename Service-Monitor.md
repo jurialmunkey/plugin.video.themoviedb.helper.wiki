@@ -23,7 +23,8 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 
 TMDbHelper Service Monitor returns the properties of the detailed item as a home window property. See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
 
-`$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]`
+**`$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]`**
+
 Replace "PROPERTY" with the property name from detailed items page. See examples:
 
 | `$INFO[ListItem.Property(PROPERTY)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]` |
