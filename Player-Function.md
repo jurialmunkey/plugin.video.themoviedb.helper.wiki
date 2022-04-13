@@ -27,7 +27,7 @@ For an example player, see the default [Netflix Player](https://github.com/juria
 | name | label in the pop-up select dialog |
 | plugin | plugin ID which is used to check if addon is installed.  |
 | priority | integer determining position of player in dialog, the lower the number the closer to the top |
-| provider | for matching with justwatch providers to override priority based on justwatch provider index for item. See [player provider names list](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/matrix/resources/player_provider_names.txt) for possible options |
+| provider | for matching with justwatch providers to override priority based on justwatch provider index for item - see [player provider names list](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/matrix/resources/player_provider_names.txt) for possible options |
 | search_movie | movie plugin url passed to `ActivateWindow(videos, url, return)` |
 | search_episode | episode plugin url passed to `ActivateWindow(videos, url, return)` |
 | play_movie | movie plugin url passed to `PlayMedia(url)` |
