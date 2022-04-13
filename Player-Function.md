@@ -26,6 +26,8 @@ For an example player, see the default [Netflix Player](https://github.com/juria
 | :--- | :--- |
 | name | label in the pop-up select dialog |
 | plugin | plugin ID which is used to check if addon is installed.  |
+| priority | integer determining position of player in dialog, the lower the number the closer to the top |
+| provider | for matching with justwatch providers to override priority based on justwatch provider index for item. See provider name list for possible options https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/matrix/resources/player_provider_names.txt |
 | search_movie | movie plugin url passed to `ActivateWindow(videos, url, return)` |
 | search_episode | episode plugin url passed to `ActivateWindow(videos, url, return)` |
 | play_movie | movie plugin url passed to `PlayMedia(url)` |
@@ -72,8 +74,8 @@ For plugin:// URLs you will need to make sure that you are using the correct enc
 
 
 
-## Special Suffixes
-Many plugins expect the plugin:// URI to have a specific encoding. You can apply different encoding types by appending an encoding suffix to the key name as listed in the table below. 
+## Special Suffixes for Plugin:// URI
+Many plugins expect the plugin:// URI to have a specific encoding. You can apply different encoding types by appending an encoding suffix to the key name as listed in the table below. Most plugins will expect `KEY_url` in plugin:// path.
 
 | Key | Description |
 | :--- | :--- |
