@@ -17,7 +17,7 @@ These lists are particularly useful if you want to create a Custom Skin Window a
 | `&amp;days=` | The number of days to include in the range starting from the startdate. Any combination can be used to capture a specific range e.g. `startdate=0&amp;days=1` contains episodes airing today; `startdate=1&amp;days=1` contains episodes airing tomorrow; `startdate=0&amp;days=7`contains episodes airing this week; `startdate=-1&amp;days=8`contains episodes airing this week and also includes yesterday; `startdate=-7&amp;days=14`contains episodes airing from last week AND this week; etc. |
 | `&amp;user=false` | Use with `info=trakt_calendar` to get ALL airing episodes not just the user's |
 | `&amp;endpoint=premieres` | Use with `info=trakt_calendar` to get ONLY season premieres |
-| `&amp;endpoint=new` | User with `info=trakt_calendar` to get ONLY new tvshows |
+| `&amp;endpoint=new` | Use with `info=trakt_calendar` to get ONLY new tvshows |
 
 ## Special ListItem.Infolabels for Calendar episodes
 
