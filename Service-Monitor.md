@@ -43,7 +43,7 @@ Examples:
 | Property | Description |
 | :--- | :--- |
 | Premiered_Long | Premiered formatted with Kodi longdate settings |
-| Premiered_Custom | Premiered formatted using custom strftime `Skin.SetString(TMDbHelper.Date.Format,%d %b %Y)` see https://strftime.org/ for formatting string options |
+| Premiered_Custom | Premiered formatted using custom strftime `Skin.SetString(TMDbHelper.Date.Format,%d %b %Y)` see https://strftime.org/ for formatting string options. Will also apply custom formatting to `Next_Aired.Custom` and `Last_Aired.Custom` if next|last aired data is available. |
 | Duration | Total Minutes e.g. 3hr12m will return 192 |
 | Duration_H | Hours Portion e.g. 3hr12m will return 3 |
 | Duration_M | Minutes Portion e.g. 3hr12m will return 12 |
