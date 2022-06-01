@@ -34,6 +34,8 @@ For an example player, see the default [Netflix Player](https://github.com/juria
 | play_episode | episode plugin url passed to `PlayMedia(url)` |
 | assert | only show player if these item keys are available |
 | fallback | specify a fallback if player fails or is unavailable |
+| make_playlist | set to 'true' to have TMDbHelper generate a playlist of episodes when playing an episode. TMDbHelper will queue all episodes following the one played - e.g. if you play S2E3 it will queue S2E4 onwards. The default player for the playlist will be set to the same player so that the user doesn't need to reselect the player when skipping to next item. |
+| is_resolvable | set to 'true' if the player plugin uses the correct `setResolvedUrl()` method for playback. This option should be set to 'false' for any player plugin where items are passed directly to Player() instead e.g. any plugin that uses a script to scrape multiple sources will likely need to be set to 'false' to avoid unexpected behaviour. |
 
 Use play_movie/episode if the url will directly play the item (will display as "Play with NAME").
 Use search_movie/episode if the url will open a search folder of items (will display as "Search NAME").
