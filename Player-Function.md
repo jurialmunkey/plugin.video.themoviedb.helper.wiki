@@ -1,22 +1,3 @@
-## Player Function
-| Type | Path |
-| :--- | :--- |
-| Movie | `Runscript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
-| Episode | `Runscript(plugin.video.themoviedb.helper,play=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
-
-Optional params to help identify the item to play
-`query=`, `year=`, `ep_year=`, `imdb_id=`, `tmdb_id=`, `tvdb_id=`
-
-By default the play function will attempt to play using the default player settings. You can override the default player and force the player dialog by adding `ignore_default=true` param.
-
-Alternatively, you can play using a specific player with `play_using=` instead of play:
-| Type | Path |
-| :--- | :--- |
-| Movie | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
-| Episode | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
-
-The `play_using` function will use the `play_episode|movie` method of the player. You can use the `search_episode|movie` methods by adding `mode=search` param.
-
 ## Player Files
 Put user created player files in `userdata/addon_data/plugin.video.themoviedb.helper/players/`
 
@@ -260,3 +241,23 @@ S1E1 - -- ShownaME (best evA scene!!!1111!)
 
 See here for an easy starter regex guide:
 https://dl.icewarp.com/online_help/203030104.htm
+
+
+## Calling Players via RunScript
+| Type | Path |
+| :--- | :--- |
+| Movie | `Runscript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
+| Episode | `Runscript(plugin.video.themoviedb.helper,play=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
+
+Optional params to help identify the item to play
+`query=`, `year=`, `ep_year=`, `imdb_id=`, `tmdb_id=`, `tvdb_id=`
+
+By default the play function will attempt to play using the default player settings. You can override the default player and force the player dialog by adding `ignore_default=true` param.
+
+Alternatively, you can play using a specific player with `play_using=` instead of play:
+| Type | Path |
+| :--- | :--- |
+| Movie | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
+| Episode | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
+
+The `play_using` function will use the `play_episode|movie` method of the player. You can use the `search_episode|movie` methods by adding `mode=search` param.
