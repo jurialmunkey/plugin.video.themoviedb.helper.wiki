@@ -1,7 +1,59 @@
+## Understanding Players
+
+TMDbHelper has a player function which allows you to select from a variety of "players" to play an item using a number of video on demand streaming plugins. The player json file is a set of rules which defines how TMDbHelper should interact with the end streaming plugin to find the correct item to play.
+
+Below we will break down the components of the [Netflix Player](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/master/resources/players/netflix.json) file as an example.
+
+```json
+"name": "Netflix",
+"plugin": "plugin.video.netflix",
+```
+
+Simple enough. These two lines define the name of the player and the plugin ID of the end plugin that will be used. The name displays when selecting a play method to indicate which player is being used e.g. "Play with Netflix", "Search with Netflix".
+
+
+```json
+"priority": 100,
+"provider": "Netflix",
+```
+
+The priority determines the "rank" of the player in the selection dialog. Small numbers have high priority and will appear closer to the top of the dialog. The provider links the player to a streaming service and automatically gives it a higher priority if the item is provided by that streaming service.
+
+```json
+ "is_resolvable": "true",
+```
+
+The is_resolvable flag tells TMDbHelper that the Netflix plugin does not use player hacks and that it can play files using the proper setResolvedURL method that Kodi expects plugins to use. This flag should be set to false if the end plugin uses xbmc.Player() hacks (usually banned add-ons do this).
+
+```json
+"assert": {
+    "play_movie":       ["title", "year"],
+    "play_episode":     ["showname", "season", "episode"],
+    "search_movie":     ["title"],
+    "search_episode":   ["showname"]
+},
+```
+
+The assert key tells TMDbHelper what values it must have in order to play the item using the plugin. In this case, to play a movie using this plugin a title and year is needed. If TMDbHelper does not have a year for the movie it will not display this player as a choice.
+
+```json
+"play_movie": [
+    "plugin://plugin.video.netflix/directory/search/search/add/",
+    {"keyboard": "Select"},
+    {"keyboard": "{title}"},
+    {"title": "(?i).*{title}.*", "year": "{year}"}
+],
+```
+
+This block defines what actions TMDbHelper must take to play using this plugin. 
+1. It opens the search directory plugin url `plugin://plugin.video.netflix/directory/search/search/add/`. 
+2. Then it stimulates pressing "Select" on the keyboard because the Netflix plugin displays a confirmation dialog.
+3. Then it inputs the title of the movie into the pop-up keyboard and presses enter.
+4. Finally, it then looks through the search results for an item that matches the title/year and if it finds one it plays it. The additional `(?i).*` is a regex matching pattern. The `(?i)` is to ignore case so that capital letters don't matter. The `.*` is a wildcard so that if there is some additional text at the start/end of the title it will still match -- e.g. if we're looking for the movie "Alien" but on Netflix it is "[Classic Sci-Fi Movies] Alien" it will still match.
+
+
 ## Player Files
 Put user created player files in `userdata/addon_data/plugin.video.themoviedb.helper/players/`
-
-For an example player, see the default [Netflix Player](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/master/resources/players/netflix.json) 
 
 | Key | Description |
 | :--- | :--- |
