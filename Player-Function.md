@@ -9,17 +9,17 @@ For an example player, see the default [Netflix Player](https://github.com/juria
 | plugin | plugin ID which is used to check if addon is installed.  |
 | priority | integer determining position of player in dialog, the lower the number the closer to the top |
 | provider | for matching with justwatch providers to override priority based on justwatch provider index for item - see [player provider names list](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/matrix/resources/player_provider_names.txt) for possible options |
-| search_movie | movie plugin url passed to `ActivateWindow(videos, url, return)` |
-| search_episode | episode plugin url passed to `ActivateWindow(videos, url, return)` |
-| play_movie | movie plugin url passed to `PlayMedia(url)` |
-| play_episode | episode plugin url passed to `PlayMedia(url)` |
+| play_movie | list of steps taken to get the plugin url to play the movie |
+| play_episode | list of steps taken to get the plugin url to play the episode |
+| search_movie | list of steps taken to get the plugin url to open a search folder for the movie |
+| search_episode | list of steps taken to get the plugin url to open a search folder for the episode |
 | assert | only show player if these item keys are available |
 | fallback | specify a fallback if player fails or is unavailable |
 | make_playlist | set to 'true' to have TMDbHelper generate a playlist of episodes when playing an episode. TMDbHelper will queue all episodes following the one played - e.g. if you play S2E3 it will queue S2E4 onwards. The default player for the playlist will be set to the same player so that the user doesn't need to reselect the player when skipping to next item. |
-| is_resolvable | set to 'true' if the player plugin uses the correct `setResolvedUrl()` method for playback. This option should be set to 'false' for any player plugin where items are passed directly to Player() instead e.g. any plugin that uses a script to scrape multiple sources will likely need to be set to 'false' to avoid unexpected behaviour. |
+| is_resolvable | set to 'true' if the player plugin uses the correct `setResolvedUrl()` method for playback. This option should be set to 'false' for any player plugin where items are passed to Player() instead e.g. many plugins that scrape multiple sources often use Player() hacks and will need to be set to 'false' to avoid unexpected behaviour. |
 
-Use play_movie/episode if the url will directly play the item (will display as "Play with NAME").
-Use search_movie/episode if the url will open a search folder of items (will display as "Search NAME").
+Use play_movie/episode if the end url will directly play the item (will display as "Play with NAME").
+Use search_movie/episode if the end url will open a search folder of items (will display as "Search NAME").
 
 ## Available Keys
 Curly brace {keys} are used to format the url with the appropriate info. The {key} is replaced by the info about the item as specified in the below table. Where there are two info values in the table below, the first is used for movies and the second for tvshows.
