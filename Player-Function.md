@@ -2,7 +2,7 @@
 
 TMDbHelper has a player function which allows you to select from a variety of "players" to play an item using a number of video on demand streaming plugins. The player json file is a set of rules which defines how TMDbHelper should interact with the end streaming plugin to find the correct item to play.
 
-Below we will break down the components of the [Netflix Player](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/master/resources/players/netflix.json) file as an example.
+Below we will break down the components of the [Netflix Player](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/matrix/resources/players/netflix.json) file as an example.
 
 ```json
 "name": "Netflix",
@@ -47,7 +47,7 @@ The assert key tells TMDbHelper what values it must have in order to play the it
 
 This block defines what actions TMDbHelper must take to play using this plugin. 
 1. It opens the search directory plugin url `plugin://plugin.video.netflix/directory/search/search/add/`. 
-2. Then it stimulates pressing "Select" on the keyboard because the Netflix plugin displays a confirmation dialog.
+2. Then it stimulates pressing "Select" on the keyboard because the Netflix plugin displays a confirmation dialog that must be dismissed before the search input dialog displays.
 3. Then it inputs the title of the movie into the pop-up keyboard and presses enter.
 4. Finally, it then looks through the search results for an item that matches the title/year and if it finds one it plays it. The additional `(?i).*` is a regex matching pattern. The `(?i)` is to ignore case so that capital letters don't matter. The `.*` is a wildcard so that if there is some additional text at the start/end of the title it will still match -- e.g. if we're looking for the movie "Alien" but on Netflix it is "[Classic Sci-Fi Movies] Alien" it will still match.
 
