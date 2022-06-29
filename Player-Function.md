@@ -4,6 +4,7 @@ TMDbHelper has a player function which allows you to select from a variety of "p
 
 Below we will break down the components of the [Netflix Player](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/blob/matrix/resources/players/netflix.json) file as an example.
 
+**Player Name and Plugin ID**
 ```json
 "name": "Netflix",
 "plugin": "plugin.video.netflix",
@@ -12,6 +13,7 @@ Below we will break down the components of the [Netflix Player](https://github.c
 Simple enough. These two lines define the name of the player and the plugin ID of the end plugin that will be used. The name displays when selecting a play method to indicate which player is being used e.g. "Play with Netflix", "Search with Netflix".
 
 
+**Player Priority and Provider Link**
 ```json
 "priority": 100,
 "provider": "Netflix",
@@ -19,12 +21,14 @@ Simple enough. These two lines define the name of the player and the plugin ID o
 
 The priority determines the "rank" of the player in the selection dialog. Small numbers have high priority and will appear closer to the top of the dialog. The provider links the player to a streaming service and automatically gives it a higher priority if the item is provided by that streaming service.
 
+**Playback Method**
 ```json
  "is_resolvable": "true",
 ```
 
 The is_resolvable flag tells TMDbHelper that the Netflix plugin does not use player hacks and that it can play files using the proper setResolvedURL method that Kodi expects plugins to use. This flag should be set to false if the end plugin uses xbmc.Player() hacks (usually banned add-ons do this).
 
+**Assert Keys**
 ```json
 "assert": {
     "play_movie":       ["title", "year"],
@@ -36,6 +40,7 @@ The is_resolvable flag tells TMDbHelper that the Netflix plugin does not use pla
 
 The assert key tells TMDbHelper what values it must have in order to play the item using the plugin. In this case, to play a movie using this plugin a title and year is needed. If TMDbHelper does not have a year for the movie it will not display this player as a choice.
 
+**Play Movie Steps**
 ```json
 "play_movie": [
     "plugin://plugin.video.netflix/directory/search/search/add/",
@@ -45,11 +50,35 @@ The assert key tells TMDbHelper what values it must have in order to play the it
 ],
 ```
 
-This block defines what actions TMDbHelper must take to play using this plugin. 
+This block defines what actions TMDbHelper must take to play using the "Play Movie with Netflix" function. 
 1. It opens the search directory plugin url `plugin://plugin.video.netflix/directory/search/search/add/`. 
 2. Then it stimulates pressing "Select" on the keyboard because the Netflix plugin displays a confirmation dialog that must be dismissed before the search input dialog displays.
 3. Then it inputs the title of the movie into the pop-up keyboard and presses enter.
 4. Finally, it then looks through the search results for an item that matches the title/year and if it finds one it plays it. The additional `(?i).*` is a regex matching pattern. The `(?i)` is to ignore case so that capital letters don't matter. The `.*` is a wildcard so that if there is some additional text at the start/end of the title it will still match -- e.g. if we're looking for the movie "Alien" but on Netflix it is "[Classic Sci-Fi Movies] Alien" it will still match.
+
+
+**Play Episode Steps**
+```json
+"play_episode"      : [
+    "plugin://plugin.video.netflix/directory/search/search/add/",
+    {"keyboard": "Select"},
+    {"keyboard": "{showname}"},
+    {"title": "(?i)^(\\[.*\\])?{showname}(\\[.*\\])?$"},
+    {"return": "true", "season": "{season}", "episode": "{episode}"},
+    {"season": "{season}"},
+    {"season": "{season}", "episode": "{episode}"}
+],
+```
+
+Similar to the Play Movie steps, this block defines the steps to play episodes.
+
+1. As above, it calls the search path
+2. As above, it then presses "Select" to dismiss a confirmation dialog
+3. As above, it inputs the search term into the keyboard except this time it puts in the showname
+4. As above, it looks to match an item based on the title. However, this time it tries to match using the showname. It has some additional regex to filter out [COLOR=blue] type tags that the Netflix plugin sometimes adds to the title. If it finds a match it opens the tvshow.
+5. The `return` flag is an early exit step. This step looks for an item where the season and episode numbers match. This is because tvshows with one season are flattened on the Netflix plugin. If it finds a match it plays the episode, otherwise it tries the next step instead.
+6. The season step looks for a season match and opens the season if it finds it.
+7. The final step then looks through the episodes in the season folder for an item where the season and episode numbers match. If a match is found it plays the episode.
 
 
 ## Player Files
