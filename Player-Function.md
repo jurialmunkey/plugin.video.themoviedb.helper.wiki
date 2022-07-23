@@ -96,7 +96,7 @@ Put user created player files in `userdata/addon_data/plugin.video.themoviedb.he
 | search_episode | list of steps taken to get the plugin url to open a search folder for the episode |
 | assert | only show player if these item keys are available |
 | fallback | specify a fallback if player fails or is unavailable |
-| make_playlist | set to 'true' to have TMDbHelper generate a playlist of episodes when playing an episode. TMDbHelper will queue all episodes following the one played - e.g. if you play S2E3 it will queue S2E4 onwards. The default player for the playlist will be set to the same player so that the user doesn't need to reselect the player when skipping to next item. |
+| make_playlist | set to 'true' to have TMDbHelper generate a playlist of episodes when playing an episode. TMDbHelper will queue all episodes following the one played - e.g. if you play S2E3 it will queue S2E4 onwards. The default player for the playlist will be set to the same player so that the user doesn't need to reselect the player when skipping to next item. NOTE: Only works with plugins that work with is_resolvable flag below. |
 | is_resolvable | set to 'true' if the player plugin uses the correct `setResolvedUrl()` method for playback. This option should be set to 'false' for any player plugin where items are passed to Player() instead e.g. many plugins that scrape multiple sources often use Player() hacks and will need to be set to 'false' to avoid unexpected behaviour. |
 
 Use play_movie/episode if the end url will directly play the item (will display as "Play with NAME").
