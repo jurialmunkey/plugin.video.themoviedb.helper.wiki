@@ -220,6 +220,30 @@ Provides the following infolabels
 | ListItem.Property(RottenTomatoes_Consensus) | RottenTomatoes_Consensus (OMDb) |
 | ListItem.Property(RottenTomatoes_UserMeter) | RottenTomatoes_UserMeter (OMDb) |
 | ListItem.Property(RottenTomatoes_UserReviews) | RottenTomatoes_UserReviews (OMDb) |
+| ListItem.Property(emmy_wins) | Emmy Wins (OMDb) |
+| ListItem.Property(emmy_nominations) | Emmy Nominations (OMDb) |
+| ListItem.Property(top250) | IMDb Top250 Position (IMDb via Trakt list) |
+| ListItem.Property(total_awards_won) | Total Awards Won (TVDb) |
+| ListItem.Property(awards_won) | Separated `/` list of Awards Won (TVDb) |
+| ListItem.Property(awards_won_cr) | Separated '[CR]' list of Awards Won (TVDb) |
+| ListItem.Property(academy_awards_won) | Total Academy Awards Won (TVDb) |
+| ListItem.Property(goldenglobe_awards_won) | Total Golden Globes Won (TVDb) |
+| ListItem.Property(mtv_awards_won) | Total MTV Awards Won (TVDb) |
+| ListItem.Property(criticschoice_awards_won) | Total Critics Choice Awards Won (TVDb) |
+| ListItem.Property(emmy_awards_won) | Total Primetime Emmys Won (TVDb) |
+| ListItem.Property(sag_awards_won) | Total SAG Awards Won (TVDb) |
+| ListItem.Property(bafta_awards_won) | Total BAFTA Awards Won (TVDb) |
+| ListItem.Property(total_awards_nominated) | Total Awards Nominated (TVDb) |
+| ListItem.Property(awards_nominated) | Separated `/` list of Awards Nominated (TVDb) |
+| ListItem.Property(awards_nominated_cr) | Separated '[CR]' list of Awards Nominated (TVDb) |
+| ListItem.Property(academy_awards_nominated) | Total Academy Awards Nominated (TVDb) |
+| ListItem.Property(goldenglobe_awards_nominated) | Total Golden Globes Nominated (TVDb) |
+| ListItem.Property(mtv_awards_nominated) | Total MTV Awards Nominated (TVDb) |
+| ListItem.Property(criticschoice_awards_nominated) | Total Critics Choice Awards Nominated (TVDb) |
+| ListItem.Property(emmy_awards_nominated) | Total Primetime Emmys Nominated (TVDb) |
+| ListItem.Property(sag_awards_nominated) | Total SAG Awards Nominated (TVDb) |
+| ListItem.Property(bafta_awards_nominated) | Total BAFTA Awards Nominated (TVDb) |
+
 
 ### Artwork Specific
 | InfoLabel | Description |
