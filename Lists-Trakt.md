@@ -1,6 +1,9 @@
 ## Trakt Lists
 Some lists require a user to authenticate their Trakt account
 
+| Additional Supported Parameters | [Filter](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#optional-exclusion-and-filter-parameters) | [Widget](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#additional-widget-parameters) |
+| :--- | :--- | :--- |
+
 | Name | Path | Types |
 | :--- | :--- | :--- |
 | Watchlist  | `plugin://plugin.video.themoviedb.helper?info=trakt_watchlist&amp;type=movie` | `movie` `tv`  |
