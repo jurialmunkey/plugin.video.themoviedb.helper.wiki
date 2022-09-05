@@ -2,19 +2,8 @@
 | Example Command | `plugin://plugin.video.themoviedb.helper/?info=details&amp;type=movie&amp;query=$INFO[ListItem.Title]` |
 | :--- | :--- |
 
+Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#lookup-parameters)
 
-| Params | Required | Possible Values | Details |
-| :--- | :--- | :--- | :--- |
-| `&amp;type=` | Required | `movie` `tv` `person` | Type of item | 
-| `&amp;query=` | Optional | `ListItem.Title` `ListItem.TvShowTitle` | Title of item |
-| `&amp;imdb_id` | Optional | `ListItem.IMDbNumber` `ListItem.Property(imdb_id)` | IMDb ID of item |
-| `&amp;tmdb_id=` | Optional | `ListItem.Property(tmdb_id)` | TMDb ID of item |
-| `&amp;year=` | Optional | `ListItem.Year` |  Used in conjunction with query= to match exactly |
-| `&amp;episode_year=` | Optional | `ListItem.Year` |  Used in conjunction with query= to match fuzzily to year because the episode year doesn't match tvshow year. Will find the most recent show in the search with a first aired date on or before the year specified |
-
-Must specify either query, imdb_id, or tmdb_id. Use year param with query for more precise results.
-
-Provides the following infolabels
 
 ### General
 
