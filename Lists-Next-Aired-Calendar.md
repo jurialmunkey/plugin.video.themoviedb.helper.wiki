@@ -2,6 +2,9 @@
 
 TMDbHelper provides lists to retrieve episodes airing on a certain day or within a certain range. These lists can be based off the library or the user's trakt account.
 
+| Additional Supported Parameters | [Filter](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#optional-exclusion-and-filter-parameters) | [Widget](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#additional-widget-parameters) |
+| :--- | :--- | :--- |
+
 | Examples |  |
 | :--- | :--- |
 | Library | `plugin://plugin.video.themoviedb.helper?info=library_nextaired&amp;startdate=0&amp;days=1` |
