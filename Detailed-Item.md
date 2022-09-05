@@ -190,12 +190,14 @@ Provides the following infolabels
 | ListItem.Property(Set.X.Votes) | Votes of Movie at X Position in Set |
 | ListItem.Property(Set.X.Poster) | Poster of Movie at X Position in Set |
 | ListItem.Property(Set.X.Fanart) | Fanart of Movie at X Position in Set |
+| ListItem.Property(Set.X.Genre) | Genres of Movie at X Position in Set |
 | ListItem.Property(Set.Year.First) | Year of First Movie in Set |
 | ListItem.Property(Set.Year.Last) | Year of Last Movie in Set |
 | ListItem.Property(Set.Years) | Earliest and Latest Years |
 | ListItem.Property(Set.Rating) | Average of Ratings for All Movies in Set |
 | ListItem.Property(Set.Votes) | Total Votes for All Movies in Set |
 | ListItem.Property(Set.NumItems) | Number of Items in Set |
+| ListItem.Property(Set.Genres) | All Genres of Movies in Set |
 
 ### Ratings Specific
 | InfoLabel | Description |
