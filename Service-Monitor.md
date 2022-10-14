@@ -19,7 +19,7 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.ToggleSetting(TMDbHelper.ForceWidgetContainer) | Forces widget container ID lookup to be used in info dialog |
 | SetProperty(TMDbHelper.ServicePause,1) | Pause the service monitor while the current window is active and has focus. Use with `<onload>` to stop a custom dialog from updating the service monitor. v4.4.34+ |
 | Skin.SetBool(TMDbHelper.UseLocalWidgetContainer) | Enabling this setting will tell TMDbHelper to get the WidgetContainer property from the currently active window `Window.Property()` instead of from the home window `Window(Home).Property()` so that different widgetcontainer properties can be set for different windows. v5+ |
-| Skin.SetString(TMDbHelper.MonitorContainer,99950) | Enables the alternate method where TMDbHelper will add the detailed item to a hidden container with the ID specified instead of using window properties. v5+ |
+| Skin.SetString(TMDbHelper.MonitorContainer,99950) | Enables the alternate method where TMDbHelper will add the detailed item to a hidden container with the ID specified instead of using window properties. Any unqiue ID can be used, 99950 is an example. v5+ |
 
 
 ## Properties returned
@@ -32,7 +32,17 @@ As of v5, TMDbHelper has two methods for using the service monitor:
 TMDbHelper adds the details to a hidden container as specified by the TMDbHelper.MonitorContainer skin string. Using this option allows access to the details via infolabels as a standard listitem.
 **$INFO[Container(99950).ListItem.INFOLABEL]**
 
-You must have this container on *every* window and dialog where you want to use the service monitor. If the current window does not have a container with that ID then the service monitor will idle until another window becomes active
+To use this method you must add a hidden list container with the specified ID on *every* window and dialog where you want to use the service monitor. If the active window does not have this container then TMDbHelper will idle until a window with the container becomes active.
+
+```
+<control type="list" id="99950">
+   <itemlayout />
+   <focusedlayout />
+   <width>1</width>
+   <height>1</height>
+   <left>-1920</left>
+</control>
+```
 
 See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
 
