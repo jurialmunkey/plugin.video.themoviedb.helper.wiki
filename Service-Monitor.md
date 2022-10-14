@@ -25,13 +25,13 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 ## Properties returned
 
 As of v5, TMDbHelper has two methods for using the service monitor:
-* The "classic" method where info is set as a home window property (default method)
-  * Window(Home).Property() is global and so can be accessed in any window.
 * The "container" method where a listitem is added to a hidden container.
   * Access details using standard listitem infolabels.
   * Local scope ensures that item relates to window.
   * Slightly faster to add details and allows new details to be updated.
   * ListItems typically less CPU demanding than Window Properties
+* The "classic" method where info is set as a home window property (default method)
+  * Window(Home).Property() is global and so can be accessed in any window.
 
 ### Container method
 TMDbHelper adds the details to a hidden container as specified by `Skin.SetString(TMDbHelper.MonitorContainer,99950)`. Using this option allows access to the details via infolabels as a standard listitem.
