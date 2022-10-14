@@ -18,17 +18,28 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | SetProperty(TMDbHelper.WidgetContainer,WIDGET_ID,Home) | Specify a widget container ID to load info for. Note that the service monitor works automatically for dialogvideoinfo without a container ID specified. |
 | Skin.ToggleSetting(TMDbHelper.ForceWidgetContainer) | Forces widget container ID lookup to be used in info dialog |
 | SetProperty(TMDbHelper.ServicePause,1) | Pause the service monitor while the current window is active and has focus. Use with `<onload>` to stop a custom dialog from updating the service monitor. v4.4.34+ |
+| Skin.SetBool(TMDbHelper.UseLocalWidgetContainer) | Enabling this setting will tell TMDbHelper to get the WidgetContainer property from the currently active window `Window.Property()` instead of from the home window `Window(Home).Property()` so that different widgetcontainer properties can be set for different windows. v5+ |
+| Skin.SetString(TMDbHelper.MonitorContainer,99950) | Enables the alternate method where TMDbHelper will add the detailed item to a hidden container with the ID specified instead of using window properties. v5+ |
 
 
 ## Properties returned
 
-TMDbHelper Service Monitor returns the properties of the detailed item as a home window property. See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
+As of v5, TMDbHelper has two methods for using the service monitor:
+* The "classic" method where info is set as a home window property (default method)
+* The "container" method where a listitem is added to a hidden container.
 
-**$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]**
+### Container method
+TMDbHelper adds the details to a hidden container as specified by the TMDbHelper.MonitorContainer skin string. Using this option allows access to the details via infolabels as a standard listitem.
+**$INFO[Container(99950).ListItem.INFOLABEL]**
+
+You must have this container on *every* window and dialog where you want to use the service monitor. If the current window does not have a container with that ID then the service monitor will idle until another window becomes active
+
+See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
+
+### Classic method
+TMDbHelper will output details to window properties on the home screen **$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]**
 
 Replace "PROPERTY" with the property name from [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general). 
-
-As of v4.6.44 it is also possible to get details of the now playing item by switching "ListItem" with "Player" in the window property **$INFO[Window(Home).Property(TMDbHelper.Player.PROPERTY)]**
 
 Examples:
 
@@ -38,6 +49,11 @@ Examples:
 | `$INFO[ListItem.Art(tvshow.clearart)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.tvshow.clearart)]` |
 | `$INFO[ListItem.Art(clearlogo)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.clearlogo)]` |
 | `$INFO[ListItem.Studio]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Studio)]` |
+
+
+### Player monitor
+
+As of v4.6.44 it is also possible to get details of the now playing item by switching "ListItem" with "Player" in the window property **$INFO[Window(Home).Property(TMDbHelper.Player.PROPERTY)]**
 
 
 ### Special Additional Properties
@@ -104,11 +120,13 @@ RunScript(plugin.video.themoviedb.helper,blur_image=special://skin/extras/backgr
 ```
 $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
 $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage.Original)]
+$INFO[Container(99950).ListItem.Art(blurimage)
+$INFO[Container(99950).ListItem.Art(blurimage.original)
 ```
 Original contains the unblurred image to allow syncing of image change with blur
 
 ## Desaturate Monitor
-Desaturate image. Usage is same as blur monitor
+Desaturate image. Usage is same as blur monitor. When using container method the output is added to ListItem.Art() instead.
 
 | Desaturate Monitor | |
 | :--- | :--- |
