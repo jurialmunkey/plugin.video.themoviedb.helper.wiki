@@ -54,9 +54,7 @@ See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.t
 ### Classic method
 TMDbHelper will output details to window properties on the home screen **$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]**
 
-Replace "PROPERTY" with the property name from [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general). 
-
-Examples:
+Replace "PROPERTY" with the property name from [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general). Note that infolabels and infoproperties need to be converted as in the following examples:
 
 | `$INFO[ListItem.Property(PROPERTY)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]` |
 | :--- | :--- |
