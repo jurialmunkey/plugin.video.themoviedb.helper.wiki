@@ -26,10 +26,12 @@ Any window ID can be used for this window (I'm using 1191 here). This window wil
 
 ### Recommendations dialog
 
-The recommendations dialog is a separate window which will contain all the related widget lists for your info dialog. It is activated via a runscript command. Create a dialog in your skin called `script-tmdbhelper-recommendations.xml` and add some empty lists with unique IDs to it. These lists will be filled by the script when we call it. The lists should not have any onclick actions or similar as these will be managed by the script.
+The recommendations dialog is a separate window which will contain all the related widget lists for your info dialog. It is activated via a runscript command. Create a dialog in your skin called script-tmdbhelper-recommendations.xml and add some empty lists with unique IDs to it. These lists will be filled by the script when we call it. The lists should not have any onclick actions or similar as these will be managed by the script.
 
 There are no restrictions or required controls in this window. You can add as many or few lists as you require, and in whatever configuration that you like. In the below example I have created two lists inside a grouplist but this is merely an example.
-
+```
+script-tmdbhelper-recommendations.xml
+```
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
