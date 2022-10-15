@@ -90,8 +90,16 @@ Runscript(plugin.video.themoviedb.helper,recommendations=5000|info=cast|true|inf
 * Cast action when clicking will open info dialog. Similar movies action will play
 * Both lists have related as true because the related lookup params should be added.
 
-info=cast will become `plugin://plugin.video.themoviedb.helper/?info=cast&tmdb_type=movie&tmdb_id=348&nextpage=false&fanarttv=false&cacheonly=true`
+info=cast will become  
+`plugin://plugin.video.themoviedb.helper/?info=cast&tmdb_type=movie&tmdb_id=348&nextpage=false&fanarttv=false&cacheonly=true`
 
+
+More complex paths can also be used, for instance discover paths:
+
+**Example:** `recommendations=5000|info=discover&tmdb_type=movie&with_genres=$INFO[ListItem.Genre]|false|info`
+
+The lookup params will not be added to this list since related is set to false. In this case the list becomes:  
+`plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=$INFO[ListItem.Genre]&nextpage=false&fanarttv=false&cacheonly=true`
 
 ### Window Properties
 
