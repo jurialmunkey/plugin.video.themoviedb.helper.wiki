@@ -84,18 +84,84 @@ Runscript(plugin.video.themoviedb.helper,recommendations=5000|info=cast|true|inf
 | action | The action to perform when the user clicks an item in the list. Can be `info` `play` `browse` `text` or a Kodi builtin command. |
 
 
+**Example:** `recommendations=5000|info=cast|true|info||5001|info=similar|true|play`
 
-Example
+* Adds info=cast to list id="5000" and info=similar to list id="5001".
+* Cast action when clicking will open info dialog. Similar movies action will play
+* Both lists have related as true because the related lookup params should be added.
+
+info=cast will become `plugin://plugin.video.themoviedb.helper/?info=cast&tmdb_type=movie&tmdb_id=348&nextpage=false&fanarttv=false&cacheonly=true`
+
+
+### Window Properties
+
+As the window is scripted the standard Container.IsUpdating status will not work. Instead, the script will set window properties so that you can determine the status of each list. In addition, there are two home properties which are set to assist with window transition animations.
+
+| Property | Description |
+| :--- | :--- |
+| `String.IsEqual(Window.Property(List_5000_IsUpdating),True)` | Will be True while list id="5000" IsUpdating (replace 5000 for each ID) |
+| `String.IsEqual(Window.Property(List_5000_Visible),True)` | Will be True once items have been added to list id="5000" (replace 5000 for each ID) |
+| `String.IsEqual(Window.Property(List_Main_Visible),True)` | Will be True once all lists have started updating |
+| `String.IsEqual(Window(Home).Property(TMDbHelper.Recommendations.HideInfo),True)` | Will be True when transitioning from Info to Recommendations |
+| `String.IsEqual(Window(Home).Property(TMDbHelper.Recommendations.HideRecs),True)` | Will be True when transitioning from Recommendations to Info |
+
+
+### Additional Commands
+
+The skin can use the `onaction` endpoint to close the recommendations window manager to perform a builtin which requires the info dialog to be closed.
+
+`RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin={builtin})`
+
+By default the builtin will be executed first and then the info dialog closed. Specifying the optional `after` param will reverse the order and wait until the info dialog is closed before performing the builtin.
+
+**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=SendClick(8))`
+
+This command will click the play button (id=8) and then close any active recommendations/info dialogs. 
+
+**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=PlayMedia($INFO[ListItem.FolderPath]),after)`
+
+This command will first close any recommendations/info dialogs and *then* do the PlayMedia() command.
+
+
+### Opening Info Outside of Recommendations
+
+Occasionally it might be desirable to open the info dialog and window management outside of the recommendations window. For instance from a widget inside a custom window or via an info button on the videoosd. This can be acheived via the `oninfo` endpoint. Standard query lookup params can be used if the tmdb_id is unknown.
+
+`RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,tmdb_type={type},tmdb_id={id})`
+
+**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,tmdb_type=movie,tmdb_id=348)`
+
+**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,tmdb_type=movie,query=Alien,year=1979)`
+
+
+### UnManaged TMDbHelper Lists
+
+On occasion it might be desirable to set a list container using a TMDbHelper path but that is not managed by the main script. For instance, you might like to display a sublist based upon the currently focused item in another list.
+
+TMDbHelper does not place any restrictions on additional lists in the scripted window so you can achieve this using a normal `<content>$INFO[Container(ID).ListItem.FolderPath]</content>` widget. 
+
+However, you might also wish to have any clicks on this list managed by TMDbHelper via one of the standard info|play|browse|text actions. To define the action for an unmanaged list you can set a Action_{id} window property onload of the recommendations window
+
+**Example:** `<onload>SetProperty(Action_5095,info)</onload>`
+
+Sets the list with id="5095" to use the standard `info` action
+
+
+### UnManaged Non-TMDbHelper Lists
+
+Additionally, there are also no restriction on adding lists from plugins other than TMDbHelper via the normal `<content>` tags.
+
+Note that unlike standard media windows, Container.IsUpdating for these lists will initially be false rather than true. The container will only begin updating after the main dialog has initialized. 
+
+As a result `<visible>Container(ID).IsUpdating | !Integer.IsEqual(Container(ID).NumItems,0)</visible>` will be false onload and the container will never update. To get around this issue, you should keep the container visible until the List_Main_Visible property is set.
+
 ```
-recommendations=5000|info=cast|true|info||5001|info=similar|true|play
+<visible>String.IsEmpty(Window.Property(List_Main_Visible)) | Container(ID).IsUpdating | !Integer.IsEqual(Container(ID).NumItems,0)</visible>
 ```
 
-Adds info=cast to the list id="5000" and info=similar to the list id="5001". When a user clicks a cast member the info will open. When the user clicks a similar movie it will play. 
+If you need to close the window manager to perform an action, remember to run the `recommendations=onaction` command.
 
-The related boolean is set to "true" because we want the lookup params to be added to both paths. Additionally, some standard params are added to all lists `&nextpage=false&fanarttv=false&cacheonly=true`
-
-`info=cast` becomes `plugin://plugin.video.themoviedb.helper/?info=cast&tmdb_type=movie&tmdb_id=348&nextpage=false&fanarttv=false&cacheonly=true`
-
-The `action` param can be `info|play|browse|text` or a standard Kodi builtin.
-
-**TBC**
+```xml
+<onclick>RunScript(plugin.video.themoviedb.helper,recommendations=onaction)</onclick>
+<onclick>YOUR ONCLICK COMMAND GOES HERE</onclick>
+```
