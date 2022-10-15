@@ -84,7 +84,8 @@ Runscript(plugin.video.themoviedb.helper,recommendations=5000|info=cast|true|inf
 | action | The action to perform when the user clicks an item in the list. Can be `info` `play` `browse` `text` or a Kodi builtin command. |
 
 
-**Example:** `recommendations=5000|info=cast|true|info||5001|info=similar|true|play`
+**Example**  
+`recommendations=5000|info=cast|true|info||5001|info=similar|true|play`
 
 * Adds info=cast to list id="5000" and info=similar to list id="5001".
 * Cast action when clicking will open info dialog. Similar movies action will play
@@ -96,7 +97,8 @@ info=cast will become
 
 More complex paths can also be used, for instance discover paths:
 
-**Example:** `recommendations=5000|info=discover&tmdb_type=movie&with_genres=$INFO[ListItem.Genre]|false|info`
+**Example**  
+`recommendations=5000|info=discover&tmdb_type=movie&with_genres=$INFO[ListItem.Genre]|false|info`
 
 The lookup params will not be added to this list since related is set to false. In this case the list becomes:  
 `plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=$INFO[ListItem.Genre]&nextpage=false&fanarttv=false&cacheonly=true`
@@ -122,11 +124,13 @@ The skin can use the `onaction` endpoint to close the recommendations window man
 
 By default the builtin will be executed first and then the info dialog closed. Specifying the optional `after` param will reverse the order and wait until the info dialog is closed before performing the builtin.
 
-**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=SendClick(8))`
+**Example**  
+`RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=SendClick(8))`
 
 This command will click the play button (id=8) and then close any active recommendations/info dialogs. 
 
-**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=PlayMedia($INFO[ListItem.FolderPath]),after)`
+**Example**  
+`RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=PlayMedia($INFO[ListItem.FolderPath]),after)`
 
 This command will first close any recommendations/info dialogs and *then* do the PlayMedia() command.
 
@@ -137,9 +141,11 @@ Occasionally it might be desirable to open the info dialog and window management
 
 `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type={type},tmdb_id={id})`
 
-**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type=movie,tmdb_id=348)`
+**Example**  
+`RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type=movie,tmdb_id=348)`
 
-**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type=movie,query=Alien,year=1979)`
+**Example**  
+`RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type=movie,query=Alien,year=1979)`
 
 
 ### UnManaged TMDbHelper Lists
@@ -150,7 +156,8 @@ TMDbHelper does not place any restrictions on additional lists in the scripted w
 
 However, you might also wish to have any clicks on this list managed by TMDbHelper via one of the standard info|play|browse|text actions. To define the action for an unmanaged list you can set a Action_{id} window property onload of the recommendations window
 
-**Example:** `<onload>SetProperty(Action_5095,info)</onload>`
+**Example**  
+`<onload>SetProperty(Action_5095,info)</onload>`
 
 Sets the list with id="5095" to use the standard `info` action
 
