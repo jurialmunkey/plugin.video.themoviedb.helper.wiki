@@ -20,7 +20,7 @@ Several lists support filtering and excluding items based upon item properties.
 
 | Params | Required | Possible Values | Details |
 | :--- | :--- | :--- | :--- |
-| `&amp;type=` | Required | `movie` `tv` `person` | Type of item | 
+| `&amp;tmdb_type=` | Required | `movie` `tv` `person` | Type of item | 
 | `&amp;imdb_id` | Optional | `ListItem.IMDbNumber` `ListItem.Property(imdb_id)` | IMDb ID of item |
 | `&amp;tmdb_id=` | Optional | `ListItem.Property(tmdb_id)` | TMDb ID of item |
 | `&amp;query=` | Optional | `ListItem.Title` `ListItem.TvShowTitle` | Title of item |
