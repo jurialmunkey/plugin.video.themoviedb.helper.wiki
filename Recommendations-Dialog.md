@@ -54,7 +54,7 @@ script-tmdbhelper-recommendations.xml
 There are no restrictions or required controls in this window. You can add as many or few lists as you require, and in whatever configuration that you like. In the above I have created two lists inside a grouplist but this is merely an example.
 
 
-### Running the script
+## Running the script
 
 The recommendations dialog is called from the info dialog via a RunScript command.
 
@@ -72,7 +72,7 @@ Runscript(plugin.video.themoviedb.helper,recommendations=5000|info=cast|true|inf
 | winprop_{name}={value} | Optional | Sets the local `Window.Property({name})` for the recommendations dialog. Can add as many as you like e.g. `winprop_genre=$INFO[ListItem.Genre],winprop_studio=$INFO[ListItem.Studio]` will set the genre and studio from the info dialog to the recommendations dialog `Window.Property(genre)` and `Window.Property(studio)` |
 
 
-#### Recommendations Params
+### Recommendations Params
 
 `recommendations=id|endpoint|related|action`
 
