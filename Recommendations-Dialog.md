@@ -127,11 +127,11 @@ This command will first close any recommendations/info dialogs and *then* do the
 
 Occasionally it might be desirable to open the info dialog and window management outside of the recommendations window. For instance from a widget inside a custom window or via an info button on the videoosd. This can be acheived via the `oninfo` endpoint. Standard query lookup params can be used if the tmdb_id is unknown.
 
-`RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,tmdb_type={type},tmdb_id={id})`
+`RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type={type},tmdb_id={id})`
 
-**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,tmdb_type=movie,tmdb_id=348)`
+**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type=movie,tmdb_id=348)`
 
-**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,tmdb_type=movie,query=Alien,year=1979)`
+**Example:** `RunScript(plugin.video.themoviedb.helper,recommendations=oninfo,window_id=1191,tmdb_type=movie,query=Alien,year=1979)`
 
 
 ### UnManaged TMDbHelper Lists
