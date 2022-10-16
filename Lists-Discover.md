@@ -19,6 +19,6 @@ Discover allows for complex searches using the following parameters
 | `&amp;with_genres=` | Includes items with a matching genre |
 | `&amp;without_genres=` | Excludes items with a matching genre |
 | `&amp;with_id=True` | By default discover will translate names into TMDb IDs for you. However, if the TMDb ID is already available, you can pass IDs instead by setting the with_id param to True |
-| `&amp;with_separator=OR`  | By default, if multiple values separated by a slash "/" are passed as params, discover will only return items matching ALL those values. To instead return items matching ANY of those values, change with_separator to OR |
+| `&amp;with_separator=OR`  | By default, if multiple values separated by a slash " / " are passed as params, discover will only return items matching ALL those values. To instead return items matching ANY of those values, change with_separator to OR. NOTE: The slash separator has spaces either side. |
 | `&amp;with_separator=AND`  | Default behaviour |
 | `&amp;with_separator=NONE`  | Only match with the first value in list of separated values |
