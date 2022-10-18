@@ -131,21 +131,21 @@ As the window is scripted the standard Container.IsUpdating status will not work
 The skin can use the `onaction` endpoint to close the recommendations window manager to perform a builtin which requires the info dialog to be closed.
 
 ```
-RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin={builtin})
+RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin={builtin},window_id={window_id})
 ```
 
 By default the builtin will be executed first and then the info dialog closed. Specifying the optional `after` param will reverse the order and wait until the info dialog is closed before performing the builtin.
 
 **Example**  
 ```
-RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=SendClick(8))
+RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=SendClick(8),window_id=1191)
 ```
 
 This command will click the play button (id=8) and then close any active recommendations/info dialogs. 
 
 **Example**  
 ```
-RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=PlayMedia($INFO[ListItem.FolderPath]),after)
+RunScript(plugin.video.themoviedb.helper,recommendations=onaction,builtin=PlayMedia($INFO[ListItem.FolderPath]),window_id=1191,after)
 ```
 
 This command will first close any recommendations/info dialogs and *then* do the PlayMedia() command.
@@ -201,6 +201,6 @@ As a result `<visible>Container(ID).IsUpdating | !Integer.IsEqual(Container(ID).
 If you need to close the window manager to perform an action, remember to run the `recommendations=onaction` command.
 
 ```xml
-<onclick>RunScript(plugin.video.themoviedb.helper,recommendations=onaction)</onclick>
+<onclick>RunScript(plugin.video.themoviedb.helper,recommendations=onaction,window_id={window_id})</onclick>
 <onclick>YOUR ONCLICK COMMAND GOES HERE</onclick>
 ```
