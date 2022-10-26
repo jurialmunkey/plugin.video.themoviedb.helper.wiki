@@ -161,10 +161,11 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Born) | Place Person Was Born |
 | ListItem.Property(Gender) | Gender |
 | ListItem.Property(Aliases) | Other Names Person is Known By |
-| ListItem.Property(Known_For.X.Title) | Title of Known For Item at X Position |
-| ListItem.Property(Known_For.X.TMDb_ID) | TMDb ID of Known For Item at X Position |
-| ListItem.Property(Known_For.X.Rating) | Rating of Known For Item at X Position |
-| ListItem.Property(Known_For.X.TMDb_Type) | TMDb Type of Known For Item at X Position |
+| ListItem.Property(Known_For.X.Title) | Title of Known For Item at X Position. Also accepts TMDb_ID, Rating, TMDb_Type in place of Title. |
+| ListItem.Property(Movie.Cast.X.Title) | Title of Movie person starred in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Character in place of Title. |
+| ListItem.Property(Movie.Crew.X.Title) | Title of Movie person crewed in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Department, Job in place of Title. |
+| ListItem.Property(TVShow.Cast.X.Title) | Title of TVShow person starred in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Character, Episodes in place of Title. |
+| ListItem.Property(TVShow.Crew.X.Title) | Title of TVShow person crewed in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Department, Job, Episodes in place of Title. |
 
 ### Movie Set Specific
 | InfoLabel | Description |
