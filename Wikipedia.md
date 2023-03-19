@@ -38,6 +38,20 @@ script-tmdbhelper-wikipedia.xml
 | Window.Property(ImageText) | The alt text for the image which is displayed on wikipedia for vision impaired users or when the image does not load |
 
 
+## Changing Tag Formatting
+
+How HTML tags are formatted can be modified via a skin string `TMDbHelper.Wikipedia.Format.TAG`
+
+Example to change links to red:
+`Skin.SetString(TMDbHelper.Wikipedia.Format.Link,[COLOR=red]{}[/COLOR])`
+
+| String Suffix | HTML Tags |
+| :--- | :--- |
+| .Link | `<a href=>` |
+| .Bold | `<hx> <b> <th> and class:mw-headline` |
+| .Emphasis | `<em> <i>` |
+| .Superscript | `<sup>` |
+
 ## Opening / Searching
 
 ```
