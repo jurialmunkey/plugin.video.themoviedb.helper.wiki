@@ -1,6 +1,6 @@
 ## Wikipedia Scripted Window
 
-TMDbHelper provides a scripted window to allow users to browse wikipedia
+TMDbHelper v5+ provides a scripted window to allow users to browse wikipedia
 
 Create the following xml dialog in your skin
 
@@ -40,9 +40,9 @@ script-tmdbhelper-wikipedia.xml
 
 ## Changing Tag Formatting
 
-How HTML tags are formatted can be modified via a skin string `TMDbHelper.Wikipedia.Format.TAG`
+As of v5.1.8 HTML tags formatting can be modified via a skin string `TMDbHelper.Wikipedia.Format.TAG`
 
-Example to change links to red:
+For example, to change all hyperlinks to red:
 `Skin.SetString(TMDbHelper.Wikipedia.Format.Link,[COLOR=red]{}[/COLOR])`
 
 | String Suffix | HTML Tags |
