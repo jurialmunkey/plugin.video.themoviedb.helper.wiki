@@ -52,3 +52,13 @@ The call_auto method calls the VideoInfo dialog for all types of content. Since 
 #### Closing the Info Dialog
 If you need to close the info dialog for any reason (e.g. to play a video) then use the following command to reset all the paths and close the window manager:
 `<onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>`
+
+
+#### Direct Call Auto
+As of v5.1.13+ there is an additional setting
+`Skin.SetBool(TMDbHelper.DirectCallAuto)`
+
+This setting will improve speed by generating the listitem and calling the info dialog directly rather than relying on the list in the custom window.
+
+When using this method, you should remove the list ID "9999" from your custom window as it will not be used. Since there is no base window list, you will not have a background image. Instead add your background include directly to DialogVideoInfo.xml
+`<include condition="Window.IsVisible(1190)">Background_Include</include>`
