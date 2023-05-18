@@ -62,3 +62,5 @@ This setting will improve speed by generating the listitem and calling the info 
 
 When using this method, you should remove the list ID "9999" from your custom window as it will not be used. Since there is no base window list, you will not have a background image. Instead add your background include directly to DialogVideoInfo.xml
 `<include condition="Window.IsVisible(1190)">Background_Include</include>`
+
+The custom window will only be shown in-between dialogs loading.
