@@ -25,4 +25,4 @@ TMDb Helper provides a number of lists that are based upon another item.
 | TvShows a Person is a Crew Member on | `plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;type=person&amp;query=$INFO[ListItem.Label]` | `person` |
 | Images of a Person | `plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;query=$INFO[ListItem.Label]` | `person` |
 | All Movies in a Collection (aka Set) | `plugin://plugin.video.themoviedb.helper?info=collection&amp;type=movie&amp;query=$INFO[ListItem.Set]` | `movie` |
-| Search | `plugin://plugin.video.themoviedb.helper?info=search&amp;type=movie&amp;query=$INFO[ListItem.Label]` <br><br>Optional<br>`&amp;year=`<br>`&amp;first_air_date_year=`<br>`&amp;primary_release_year=` | `movie` `tv` `person` `both` `collection` `company` `keyword` |
+| Search | `plugin://plugin.video.themoviedb.helper?info=search&amp;type=movie&amp;query=$INFO[ListItem.Label]` <br><br>`&amp;year=`<br>`&amp;first_air_date_year=`<br>`&amp;primary_release_year=` | `movie` `tv` `person` `both` `collection` `company` `keyword` |
