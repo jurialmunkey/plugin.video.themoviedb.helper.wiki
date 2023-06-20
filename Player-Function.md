@@ -305,3 +305,21 @@ Alternatively, you can play using a specific player with `play_using=` instead o
 | Episode | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
 
 The `play_using` function will use the `play_episode|movie` method of the player. You can use the `search_episode|movie` methods by adding `mode=search` param.
+
+## Executing a Kodi built-in function
+As of v5.1.19+ it is possible for players to execute [Kodi built-in functions](https://kodi.wiki/view/List_of_built-in_functions) by using the path prefix `executebuiltin://` 
+
+This ability might be useful if you wish to run a script or other Kodi command using information about the movie/episode.
+
+Example player file which runs the `Notification()` built-in to show the title and year of the item in a notification dialog:
+
+```json
+{
+    "name"          : "Notification",
+    "plugin"        : "xbmc.core",
+    "icon"          : "{}/resources/icons/other/kodi.png",
+    "priority"      : 10000,
+    "is_resolvable" : "false",
+    "play_movie"    : "executebuiltin://Notification({title},{year})"
+}
+```
