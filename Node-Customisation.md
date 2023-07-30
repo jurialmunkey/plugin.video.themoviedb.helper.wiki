@@ -27,7 +27,7 @@ Nodes added to the above folder will appear under `TMDbHelper > Nodes`
 }
 ```
 
-This node will create a "Genre Randomiser" folder under "Nodes". The folder will contain two shortcuts: "Random Movie Genre" and "Random TV Genre".
+This node will create a "Genre Randomiser" folder under "Nodes". The "Genre Randomiser" folder will contain two shortcuts: "Random Movie Genre" and "Random TV Genre".
 
 
 ## Skin Support
