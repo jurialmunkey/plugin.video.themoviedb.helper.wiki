@@ -14,7 +14,7 @@ Several lists support filtering and excluding items based upon item properties.
 | `filter_key=genre&amp;filter_value=Action / Adventure` | Checking for multiple values is possible by using a `/`. For instance, this filter will include items that have Action or Adventure as a genre |
 | `exclude_key=providers&amp;exclude_value=is_empty` | The `is_empty` value can be used to check for empty keys. For instance, this exclusion will exclude items that without a provider. |
 | `exclude_key=year&amp;exclude_value=2000&amp;exclude_operator=lt` | By default the standard comparison uses the IN operator to check if the specified VALUE is IN the KEY. The operator can be changed to any [standard python operator](https://docs.python.org/3/library/operator.html). For instance, this exclusion will exclude items where the year is LESS THAN (lt) 2000.  |
-| `filter_key=premiered&amp;filter_value=$DAYS[-120]&amp;filter_operator=lt` | As of 5.1.37 the `$DAYS[X]` can be used to generate a date X days from today - e.g. `$DAYS[-120]` will generate the date which was 120 days ago. The example filter here will only display items where the premiered date is older than 120 days ago.  |
+| `filter_key=premiered&amp;filter_value=$DAYS[-120]&amp;filter_operator=lt` | As of 5.1.37 the `$DAYS[X]` can be used to generate a date X days from today - e.g. `$DAYS[-120]` will generate the date which was 120 days ago. The example filter here will only include items which premiered at least 120 days ago.  |
 
 
 ## Lookup Parameters 
