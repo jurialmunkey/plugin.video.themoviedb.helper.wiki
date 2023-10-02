@@ -8,8 +8,8 @@ TMDb Helper provides a number of lists that are based upon another item. See loo
 | :--- | :--- | :--- |
 | Recommend | `plugin://plugin.video.themoviedb.helper?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
 | Similar | `plugin://plugin.video.themoviedb.helper?info=similar&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
-| Cast | `plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
-| Crew | `plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
+| Cast<br>By default returns main cast from latest season for tv. Use `&amp;aggregate=true` to return full cast for tv show. | `plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
+| Crew<br>By default returns main cast from latest season for tv. Use `&amp;aggregate=true` to return full cast for tv show. | `plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
 | Keywords | `plugin://plugin.video.themoviedb.helper?info=movie_keywords&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` |
 | Reviews | `plugin://plugin.video.themoviedb.helper?info=reviews&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
 | Posters | `plugin://plugin.video.themoviedb.helper?info=posters&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
@@ -25,5 +25,5 @@ TMDb Helper provides a number of lists that are based upon another item. See loo
 | TvShows a Person is a Crew Member on | `plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;type=person&amp;query=$INFO[ListItem.Label]` | `person` |
 | Images of a Person | `plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;query=$INFO[ListItem.Label]` | `person` |
 | All Movies in a Collection (aka Set) | `plugin://plugin.video.themoviedb.helper?info=collection&amp;type=collection&amp;query=$INFO[ListItem.Set]` | `collection` |
-| Recommendation for Next Item to Watch. Displays next episode for tvshow or next movie for collection. If there is no next item it displays the first item from info=recommendations. | `plugin://plugin.video.themoviedb.helper?info=next_recommendation&amp;type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=4` | `tv` `movie` |
+| Recommendation for Next Item to Watch.<br>Displays next episode for tvshow or next movie for collection. If there is no next item it displays the first item from info=recommendations. | `plugin://plugin.video.themoviedb.helper?info=next_recommendation&amp;type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=4` | `tv` `movie` |
 | Search | `plugin://plugin.video.themoviedb.helper?info=search&amp;type=movie&amp;query=$INFO[ListItem.Label]` <br><br>`&amp;year=`<br>`&amp;first_air_date_year=`<br>`&amp;primary_release_year=` | `movie` `tv` `person` `both` `collection` `company` `keyword` |
