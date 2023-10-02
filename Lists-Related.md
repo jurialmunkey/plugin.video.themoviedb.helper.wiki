@@ -8,8 +8,8 @@ TMDb Helper provides a number of lists that are based upon another item. See loo
 | :--- | :--- | :--- |
 | Recommend | `plugin://plugin.video.themoviedb.helper?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
 | Similar | `plugin://plugin.video.themoviedb.helper?info=similar&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
-| Cast | `plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348` <br> `&amp;aggregate=true` | `movie` `tv` |
-| Crew | `plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_id=348` <br> `&amp;aggregate=true`| `movie` `tv` |
+| Cast | `plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348` <br><br> `&amp;aggregate=true` | `movie` `tv` |
+| Crew | `plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_id=348` <br><br> `&amp;aggregate=true`| `movie` `tv` |
 | Keywords | `plugin://plugin.video.themoviedb.helper?info=movie_keywords&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` |
 | Reviews | `plugin://plugin.video.themoviedb.helper?info=reviews&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
 | Posters | `plugin://plugin.video.themoviedb.helper?info=posters&amp;tmdb_type=movie&amp;tmdb_id=348` | `movie` `tv` |
