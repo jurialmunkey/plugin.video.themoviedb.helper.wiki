@@ -1,4 +1,4 @@
-### Lookup Queries
+## Lookup Queries
 TMDb Helper provides a number of lists that are based upon another item. See lookup parameters link for alternative methods of retrieving TMDb ID when it is not available.
 
 | Additional Supported Parameters | [Lookup](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#lookup-parameters) | [Filter](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#optional-exclusion-and-filter-parameters) | [Widget](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#additional-widget-parameters) |
@@ -7,7 +7,7 @@ TMDb Helper provides a number of lists that are based upon another item. See loo
 
 
 
-### Recommend 
+## Recommend 
 ```
 plugin://plugin.video.themoviedb.helper?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -16,7 +16,7 @@ plugin://plugin.video.themoviedb.helper?info=recommendations&amp;tmdb_type=movie
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
 
-### Similar 
+## Similar 
 ```
 plugin://plugin.video.themoviedb.helper?info=similar&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -27,7 +27,7 @@ plugin://plugin.video.themoviedb.helper?info=similar&amp;tmdb_type=movie&amp;tmd
 
 
 
-### Cast 
+## Cast 
 ```
 plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348`
 ```
@@ -37,7 +37,7 @@ plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_i
 | `tmdb_type=` | `movie` `tv` |
 | `aggregate=` | Optional. By default cast will return main cast of current season. Use `aggregate=true` param to retrieve the full aggregated cast from all seasons and episodes. |
 
-### Crew 
+## Crew 
 ```
 plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -48,7 +48,7 @@ plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_i
 | `tmdb_type=` | `movie` `tv` |
 | `aggregate=` | Optional. By default cast will return main crew of current season. Use `aggregate=true` param to retrieve the full aggregated crew from all seasons and episodes. |
 
-### Keywords 
+## Keywords 
 ```
 plugin://plugin.video.themoviedb.helper?info=movie_keywords&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -57,7 +57,7 @@ plugin://plugin.video.themoviedb.helper?info=movie_keywords&amp;tmdb_type=movie&
 | :--- | :--- |
 | `tmdb_type=` | `movie` |
 
-### Reviews 
+## Reviews 
 ```
 plugin://plugin.video.themoviedb.helper?info=reviews&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -66,7 +66,7 @@ plugin://plugin.video.themoviedb.helper?info=reviews&amp;tmdb_type=movie&amp;tmd
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
 
-### Posters 
+## Posters 
 ```
 plugin://plugin.video.themoviedb.helper?info=posters&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -75,7 +75,7 @@ plugin://plugin.video.themoviedb.helper?info=posters&amp;tmdb_type=movie&amp;tmd
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
 
-### Fanart 
+## Fanart 
 ```
 plugin://plugin.video.themoviedb.helper?info=fanart&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -84,7 +84,7 @@ plugin://plugin.video.themoviedb.helper?info=fanart&amp;tmdb_type=movie&amp;tmdb
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
 
-### Videos 
+## Videos 
 ```
 plugin://plugin.video.themoviedb.helper?info=videos&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
@@ -93,7 +93,7 @@ plugin://plugin.video.themoviedb.helper?info=videos&amp;tmdb_type=movie&amp;tmdb
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
 
-### Seasons 
+## Seasons 
 ```
 plugin://plugin.video.themoviedb.helper?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=48891
 ```
@@ -102,7 +102,7 @@ plugin://plugin.video.themoviedb.helper?info=seasons&amp;tmdb_type=tv&amp;tmdb_i
 | :--- | :--- |
 | `tmdb_type=` | `tv` |
 
-### Episodes in Season 
+## Episodes in Season 
 ```
 plugin://plugin.video.themoviedb.helper?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=48891&amp;season=2
 ```
@@ -112,7 +112,7 @@ plugin://plugin.video.themoviedb.helper?info=episodes&amp;tmdb_type=tv&amp;tmdb_
 | `tmdb_type=` | `tv` |
 
 
-### Episode Cast 
+## Episode Cast 
 ```
 plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=1
 ```
@@ -121,7 +121,7 @@ plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=tv&amp;tmdb_id=4
 | :--- | :--- |
 | `tmdb_type=` | `tv` |
 
-### Episode Thumbs 
+## Episode Thumbs 
 ```
 plugin://plugin.video.themoviedb.helper?info=episode_thumbs&amp;tmdb_type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=1
 ```
@@ -130,7 +130,7 @@ plugin://plugin.video.themoviedb.helper?info=episode_thumbs&amp;tmdb_type=tv&amp
 | :--- | :--- |
 | `tmdb_type=` | `tv` |
 
-### Movies as Cast 
+## Movies as Cast 
 ```
 plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp;tmdb_id=1100
 ```
@@ -140,7 +140,7 @@ plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp
 | `tmdb_type=` | `person` |
 
 
-### TV as Cast 
+## TV as Cast 
 ```
 plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;type=person&amp;tmdb_id=1100
 ```
@@ -150,7 +150,7 @@ plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;type=person&am
 | :--- | :--- |
 | `tmdb_type=` | `person` |
 
-### Movies as Crew 
+## Movies as Crew 
 ```
 plugin://plugin.video.themoviedb.helper?info=crew_in_movies&amp;type=person&amp;tmdb_id=1100
 ```
@@ -161,7 +161,7 @@ plugin://plugin.video.themoviedb.helper?info=crew_in_movies&amp;type=person&amp;
 | `tmdb_type=` | `person` |
 
 
-### TV as Crew 
+## TV as Crew 
 ```
 plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;type=person&amp;tmdb_id=1100
 ```
@@ -172,7 +172,7 @@ plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;type=person&amp
 | `tmdb_type=` | `person` |
 
 
-### Person images 
+## Person images 
 ```
 plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;tmdb_id=1100
 ```
@@ -183,7 +183,7 @@ plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;tmdb_id=
 | `tmdb_type=` | `person` |
 
 
-### Collection (aka Set) 
+## Collection (aka Set) 
 ```
 plugin://plugin.video.themoviedb.helper?info=collection&amp;type=collection&amp;tmdb_id=10
 ```
@@ -193,7 +193,7 @@ plugin://plugin.video.themoviedb.helper?info=collection&amp;type=collection&amp;
 | `tmdb_type=` | `collection` |
 
 
-### Recommended next item to watch. 
+## Recommended next item to watch. 
 ```
 plugin://plugin.video.themoviedb.helper?info=next_recommendation&amp;type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=4
 ```
@@ -207,7 +207,7 @@ plugin://plugin.video.themoviedb.helper?info=next_recommendation&amp;type=tv&amp
 Displays next episode for tvshow or next movie for collection. If there is no next item it displays the first item from info=recommendations.
 
 
-### Search
+## Search
 ```
 plugin://plugin.video.themoviedb.helper?info=search&amp;type=movie&amp;query=Alien
 ```
