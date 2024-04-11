@@ -95,6 +95,7 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Editor.X.Job) | Job of Editor at X position |
 | ListItem.Property(Editor.X.Department) | Department of Editor at X position |
 | ListItem.Property(Editor.X.Thumb) | Thumb of Editor at X position |
+| ListItem.Property(original_language) | Original language of the production |
 
 ### Movie Specific
 | InfoLabel | Description |
