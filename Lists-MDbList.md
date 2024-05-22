@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/jurialmunkey/plugin.video.themoviedb.helper/d0
 
 
 ```
-plugin://plugin.video.themoviedb.helper/?info=mdblist_locallist&&path/to/json/file.json
+plugin://plugin.video.themoviedb.helper/?info=mdblist_locallist&&location/of/the/json/file.json
 ```
 
 Note the double ampersand (`&&` or `&amp;&amp;` in xml) to indicate the path to load
