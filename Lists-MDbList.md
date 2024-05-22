@@ -1,4 +1,4 @@
-### MDbList Lists
+## MDbList Lists
 As of v4.8.0 you can retrieve MDbList.com lists. You must add your API key to the API key settings section.
 
 | Name | Path |
@@ -9,7 +9,7 @@ As of v4.8.0 you can retrieve MDbList.com lists. You must add your API key to th
 | List Items | `plugin://plugin.video.themoviedb.helper?info=mdblist_userlist&amp;list_id=LISTID` |
 
 
-### Custom Locally Saved MDbList
+## Custom Locally Saved MDbList
 
 As of v5.2.25 it is now possible to load a custom MDbList in JSON format either from a local disk location or a https url
 
