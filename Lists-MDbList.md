@@ -11,7 +11,9 @@ As of v4.8.0 you can retrieve MDbList.com lists. You must add your API key to th
 
 ## Custom Locally Saved MDbList
 
-As of v5.2.25 it is now possible to load a custom MDbList in JSON format either from a local disk location or a https url
+As of v5.2.25 it is now possible to load a custom MDbList in JSON format.
+
+The JSON file can be retrieved either from a local disk location, a networked path, a special:// protocol path or https:// url
 
 Example json file with movie, tvshow, season and episode types
 
@@ -29,7 +31,7 @@ Note the double ampersand (`&&` or `&amp;&amp;` in xml) to indicate the path to 
 
 
 
-**Example
+**Example**
 ```
 plugin://plugin.video.themoviedb.helper/?info=mdblist_locallist&&https://raw.githubusercontent.com/jurialmunkey/plugin.video.themoviedb.helper/d056a28374973de7881200a76193108d430475c8/resources/jsondata/example_mdblist_locallist.json
 ```
