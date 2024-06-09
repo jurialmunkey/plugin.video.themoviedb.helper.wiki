@@ -144,7 +144,6 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Network.X.Name) | Name of Network at X position. Note for TV Shows `Studio.X` properties contain only Production Studios. Use `Network.X` properties to retrieve TV Networks. |
 | ListItem.Property(Network.X.Icon) | Icon of Network at X position |
 | ListItem.Property(Network.X.TMDb_ID) | TMDb_ID of Network at X position |
-| ListItem.Property(Air_Time) | Time Program Airs (Trakt) |
 | ListItem.Property(UnWatchedEpisodes) | Number of Episodes Remaining (Trakt) |
 
 ### Person Specific
