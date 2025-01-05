@@ -191,8 +191,6 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 
 ### Ratings Specific
 
-Movies and TVShows/Episodes only. Note that some ratings or awards will only be applicable to certain content types e.g. Oscars for Movies and Emmys for TVShows. Not all data will be complete.
-
 | InfoLabel | Description |
 | :--- | :--- |
 | ListItem.Property(Awards) | Oscars and Other Awards/Nominations (OMDb) |
