@@ -166,6 +166,12 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Movie.Crew.X.Title) | Title of Movie person crewed in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Department, Job in place of Title. |
 | ListItem.Property(TVShow.Cast.X.Title) | Title of TVShow person starred in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Character, Episodes in place of Title. |
 | ListItem.Property(TVShow.Crew.X.Title) | Title of TVShow person crewed in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Department, Job, Episodes in place of Title. |
+| ListItem.Property(numitems.tmdb.movies.cast) | Number of credited movies as a cast member |
+| ListItem.Property(numitems.tmdb.movies.crew) | Number of credited movies as a crew member |
+| ListItem.Property(numitems.tmdb.movies.total) | Number of credited movies in total |
+| ListItem.Property(numitems.tmdb.tvshows.cast) | Number of credited tvshows as a cast member |
+| ListItem.Property(numitems.tmdb.tvshows.crew) | Number of credited tvshows as a crew member |
+| ListItem.Property(numitems.tmdb.tvshows.total) | Number of credited tvshows in total |
 
 ### Movie Set Specific
 | InfoLabel | Description |
