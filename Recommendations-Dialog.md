@@ -2,7 +2,7 @@
 
 TMDbHelper v5+ provides a scripted recommendations window as an alternative to the [call_auto/add_path method](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Replacing-Extended-Info) of replacing extended info. 
 
-The advantage of the recommendation dialog is faster widget loading and simplified window management. However, due to the scripted nature of the dialog, it comes with several disadvantages limiting flexibility of usage.
+The advantage of the recommendation dialog is faster widget loading and simplified window management. However, due to the scripted nature of the dialog, it comes with several disadvantages in terms of limited usage flexibility.
 
 **NOTE**  
 The recommendation dialog cannot be mixed with the call_auto method as the window management routines will conflict.
