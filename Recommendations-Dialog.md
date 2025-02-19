@@ -1,10 +1,19 @@
 ## Scripted Recommendations
 
-TMDbHelper v5+ provides a scripted recommendations window as an alternative to the [call_auto/add_path method](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Replacing-Extended-Info) of replacing extended info. Note that the two methods cannot be mixed as the window management routines will conflict.
+TMDbHelper v5+ provides a scripted recommendations window as an alternative to the [call_auto/add_path method](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Replacing-Extended-Info) of replacing extended info. 
 
-The recommendations window provides a way to combine Kodi's native info dialog with a more traditional scripted recommendations dialog similar to extended info without forcing a default layout.
+NOTE: These two methods cannot be mixed as the window management routines will conflict.
 
-The main benefits of the script window are faster widget loading and display times. Additionally, the recommendations window automatically handles window management and provides a more natural backtracking.
+The advantage of the recommendation dialog is faster widget loading and simplified window management.
+The disadvantage is less flexibility in usage.
+
+DISCLAIMER: 
+
+I have not touched the code for the recommendations dialog in several years and do not intended to further develop this code. The recommendations dialog was always intended as an experimental feature and requires skins to follow a very specific pattern of usage in the info dialog.
+
+When using the recommendations script, there is an expectation that users alternate "info dialog > recommendations dialog > info dialog > recommendations dialog" and so on without deviations. If this alternating usage pattern suits your skin, then great! 
+
+However, if you want greater flexibility in the pathways between info dialogs, using the recommendations dialog is, ironically, not recommended. Use the [call_auto/add_path method](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Replacing-Extended-Info) if you prefer to keep a more flexible skinning approach which allows for better interaction with native non-scripted functionality in Kodi.
 
 
 ## Setup
