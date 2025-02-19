@@ -9,11 +9,11 @@ The disadvantage is less flexibility in usage.
 
 **DISCLAIMER**
 
-I have not touched the code for the recommendations dialog in several years and do not intended to further develop this code. The recommendations dialog was always intended as an experimental feature and requires skins to follow a very specific pattern of usage in the info dialog.
+I have not touched the code for the recommendations dialog in several years and do not intended to further develop this code. The recommendations dialog was always intended as an experimental feature and requires skins to follow a very specific and limiting pattern of using the info dialog.
 
-When using the recommendations script, there is an expectation that users alternate "info dialog > recommendations dialog > info dialog > recommendations dialog" and so on without deviations. If this alternating usage pattern suits your skin, then great! 
+When using the recommendations script, there is an expectation that users alternate "info dialog > recommendations dialog > info dialog > recommendations dialog" and so on. If this alternating usage pattern suits your skin and your skin will always follow this pathway, then great! 
 
-However, if you want greater flexibility in the pathways between info dialogs, using the recommendations dialog is, ironically, not recommended. Use the [call_auto/add_path method](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Replacing-Extended-Info) if you prefer to keep a more flexible skinning approach which allows for better interaction with native non-scripted functionality in Kodi.
+However, if you want greater flexibility in the pathways taken between info dialogs, using the recommendations dialog is, ironically, not recommended. Use the [call_auto/add_path method](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Replacing-Extended-Info) if you prefer to keep a more flexible skinning approach which allows for better interaction with native non-scripted functionality in Kodi.
 
 
 ## Setup
