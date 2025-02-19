@@ -111,6 +111,15 @@ plugin://plugin.video.themoviedb.helper?info=episodes&amp;tmdb_type=tv&amp;tmdb_
 | :--- | :--- |
 | `tmdb_type=` | `tv` |
 
+## All Episodes for TV Show (Flattened Seasons)
+```
+plugin://plugin.video.themoviedb.helper?info=flatseasons&amp;tmdb_type=tv&amp;tmdb_id=48891
+```
+
+| Param | Options |
+| :--- | :--- |
+| `tmdb_type=` | `tv` |
+
 
 ## Episode Cast 
 ```
