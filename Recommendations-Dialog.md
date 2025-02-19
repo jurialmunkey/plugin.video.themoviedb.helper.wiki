@@ -7,7 +7,7 @@ NOTE: These two methods cannot be mixed as the window management routines will c
 The advantage of the recommendation dialog is faster widget loading and simplified window management.
 The disadvantage is less flexibility in usage.
 
-DISCLAIMER: 
+*DISCLAIMER*
 
 I have not touched the code for the recommendations dialog in several years and do not intended to further develop this code. The recommendations dialog was always intended as an experimental feature and requires skins to follow a very specific pattern of usage in the info dialog.
 
