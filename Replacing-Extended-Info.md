@@ -49,14 +49,14 @@ Any free custom window ID can be used (in the examples here I'm using 1190). The
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
 ```
-This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and then calls `ActivateWindow(1190)`. You can change the call_auto to use any custom ID.
+This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and activates our custom window base to trigger the info dialog to update.
 
 
 ## Onclick Action to open info for ListItems from Kodi library and other plugins
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[ListItem.Label],type=person,call_auto=1190)</onclick>
 ```
-This action will look-up the correct detailed item for the query. If multiple items are found, it will present the user with a dialog box to select the correct one. The path that is found will be passed to the add_path method.
+This action will look-up the correct detailed item for the query. If multiple items are found, it will present the user with a dialog box to select the correct one. The path that is found will then be passed to the add_path method.
 
 When using add_query, make sure to also specify either `type=person` `type=movie` `type=tv`
 
