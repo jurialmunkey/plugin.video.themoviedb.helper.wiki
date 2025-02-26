@@ -1,10 +1,17 @@
-## Using TMDbHelper to Replace ExtendedInfo Script
-TMDbHelper provides a simple window manager to act as an Extended Info replacement.
+## Usage
 
-The basic implementation is as follows:
+TMDbHelper provides a simple window manager for tracking history between DialogVideoInfo. 
 
-#### Custom Window 1190
-This window will form the base. It should be empty other than for a hidden list, a background, and a busy indicator. It can be any custom window ID. I've used 1190 here. The control list id must be 9999
+This function allows triggering a new info dialog to open when clicking another item inside the dialog (e.g. to open info for recommended movie or a cast member etc.). The window manager keeps a history of each info dialog opened this way. 
+
+When the user closes the info dialog, the window manager move back one place in the history and reopen the info dialog for that item. This continues until the user reaches the original item, at which point closing the info dialog stops the window manager.
+
+## Custom window
+
+TMDbHelper requires a custom window which will act as the "base" window for the background behind the info dialog.
+
+Any free custom window ID can be used (in the examples here I'm using 1190). The custom window should be empty other than for a required hidden list with id="9999", and, optionally, a background and busy indicator.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window" id="1190">
@@ -38,14 +45,14 @@ This window will form the base. It should be empty other than for a hidden list,
 ```
 
 
-#### Onclick Action for TMDbHelper Lists to Open Info for Item
+## Onclick Action to open info for ListItems from TMDbHelper
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
 ```
 This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and then calls `ActivateWindow(1190)`. You can change the call_auto to use any custom ID.
 
 
-#### Onclick Action for Kodi Library Paths and Other Plugins to Open Info for Item
+## Onclick Action to open info for ListItems from Kodi library and other plugins
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[ListItem.Label],type=person,call_auto=1190)</onclick>
 ```
@@ -54,15 +61,19 @@ This action will look-up the correct detailed item for the query. If multiple it
 When using add_query, make sure to also specify either `type=person` `type=movie` `type=tv`
 
 
-#### Person Info
-The call_auto method calls the VideoInfo dialog for all types of content. Since this dialog usually doesn't have person information (and so most of the lists and infolabels won't be relevant), you will need to modify it. You can use the condition `String.IsEqual(ListItem.Property(item.type),person)` to check if the person info dialog is active.
+## Person Info
+Since Kodi doesn't have a DialogPersonInfo, the DialogVideoInfo dialog will be used to display information about people. Your skin will need to modify the video info dialog to show relevant info for people. The condition `String.IsEqual(ListItem.Property(item.type),person)` can be used for this purpose.
 
-#### Closing the Info Dialog
-If you need to close the info dialog for any reason (e.g. to play a video) then use the following command to reset all the paths and close the window manager:
+## Closing the window manager and info dialog
+
+While the window manager is active, when the info dialog closes it will attempt to reopen the info dialog with the previous item in history. This behaviour will interfere with actions that require the info dialog to be closed (e.g. playing a movie or browsing a tvshow).
+
+To prevent that from occuring, use the close_dialog=1190 command to stop the window manager and close the info dialog.
+
 `<onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>`
 
 
-#### Direct Call Auto
+## Direct Call Auto
 As of v5.1.13+ there is an additional setting
 `Skin.SetBool(TMDbHelper.DirectCallAuto)`
 
