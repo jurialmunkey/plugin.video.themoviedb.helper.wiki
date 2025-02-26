@@ -10,8 +10,11 @@ This window will form the base. It should be empty other than for a hidden list,
 <window type="window" id="1190">
     <defaultcontrol always="true">9999</defaultcontrol>
     <controls>
-        <include>Global_Background</include>
-        <include>Topbar</include>
+        <!-- OPTIONAL: Code from your skin for window background e.g. 
+        <include>Global_Background</include> 
+        -->
+
+        <!-- REQUIRED: TMDbHelper control list -->
         <control type="list" id="9999">
             <top>-1000</top>
             <left>-1000</left>
@@ -21,11 +24,15 @@ This window will form the base. It should be empty other than for a hidden list,
             <focusedlayout />
             <content target="videos">$INFO[Window(Home).Property(TMDbHelper.Path.Current)]</content>
         </control>
+
+        <!-- OPTIONAL: Code from your skin for a busy indicator e.g.
         <control type="group">
             <visible>Container(9999).IsUpdating</visible>
             <visible>!Window.IsVisible(DialogVideoInfo.xml)</visible>
             <include>Dialog_Busy</include>
         </control>
+        -->
+
     </controls>
 </window>
 ```
