@@ -62,24 +62,39 @@ When using add_query, make sure to also specify either `type=person` `type=movie
 
 
 ## Person Info
-Since Kodi doesn't have a DialogPersonInfo, the DialogVideoInfo dialog will be used to display information about people. Your skin will need to modify the video info dialog to show relevant info for people. The condition `String.IsEqual(ListItem.Property(item.type),person)` can be used for this purpose.
+
+```
+String.IsEqual(ListItem.Property(item.type),person)
+```
+
+Since Kodi doesn't have a DialogPersonInfo, the DialogVideoInfo dialog will be used to display information about people. Your skin will need to modify the video info dialog to show relevant info for people. The above condition can be used for this purpose.
 
 ## Closing the window manager and info dialog
 
-While the window manager is active, when the info dialog closes it will attempt to reopen the info dialog with the previous item in history. This behaviour will interfere with actions that require the info dialog to be closed (e.g. playing a movie or browsing a tvshow).
+```
+<onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
+```
 
-To prevent that from occuring, use the close_dialog=1190 command to stop the window manager and close the info dialog.
+Use the above command to stop the window manager, close the info dialog, and close out the custom window.
 
-`<onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>`
+While the window manager is active, any time the info dialog closes it will attempt to reopen the info dialog with the previous item in history. This behaviour will interfere with actions that require the info dialog to be closed (e.g. playing a movie or browsing a tvshow) and so the above command must be used to close out the window manager first.
 
 
 ## Direct Call Auto
-As of v5.1.13+ there is an additional setting
-`Skin.SetBool(TMDbHelper.DirectCallAuto)`
 
-This setting will improve speed by generating the listitem and calling the info dialog directly rather than relying on the list in the custom window.
+```
+Skin.SetBool(TMDbHelper.DirectCallAuto)
+```
 
-When using this method, you should remove the list ID "9999" from your custom window as it will not be used. Since there is no base window list, you will not have a background image. Instead add your background include directly to DialogVideoInfo.xml
-`<include condition="Window.IsVisible(1190)">Background_Include</include>`
+🔖 v5.1.13+ 
 
-The custom window will only be shown in-between dialogs loading.
+
+This setting improves speed by generating a ListItem internally and open the info dialog directly (rather than place it in the custom window list and wait for Kodi to update the list).
+
+When using this method, you can remove the list ID "9999" from your custom window as it will not be used. 
+
+Because the custom window 1190 will not have a Container with a ListItem, depending on how your skin functions, the background will also be blank. One possible workaround is to include you background directly in DialogVideoInfo.xml using a conditional check for the custom window, e.g.
+
+```
+<include condition="Window.IsVisible(1190)">Background_Include</include>
+```
