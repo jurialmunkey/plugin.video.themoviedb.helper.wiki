@@ -25,31 +25,14 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 ## Properties returned
 
 As of v5, TMDbHelper has two methods for using the service monitor:
-* The "container" method where a listitem is added to a hidden container.
+* The default "classic" method where info is set as a home window property
+  * Window(Home).Property() is global and so can be accessed in any window.
+* The experimental "container" method where a listitem is added to a hidden container.
   * Access details using standard listitem infolabels.
   * Local scope ensures that item relates to window.
-* The "classic" method where info is set as a home window property (default method)
-  * Window(Home).Property() is global and so can be accessed in any window.
 
-### Container method
-TMDbHelper adds the details to a hidden container as specified by `Skin.SetString(TMDbHelper.MonitorContainer,99950)`. Using this option allows access to the details via infolabels as a standard listitem.
-**$INFO[Container(99950).ListItem.INFOLABEL]**
+NOTE: The container method is an experimental feature which is not recommended for stable use due to underlying bugs in exception handling for the Kodi xbmcgui module. As of of 6.8.0+ it also no longer has performance benefits and is potentially *slower* than the window property method.
 
-To use this method you must add a hidden list container with the specified ID on *every* window and dialog where you want to use the service monitor. If the active window does not have this container then TMDbHelper will idle until a window with the container becomes active.
-
-NOTE: This method is an experimental feature which is not recommended for stable use.
-
-```
-<control type="list" id="99950">
-   <itemlayout />
-   <focusedlayout />
-   <width>1</width>
-   <height>1</height>
-   <left>-1920</left>
-</control>
-```
-
-See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
 
 ### Classic method
 TMDbHelper will output details to window properties on the home screen **$INFO[Window(Home).Property(TMDbHelper.ListItem.PROPERTY)]**
@@ -63,6 +46,24 @@ Replace "PROPERTY" with the property name from [Detailed Item Wiki Page](https:/
 | `$INFO[ListItem.Art(clearlogo)]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.clearlogo)]` |
 | `$INFO[ListItem.Studio]` | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Studio)]` |
 
+
+### Container method
+TMDbHelper adds the details to a hidden container as specified by `Skin.SetString(TMDbHelper.MonitorContainer,99950)`. Using this option allows access to the details via infolabels as a standard listitem.
+**$INFO[Container(99950).ListItem.INFOLABEL]**
+
+To use this method you must add a hidden list container with the specified ID on *every* window and dialog where you want to use the service monitor. If the active window does not have this container then TMDbHelper will idle until a window with the container becomes active.
+
+```
+<control type="list" id="99950">
+   <itemlayout />
+   <focusedlayout />
+   <width>1</width>
+   <height>1</height>
+   <left>-1920</left>
+</control>
+```
+
+See the [Detailed Item Wiki Page](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Detailed-Item#general) for a list of available properties.
 
 ### Player monitor
 
