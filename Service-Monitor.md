@@ -28,8 +28,7 @@ As of v5, TMDbHelper has two methods for using the service monitor:
 * The default "classic" method where info is set as a home window property
   * Window(Home).Property() is global and so can be accessed in any window.
 * The experimental "container" method where a listitem is added to a hidden container.
-  * Access details using standard listitem infolabels.
-  * Local scope ensures that item relates to window.
+  * Access details using standard listitem infolabel within local scope of current window.
 
 NOTE: The container method is an experimental feature which is not recommended for stable use due to underlying bugs in exception handling for the Kodi xbmcgui module. As of of 6.8.0+ it also no longer has performance benefits and is potentially *slower* than the window property method.
 
