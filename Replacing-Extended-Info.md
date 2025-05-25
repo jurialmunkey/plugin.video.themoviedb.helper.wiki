@@ -54,20 +54,23 @@ This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path
 
 ## Onclick Action to open info for ListItems from Kodi library and other plugins
 ```xml
-<onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[ListItem.Label],type=person,call_auto=1190)</onclick>
+<onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[ListItem.Label],tmdb_type=person,call_auto=1190)</onclick>
 ```
 This action will look-up the correct detailed item for the query. If multiple items are found, it will present the user with a dialog box to select the correct one. The path that is found will then be passed to the add_path method.
 
-When using add_query, make sure to also specify either `type=person` `type=movie` `type=tv`
+When using add_query, make sure to also specify either `tmdb_type=person` `tmdb_type=movie` `tmdb_type=tv`
 
 
 ## Person Info
 
 ```
-String.IsEqual(ListItem.Property(item.type),person)
+String.IsEqual(ListItem.Property(item.tmdb_type),person)
+String.IsEqual(ListItem.Property(tmdb_type),person)
 ```
 
-Since Kodi doesn't have a DialogPersonInfo, the DialogVideoInfo dialog will be used to display information about people. Your skin will need to modify the video info dialog to show relevant info for people. The above condition can be used for this purpose.
+Since Kodi doesn't have a DialogPersonInfo, the DialogVideoInfo dialog will be used to display information about people. Your skin will need to modify the video info dialog to show relevant info for people. One of the above conditions can be used for this purpose.
+
+Note that `type` params (and all variations such as `item.type`) are depreciated in v5+ to be replaced with the more specific `tmdb_type` naming. In v6+ the depreciated `type` param will be removed entirely. This change is to avoid namespace clashes with the python function name `type`
 
 ## Closing the window manager and info dialog
 
