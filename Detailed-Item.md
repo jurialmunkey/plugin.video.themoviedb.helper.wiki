@@ -1,5 +1,5 @@
 ## Detailed Item  
-| Example Command | `plugin://plugin.video.themoviedb.helper/?info=details&amp;type=movie&amp;query=$INFO[ListItem.Title]` |
+| Example Command | `plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=movie&amp;query=$INFO[ListItem.Title]` |
 | :--- | :--- |
 
 Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#lookup-parameters)
