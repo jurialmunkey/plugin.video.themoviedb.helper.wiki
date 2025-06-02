@@ -61,19 +61,25 @@ This action will look-up the tmdb_id based upon the query and tmdb_type. If mult
 When using add_query, you must specify `tmdb_type=movie|tv|person`
 
 
-## Onclick Action to open info for a specific DBID  🔖 v6.8.18+ 
+## Onclick Action to open info for a specific DBID  
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[ListItem.DBID],tmdb_type=movie,call_auto=1190)</onclick>
 ```
+
+🔖 v6.8.18+ 
+
 This action adds a skinvariables json rpc lookup for the DBID to allow for adding items based on local library information (rather than online lookups).
 
 When using add_dbid, you must specify `tmdb_type=movie|tv|season|episode|collection`
 
 
-## Onclick Action to open info for a specific TMDb ID  🔖 v6.8.18+ 
+## Onclick Action to open info for a specific TMDb ID
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_tmdb=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie,call_auto=1190)</onclick>
 ```
+
+🔖 v6.8.18+ 
+
 This action adds the tmdb_id directly to be constructed as a path. It can be useful to call the online lookup from the library or other plugins.
 
 When using add_tmdb, you must specify `tmdb_type=movie|tv|person`
