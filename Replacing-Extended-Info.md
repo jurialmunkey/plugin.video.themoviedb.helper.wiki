@@ -56,9 +56,28 @@ This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[ListItem.Label],tmdb_type=person,call_auto=1190)</onclick>
 ```
-This action will look-up the correct detailed item for the query. If multiple items are found, it will present the user with a dialog box to select the correct one. The path that is found will then be passed to the add_path method.
+This action will look-up the tmdb_id based upon the query and tmdb_type. If multiple items are found, it will present the user with a dialog box to select the correct one. The path constructed with the tmdb_id is then passed to the add_path method.
 
-When using add_query, make sure to also specify either `tmdb_type=person` `tmdb_type=movie` `tmdb_type=tv`
+When using add_query, you must specify `tmdb_type=movie|tv|person`
+
+
+## Onclick Action to open info for a specific DBID  🔖 v6.8.18+ 
+```xml
+<onclick>RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[ListItem.DBID],tmdb_type=movie,call_auto=1190)</onclick>
+```
+This action adds a skinvariables json rpc lookup for the DBID to allow for adding items based on local library information (rather than online lookups).
+
+When using add_dbid, you must specify `tmdb_type=movie|tv|season|episode|collection`
+
+
+## Onclick Action to open info for a specific TMDb ID  🔖 v6.8.18+ 
+```xml
+<onclick>RunScript(plugin.video.themoviedb.helper,add_tmdb=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie,call_auto=1190)</onclick>
+```
+This action adds the tmdb_id directly to be constructed as a path. It can be useful to call the online lookup from the library or other plugins.
+
+When using add_tmdb, you must specify `tmdb_type=movie|tv|person`
+
 
 
 ## Person Info
