@@ -49,7 +49,7 @@ Any free custom window ID can be used (in the examples here I'm using 1190). The
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
 ```
-This action adds the item's path to `$INFO[Window(Home).Property(TMDbHelper.Path.Current)]` and activates our custom window base to trigger the info dialog to update.
+This action retrieves the tmdb_id and tmdb_type from the listitem path to call the lookup.
 
 
 ## Onclick Action to open info for a search query
