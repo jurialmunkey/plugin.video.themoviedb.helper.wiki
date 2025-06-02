@@ -45,7 +45,7 @@ Any free custom window ID can be used (in the examples here I'm using 1190). The
 ```
 
 
-## Onclick Action to open info for ListItems from TMDbHelper
+## Onclick Action to open info for TMDbHelper ListItems
 ```xml
 <onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
 ```
