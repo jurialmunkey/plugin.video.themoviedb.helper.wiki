@@ -70,15 +70,23 @@ As of v4.6.44 it is also possible to get details of the now playing item by swit
 
 
 ### Special Additional Properties
+
+Note: Syntax has changed as of v6.9+ 
+For earlier versions replace dotted notation with underscores e.g. Premiered_Long vs. Premiered.Long
+
 | Property | Description |
 | :--- | :--- |
-| Premiered_Long | Premiered formatted with Kodi longdate settings |
-| Premiered_Custom | Premiered formatted using custom strftime `Skin.SetString(TMDbHelper.Date.Format,%d %b %Y)` see https://strftime.org/ for formatting string options. Will also apply custom formatting to `Next_Aired.Custom` and `Last_Aired.Custom` if airing data is available. |
-| Duration | Total Minutes e.g. 3hr12m will return 192 |
-| Duration_H | Hours Portion e.g. 3hr12m will return 3 |
-| Duration_M | Minutes Portion e.g. 3hr12m will return 12 |
-| Duration_HHMM | Formatted HH:MM e.g. 3hr12m will return 03:12 |
-
+| Premiered.Long | Formatted with Kodi longdate settings |
+| Premiered.Short | Formatted with "%d %b" |
+| Premiered.Day | The full name of the day of the week (e.g. Monday) |
+| Premiered.Day_Short | The short name for the day of the week (e.g. Mon) |
+| Premiered.Year | Year only |
+| Premiered.Custom | Premiered formatted using custom strftime `Skin.SetString(TMDbHelper.Date.Format,%d %b %Y)` see https://strftime.org/ for formatting string options. Will also apply custom formatting to `Next_Aired.Custom` and `Last_Aired.Custom` if airing data is available. |
+| Premiered.Original | Lists date in original YYYY-MM-DD format |
+| Duration.mins | Total Minutes e.g. 3hr12m will return 192 |
+| Duration.H | Hours Portion e.g. 3hr12m will return 3 |
+| Duration.M | Minutes Portion e.g. 3hr12m will return 12 |
+| Duration.HHMM | Formatted HH:MM e.g. 3hr12m will return 03:12 |
 
 ### Watched Providers
 Information is provided by JustWatch via the TMDb API for services on which the item is available for streaming, download, rent or buy. You *MUST* display the JustWatch logo and attribute this data as being from JustWatch whenever you use it.  
