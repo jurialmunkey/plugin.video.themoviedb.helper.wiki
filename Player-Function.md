@@ -177,8 +177,6 @@ If your player only requires the movie/tvshow/episode title to be translated to 
 ### Title Key Translation (Faster)
 You can get the player to lookup foreign language translations for the Movie/TvShow/Episode title. Unlike the above forced override, this method instead adds the translated title as a separate key.
 
-NOTE: As of v6.10.4, the language setting in the player config is not required. All translations are retrieved by default and all language code tags are available automatically for title and plot. English tags such as `en_title` now work correctly. If a translated title is not available, title falls back to original language title for item.
-
 You can specify the translation lookup using the "language" option like so (this example will get German ("de") translations of the title)
 ```json
 {
@@ -201,8 +199,9 @@ URL encoded versions of the keys are also generated and accepted in the player f
 
 If no translation is available for that particular key, the value falls back to the default value e.g. `{de_title}` will return `{title}` if there is no German translation available for the title.
 
-NOTE: Because the default language of the TMDb API is English, English translations are not provided in the get translations API call. If your TMDbH language is set to a language other than English and you have a player which requires English titles, you will need to use the slower api_language override option above instead.
+~NOTE: Because the default language of the TMDb API is English, English translations are not provided in the get translations API call. If your TMDbH language is set to a language other than English and you have a player which requires English titles, you will need to use the slower api_language override option above instead.~
 
+NOTE: As of v6.10.4, the language setting in the player config is not required. All translations are retrieved by default and all language code tags are available automatically for title and plot. English tags such as `en_title` now work correctly. If a translated title is not available, title falls back to original language title for item.
 
 
 ## Assert Keys
