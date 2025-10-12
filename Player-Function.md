@@ -159,6 +159,9 @@ For instance `{plot}` can be substituted for `{plot_+}` `{plot_-}` `{plot_url}` 
 By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might require information from a specific region and language. As of v4.3.38 there are two methods to do so: the slower API language override method; and the faster translation method.
 
 ### Force API Language and Country Override (Slower) 
+
+As of v6.10.4, this method is depreciated. Translation keys work for all languages now.
+
 You can use this method to force the player to look up ALL the item details again using the specified language and country code. The original values will be overwritten with the new values.
 
 You can specify the language and country override using the api_language option like so (this example will force the lookup to be English US).
@@ -174,6 +177,8 @@ If your player only requires the movie/tvshow/episode title to be translated to 
 ### Title Key Translation (Faster)
 You can get the player to lookup foreign language translations for the Movie/TvShow/Episode title. Unlike the above forced override, this method instead adds the translated title as a separate key.
 
+NOTE: As of v6.10.4, the language setting in the player config is not required. All translations are retrieved by default and all language code tags are available automatically for title and plot. English tags such as `en_title` now work correctly. If a translated title is not available, title falls back to original language title for item.
+
 You can specify the translation lookup using the "language" option like so (this example will get German ("de") translations of the title)
 ```json
 {
@@ -183,6 +188,8 @@ You can specify the translation lookup using the "language" option like so (this
 ```
 
 For this player TMDbHelper will add a translation lookup to retrieve the German translation of the title and plot in _addition_ to the language and country specified in the settings. The translated values are placed into the corresponding keys with the language code at the front - e.g. `{de_title}` `{de_plot}`. 
+
+
 
 This option has the added advantage of allowing you to mix the translated title with your default language, something which can be particularly useful for regex matching using an OR operator (e.g. you could check `"{title}|{de_title}"`)
 
