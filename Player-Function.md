@@ -156,28 +156,14 @@ For instance `{plot}` can be substituted for `{plot_+}` `{plot_-}` `{plot_url}` 
 
 
 ## API Language and Country
-By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might require information from a specific region and language. As of v4.3.38 there are two methods to do so: the slower API language override method; and the faster translation method.
+By default, TMDbHelper will grab information in the language specified in TMDbHelper settings. However, some plugins might require information from a specific region and language.
 
-### Force API Language and Country Override (Slower) 
-
-As of v6.10.4, this method is depreciated. Translation keys work for all languages now.
-
-You can use this method to force the player to look up ALL the item details again using the specified language and country code. The original values will be overwritten with the new values.
-
-You can specify the language and country override using the api_language option like so (this example will force the lookup to be English US).
-```json
-{
-    "name"              : "YouTube",
-    "api_language"      : "en-US",
-    "plugin"            : "plugin.video.youtube",
-```
-
-If your player only requires the movie/tvshow/episode title to be translated to a language other than English, you should use the faster title key translation method listed below instead.
+As of v6.10.4 the translation method works for all languages including English. The old api_language override method is depreciated.
 
 ### Title Key Translation (Faster)
 You can get the player to lookup foreign language translations for the Movie/TvShow/Episode title. Unlike the above forced override, this method instead adds the translated title as a separate key.
 
-You can specify the translation lookup using the "language" option like so (this example will get German ("de") translations of the title)
+You can specify the translation lookup using the "language" option to specify the two letter iso language code:
 ```json
 {
     "name"              : "YouTube",
@@ -197,11 +183,22 @@ Translations are retrieved for the following keys:
 URL encoded versions of the keys are also generated and accepted in the player file - e.g. 
 `{de_title_-}` `{de_title_escaped}` `{de_title_meta_url+}` etc.
 
-If no translation is available for that particular key, the value falls back to the default value e.g. `{de_title}` will return `{title}` if there is no German translation available for the title.
+If no translation is available for that particular key, the value falls back to the default value e.g. `{de_title}` will return `{originaltitle}` if there is no German translation available for the title.
 
 ~NOTE: Because the default language of the TMDb API is English, English translations are not provided in the get translations API call. If your TMDbH language is set to a language other than English and you have a player which requires English titles, you will need to use the slower api_language override option above instead.~
 
-NOTE: As of v6.10.4, the language setting in the player config is not required. All translations are retrieved by default and all language code tags are available automatically for title and plot. English tags such as `en_title` now work correctly. If a translated title is not available, title falls back to original language title for item.
+NOTE: As of v6.10.4, English tags such as `en_title` now work correctly. API language override is no longer required and is depreciated.
+
+
+### Force API Language and Country Override (Slower) 
+
+NOTE: As of v6.10.4, this method is depreciated. Translation keys work for all languages now. Use the translation method above.
+```
+"api_language"      : "en-US"
+```
+~You can use this method to force the player to look up ALL the item details again using the specified language and country code. The original values will be overwritten with the new values.~
+
+~If your player only requires the movie/tvshow/episode title to be translated to a language other than English, you should use the faster title key translation method listed below instead.~
 
 
 ## Assert Keys
