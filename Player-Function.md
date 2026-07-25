@@ -143,12 +143,16 @@ Many plugins expect the plugin:// URI to have a specific encoding. You can apply
 
 | Key | Description |
 | :--- | :--- |
-| {KEY_+} | replaces spaces with `+` |
-| {KEY_-} | replaces spaces with `-` |
+| {KEY_+} | replaces spaces with `+` and removes commas |
+| {KEY_-} | replaces spaces with `-` and removes commas |
 | {KEY_url} | url percent encode keys - spaces as `%20` |
 | {KEY_url+} | url percent encode keys - spaces as `%2B` i.e. `+` |
 | {KEY_escaped} | double url percent encode keys - spaces as `%2520` |
 | {KEY_escaped+} | double url percent encode keys - spaces as `%252B` i.e. `+` |
+| {KEY_filename} | removes invalid filename characters `< > : " / \ | ? *` |
+| {KEY_filename+} | removes invalid filename characters `< > : " / \ | ? *` - spaces as `+` |
+| {KEY_filename-} | removes invalid filename characters `< > : " / \ | ? *` - spaces as `-` |
+| {KEY_filenameunderscore} | removes invalid filename characters `< > : " / \ | ? *` - spaces as `_` |
 
 The following keys can have encoding applied: `{name}` `{showname}` `{clearname}` `{tvshowtitle}` `{title}` `{thumbnail}` `{poster}` `{fanart}` `{originaltitle}` `{plot}` `{cast}` `{actors}`
 
