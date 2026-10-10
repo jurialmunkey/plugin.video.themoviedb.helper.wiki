@@ -14,6 +14,7 @@ Some lists require a user to authenticate their Trakt account
 | Recommended Because You Recently Watched | `plugin://plugin.video.themoviedb.helper?info=trakt_becauseyouwatched&amp;type=tv` | `movie` `tv`  |
 | Recommended Because You Most Watched | `plugin://plugin.video.themoviedb.helper?info=trakt_becausemostwatched&amp;type=tv` | `movie` `tv`  |
 | History | `plugin://plugin.video.themoviedb.helper?info=trakt_history&amp;type=movie` | `movie` `tv`  |
+| [History Stats](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Trakt-History-Stats) | `plugin://plugin.video.themoviedb.helper?info=trakt_history_stats&amp;type=movie` | `movie` `tv` `both` |
 | Most Watched| `plugin://plugin.video.themoviedb.helper?info=trakt_mostwatched&amp;type=movie` | `movie` `tv`  |
 | Recommend | `plugin://plugin.video.themoviedb.helper?info=trakt_recommendations&amp;type=movie` | `movie` `tv`  |
 | Your Shows Airing This Week  | `plugin://plugin.video.themoviedb.helper?info=trakt_myairing&amp;type=tv` | `tv`  |
