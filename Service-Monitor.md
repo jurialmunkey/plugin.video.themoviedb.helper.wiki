@@ -133,6 +133,14 @@ SetProperty(TMDbHelper.Blur.Fallback,special://skin/extras/backgrounds/backgroun
 ```
 This image will be used for the blur if the specified source images are not available.
 
+To use different fallback images for different container content types, append the lowercase content type to the property name:
+```
+SetProperty(TMDbHelper.Blur.Fallback.movies,special://skin/extras/backgrounds/movies.jpg,Home)
+SetProperty(TMDbHelper.Blur.Fallback.tvshows,special://skin/extras/backgrounds/tvshows.jpg,Home)
+SetProperty(TMDbHelper.Blur.Fallback.episodes,special://skin/extras/backgrounds/episodes.jpg,Home)
+```
+The suffix matches `Container.Content` (for example, `movies`, `tvshows`, `seasons`, `episodes`, `artists`, or `albums`). This uses the current media window's content; Kodi does not provide content lookup by widget container ID. Source artwork takes priority, followed by the content-specific fallback, then the general `TMDbHelper.Blur.Fallback`. If the content type is empty or has no configured fallback, the general fallback is used.
+
 ### Manual RunScript
 ```
 RunScript(plugin.video.themoviedb.helper,blur_image=special://skin/extras/backgrounds/background.jpg)
