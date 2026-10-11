@@ -141,6 +141,8 @@ SetProperty(TMDbHelper.Blur.Fallback.episodes,special://skin/extras/backgrounds/
 ```
 The suffix matches `Container.Content` (for example, `movies`, `tvshows`, `seasons`, `episodes`, `artists`, or `albums`). This uses the current media window's content; Kodi does not provide content lookup by widget container ID. Source artwork takes priority, followed by the content-specific fallback, then the general `TMDbHelper.Blur.Fallback`. If the content type is empty or has no configured fallback, the general fallback is used.
 
+When `Container.Content` is empty, the focused folder's label is also matched against Kodi's localized video and music database folder names. For example, focusing the localized "Genres" folder uses `TMDbHelper.Blur.Fallback.genres`. Other matches include Years, Actors, Directors, Studios, Sets, Countries, Tags, Video versions, Movies, TV shows, Music videos, Artists, Albums, Songs, Roles, Sources, and Discs. Recently added movies/episodes/music videos and recently added/played albums use their corresponding media content type; Singles and Top 100 songs use `songs`, Compilations and Top 100 albums use `albums`, and Original release years uses `years`. The generic Titles label uses the folder's `videodb://movies/titles/`, `videodb://tvshows/titles/`, or `videodb://musicvideos/titles/` path to determine the content type. Matching ignores letter case and uses Kodi's current language. An explicit `Container.Content` always takes priority over the label match; unmatched labels use the general fallback.
+
 ### Manual RunScript
 ```
 RunScript(plugin.video.themoviedb.helper,blur_image=special://skin/extras/backgrounds/background.jpg)
