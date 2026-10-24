@@ -95,6 +95,7 @@ Put user created player files in `userdata/addon_data/plugin.video.themoviedb.he
 | search_movie | list of steps taken to get the plugin url to open a search folder for the movie |
 | search_episode | list of steps taken to get the plugin url to open a search folder for the episode |
 | assert | only show player if these item keys are available |
+| substitute | create formatting keys using regular expression substitutions; see Regex Substitutions below |
 | fallback | specify a fallback if player fails or is unavailable |
 | make_playlist | set to 'true' to have TMDbHelper generate a playlist of episodes when playing an episode. TMDbHelper will queue all episodes following the one played - e.g. if you play S2E3 it will queue S2E4 onwards. The default player for the playlist will be set to the same player so that the user doesn't need to reselect the player when skipping to next item. NOTE: Only works with plugins that work with is_resolvable flag below. |
 | is_resolvable | set to 'true' if the player plugin uses the correct `setResolvedUrl()` method for playback. This option should be set to 'false' for any player plugin where items are passed to Player() instead e.g. many plugins that scrape multiple sources often use Player() hacks and will need to be set to 'false' to avoid unexpected behaviour. |
@@ -157,6 +158,30 @@ Many plugins expect the plugin:// URI to have a specific encoding. You can apply
 The following keys can have encoding applied: `{name}` `{showname}` `{clearname}` `{tvshowtitle}` `{title}` `{thumbnail}` `{poster}` `{fanart}` `{originaltitle}` `{plot}` `{cast}` `{actors}`
 
 For instance `{plot}` can be substituted for `{plot_+}` `{plot_-}` `{plot_url}` `{plot_url+}` `{plot_escaped}` or `{plot_escape+}`
+
+
+## Regex Substitutions
+
+Add a top-level `substitute` object to the player file to create custom formatting keys:
+
+```json
+"substitute": {
+    "mysub": {
+        "pattern": "^The\\s+",
+        "replacement": "",
+        "count": "1",
+        "string": "{title}"
+    }
+}
+```
+
+Each key inside `substitute` names the output value. The `string` is formatted using the available player keys before being passed to Python's `re.sub()`. The `pattern` and `replacement` are passed unchanged as its `pattern` and `repl` arguments, so regex groups, backreferences, and inline flags are supported. Escape backslashes in JSON, for example `\\s` for the regex `\s`.
+
+The optional `count` accepts an integer or a string containing an integer. Omitting it, or setting it to `0`, replaces all matches.
+
+For a title of `The Godfather`, the example above creates `{mysub}` with the value `Godfather`. Custom keys support the same suffixes as built-in keys: `{mysub_+}`, `{mysub_-}`, `{mysub_url}`, and so on. For example, if a substitution produces `The Godfather`, `{mysub_+}` gives `The+Godfather`.
+
+Substitutions run in the order listed, so later substitutions can reference earlier output keys in their `string`. Use distinct custom names to avoid replacing built-in keys. The values belong to that player file and are available in both direct URLs and multi-step actions, as well as `assert` rules.
 
 
 ## API Language and Country
