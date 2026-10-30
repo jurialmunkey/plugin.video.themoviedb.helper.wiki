@@ -34,6 +34,20 @@ watch timestamps; it does not reconstruct a full chronological watch log or
 change the provider's watched status. Changes to watch history or collection
 membership can therefore change the inferred reset.
 
+### Dropping a collection
+
+Choose **Drop collection** from a recommended movie's context menu to hide its
+collection and refresh the list. TMDbHelper saves the drop timestamp locally for
+the current Kodi profile. It survives restarts and bundled collection updates.
+
+When the list next reads synced history, a watch of any indexed movie in that
+collection strictly after the drop timestamp removes its drop status. The
+collection can then recommend its next movie again. This also clears the status
+if the watch completes the collection. Drop comparisons use full UTC timestamps,
+so a later watch on the same day can restore a collection; an equal or earlier
+timestamp cannot. This differs from the calendar-day comparison used for inferred
+resets. Dropping does not change watched status at the history provider.
+
 ### Collection data and background updates
 
 Movie membership is obtained from a shared SQLite baseline bundled with the
