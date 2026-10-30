@@ -13,6 +13,10 @@ Collections are ordered by their most recent synced watch activity. Each
 collection contributes at most one movie, and duplicate movie recommendations
 are combined. `page` starts at 1 and uses the normal sync-list page size.
 
+Movie [Currently Watching](Lists-Sync-Currently-Watching) combines these
+recommendations with in-progress movies. Its `type=both` version keeps the
+existing TV and paused-movie behavior without collection recommendations.
+
 ### Viewing order and resets
 
 Movies are ordered by TMDb release date, with movie ID breaking equal-date ties.
