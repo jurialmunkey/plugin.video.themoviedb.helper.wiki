@@ -96,12 +96,27 @@ Put user created player files in `userdata/addon_data/plugin.video.themoviedb.he
 | search_episode | list of steps taken to get the plugin url to open a search folder for the episode |
 | assert | only show player if these item keys are available |
 | substitute | create formatting keys using regular expression substitutions; see Regex Substitutions below |
+| episode_groups | override the global episode numbering setting for this player: `default` always uses TMDb numbering; `select` asks which episode group to use (including a default-numbering option) when the show has groups; `group` uses the group numbering supplied by the playback callback, otherwise TMDb numbering. Applies to episode players. |
 | fallback | specify a fallback if player fails or is unavailable |
 | make_playlist | set to 'true' to have TMDbHelper generate a playlist of episodes when playing an episode. TMDbHelper will queue all episodes following the one played - e.g. if you play S2E3 it will queue S2E4 onwards. The default player for the playlist will be set to the same player so that the user doesn't need to reselect the player when skipping to next item. NOTE: Only works with plugins that work with is_resolvable flag below. |
 | is_resolvable | set to 'true' if the player plugin uses the correct `setResolvedUrl()` method for playback. This option should be set to 'false' for any player plugin where items are passed to Player() instead e.g. many plugins that scrape multiple sources often use Player() hacks and will need to be set to 'false' to avoid unexpected behaviour. |
 
 Use play_movie/episode if the end url will directly play the item (will display as "Play with NAME").
 Use search_movie/episode if the end url will open a search folder of items (will display as "Search NAME").
+
+### Episode numbering
+
+The global **Episode numbering** setting defaults to TMDb numbering. Add a top-level option to a player file to override it, for example:
+
+```json
+"episode_groups": "select"
+```
+
+The chosen numbers are used for `{season}`, `{episode}`, `{name}`, their encoded forms, and regex substitutions. Episode metadata, IDs, and playlist lookups retain the original TMDb episode identity. Local Kodi playback continues to use TMDb numbering.
+
+In `select` mode, cancelling the group dialog stops playback. If the selected group does not include the episode, TMDb numbering is used.
+
+Episode-group directory callbacks include `virtual_season` and `virtual_episode` alongside the canonical `season` and `episode` parameters. In `group` mode, both virtual parameters must be present to use the group numbering. A virtual season of zero is valid.
 
 ## Available Keys
 Curly brace {keys} are used to format the url with the appropriate info. The {key} is replaced by the info about the item as specified in the below table. Where there are two info values in the table below, the first is used for movies and the second for tvshows.
