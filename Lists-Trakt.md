@@ -11,6 +11,7 @@ Some lists require a user to authenticate their Trakt account
 | On Deck (Unfinished Episodes)  | `plugin://plugin.video.themoviedb.helper?info=trakt_ondeck&amp;type=tv` | `tv`  |
 | Still to Watch (Watchlist + In-Progress) | `plugin://plugin.video.themoviedb.helper?info=trakt_towatch&amp;type=movie` | `movie` `tv`  |
 | Next Episodes | `plugin://plugin.video.themoviedb.helper?info=trakt_nextepisodes&amp;type=tv` | `tv`  |
+| [Your Next Movies](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Sync-Next-Movies) | `plugin://plugin.video.themoviedb.helper?info=sync_nextmovies&amp;type=movie` | `movie` |
 | Recommended Because You Recently Watched | `plugin://plugin.video.themoviedb.helper?info=trakt_becauseyouwatched&amp;type=tv` | `movie` `tv`  |
 | Recommended Because You Most Watched | `plugin://plugin.video.themoviedb.helper?info=trakt_becausemostwatched&amp;type=tv` | `movie` `tv`  |
 | History | `plugin://plugin.video.themoviedb.helper?info=trakt_history&amp;type=movie` | `movie` `tv`  |
