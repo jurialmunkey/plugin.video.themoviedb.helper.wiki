@@ -1,5 +1,7 @@
 ## MDbList Lists
-As of v4.8.0 you can retrieve MDbList.com lists. You must add your API key to the API key settings section.
+Install and enable `script.module.tmdbhelper.sync.mdblist`. Open its settings from TMDbHelper's MDbList API settings button and enter your personal API key in the module settings.
+
+The module owns MDbList browsing and its JSON example. See the [MDbList module guide](https://github.com/jurialmunkey/script.module.tmdbhelper.sync.mdblist/blob/main/README.md) for setup, list URLs, script commands, and implementation details.
 
 | Name | Path |
 | :--- | :--- |
@@ -22,7 +24,7 @@ It can also be loaded in via special:// protocol to allow skins to provide their
 
 Example json file with movie, tvshow, season and episode types
 
-https://raw.githubusercontent.com/jurialmunkey/plugin.video.themoviedb.helper/d056a28374973de7881200a76193108d430475c8/resources/jsondata/example_mdblist_locallist.json
+[Example JSON](https://github.com/jurialmunkey/script.module.tmdbhelper.sync.mdblist/blob/main/resources/jsondata/example_mdblist_locallist.json)
 
 
 **Usage**
@@ -38,5 +40,5 @@ Note the double ampersand (`&&` or `&amp;&amp;` in xml) to indicate the path to 
 
 **Example**
 ```
-plugin://plugin.video.themoviedb.helper/?info=mdblist_locallist&&https://raw.githubusercontent.com/jurialmunkey/plugin.video.themoviedb.helper/d056a28374973de7881200a76193108d430475c8/resources/jsondata/example_mdblist_locallist.json
+plugin://plugin.video.themoviedb.helper/?info=mdblist_locallist&&special://home/addons/script.module.tmdbhelper.sync.mdblist/resources/jsondata/example_mdblist_locallist.json
 ```
