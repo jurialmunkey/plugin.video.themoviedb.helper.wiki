@@ -33,6 +33,7 @@ Several lists support filtering and excluding items based upon item properties.
 | Param | Description |
 | :--- | :--- |
 | `nextpage=true` | Displays the "Next Page" item at the end of lists with a next page. Set to `false` to override any user settings and force the nextpage item to be hidden. |
+| `nextepisodes=true` | Replaces TV shows with the user's next episode from the same source as Your Next Episodes. Shows without a next episode use S01E01. Defaults to `false`. List order and pagination are preserved; other item types are unchanged. |
 | `fanarttv=true` | ~Gets additional artwork from FanartTV. Used if you required additional artwork for a widget in video info dialog. Set to `false` to override user's settings and prevent unneeded additional artwork lookups~ Depreciated. This param no longer has any effect. |
 | `cacheonly=true` | Skips detailed item lookups for items and only applies previously cached details. Only the basic details retrieved from lists will be used (note that Trakt and MDbList lists require cacheonly=false). As of v6.7.0+ use `cacheonly=false` to force extra details to be looked up as user level setting has been removed. Further control for skinners is provided via `Skin.SetBool(TMDbHelper.DisableDefaultCacheOnly)` to flip the default value for basic lists to be `cacheonly=false` if no value is specified (v6.7.5+)  |
 | `widget=true` | This param is automatically appended if the widget was added via skinshortcuts dialog in skin settings. Applies any "widget" based TMDbHelper user settings |
