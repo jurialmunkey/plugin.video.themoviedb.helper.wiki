@@ -7,12 +7,16 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.SetBool(TMDbHelper.Service) | Set service monitor to ACTIVE state |
 | Skin.Reset(TMDbHelper.Service) | Set service monitor to IDLE state |
 | Skin.ToggleSetting(TMDbHelper.Service) | Toggle state |
+| Skin.ToggleSetting(TMDbHelper.EnableCrop) | [Enable cropped clearlogo images](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#crop-monitor) |
+| Skin.ToggleSetting(TMDbHelper.EnableCurrentWindowImages) | [Output processed images to the current window](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#current-window-images) |
 | Skin.ToggleSetting(TMDbHelper.EnableBlur) | [Enable blur image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#blur-monitor) |
 | Skin.ToggleSetting(TMDbHelper.EnableDesaturate) | [Enable desaturated image](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#desaturate-monitor) |
 | Skin.ToggleSetting(TMDbHelper.EnableColors) | [Enable color monitor](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Service-Monitor#color-monitor) |
 | Skin.ToggleSetting(TMDbHelper.DisableArtwork) | Disable additional artwork lookups |
-| Skin.ToggleSetting(TMDbHelper.DisablePersonStats) | Disable kodi db person statistics |
+| Skin.ToggleSetting(TMDbHelper.DisableRatings) | Disable online ratings in the item and player monitors. Ratings also require the add-on's online ratings setting to be enabled. |
+| Skin.ToggleSetting(TMDbHelper.DisablePVR) | Disable PVR-specific item identification and lookups in the item monitor. |
 | Skin.ToggleSetting(TMDbHelper.DisableExtendedProperties) | Disable additional properties such as Director.X.Name |
+| Skin.ToggleSetting(TMDbHelper.EnableTranslationProperties) | Enable retrieval of translation metadata for the item monitor. Translation properties also require extended properties to be enabled. |
 | !String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor is updating |
 | String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdating)) | Service Monitor finished updating |
 | SetProperty(TMDbHelper.WidgetContainer,WIDGET_ID,Home) | Specify a widget container ID to load info for. Note that the service monitor works automatically for dialogvideoinfo without a container ID specified. |
@@ -22,6 +26,10 @@ TMDbHelper provides a ListItem service monitor that provides details about the c
 | Skin.SetString(TMDbHelper.UseLocalWindowIDs,10000\|11101\|11102) | Indicate which base window ID where TMDbHelper service will monitor for listitems in addition to the default MyVideoNav.xml type media windows. IDs should be separated a by a `\|` pipe symbol.<br><br>While one of these windows are active, window properties will not be cleared if a dialog gains focus on top of that window. This approach may provide a more consistent alternative to using the servicepause property.<br><br>This setting defaults to Home `10000` and the first 9 custom windows `11101-09`. <br><br>Note that custom windows internally are `111XX` not `11XX` e.g. skin window `id="1101"` is `11101` internally in Kodi. v6.14.5+ |
 | Skin.SetString(TMDbHelper.MonitorContainer,99950) | Enables the alternate method where TMDbHelper will add the detailed item to a hidden container with the ID specified instead of using window properties. Any unqiue ID can be used, 99950 is an example. v5+ |
 
+
+Boolean skin settings can be enabled with `Skin.SetBool(NAME)`, disabled with `Skin.Reset(NAME)`, or toggled with `Skin.ToggleSetting(NAME)`. Replace `NAME` with the full setting name, including `TMDbHelper.`. The `Enable...` settings above are off by default; the `Disable...` settings are also off by default, leaving their features enabled.
+
+The current window can request translations independently of the skin setting with `SetProperty(TMDbHelper.EnableTranslationProperties,1)`. To request extended properties when `TMDbHelper.DisableExtendedProperties` is enabled, use `SetProperty(TMDbHelper.EnableExtendedProperties,1)` on that window.
 
 ## Properties returned
 
@@ -102,11 +110,40 @@ Information is provided by JustWatch via the TMDb API for services on which the 
 | Provider.X.Type | The format the provider has the item e.g. Rent, Buy, Flatrate |
 | Provider.X.ID | The ID of the provider on JustWatch |
 
+## Current window images
+
+Enable `Skin.SetBool(TMDbHelper.EnableCurrentWindowImages)` to write processed crop, blur, desaturate, and color properties to the current window instead of their usual Home-window location. Each image effect must still be enabled separately. These image effects can run while `TMDbHelper.Service` is disabled.
+
+For example, read the blur image with `$INFO[Window.Property(TMDbHelper.ListItem.BlurImage)]`. The latest processed image is also available globally as `$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage)]`. The same `ListItem.Current.` prefix applies to the other processed image properties on Home.
+
+Local image properties are retained when the monitor clears its tracked Home-window properties, allowing each window to keep its last processed images. This setting only changes processed image output; other item details keep their existing output method.
+
+## Crop Monitor
+
+Enable `Skin.SetBool(TMDbHelper.EnableCrop)` to remove empty space around clearlogo artwork and resize it to fit within 800 x 310 pixels while preserving its aspect ratio. The source artwork is selected in order from `Art(artist.clearlogo)`, `Art(tvshow.clearlogo)`, and `Art(clearlogo)`.
+
+| Crop Monitor | |
+| :--- | :--- |
+| Enable | `Skin.ToggleSetting(TMDbHelper.EnableCrop)` |
+| Output Image | `$INFO[Window(Home).Property(TMDbHelper.ListItem.CropImage)]` |
+| Original Image | `$INFO[Window(Home).Property(TMDbHelper.ListItem.CropImage.Original)]` |
+| Container Output | `$INFO[Container(99950).ListItem.Art(cropimage)]` |
+
 ## Blur Monitor
 TMDbHelper also provides a simple blur monitor.
 ```
 Skin.ToggleSetting(TMDbHelper.EnableBlur)
 ```
+
+### Blur settings
+
+| Skin string | Default | Description |
+| :--- | :--- | :--- |
+| `Skin.SetString(TMDbHelper.Blur.Size,480)` | `480` | Maximum width and height in pixels when resizing the source before blurring. Aspect ratio is preserved. |
+| `Skin.SetString(TMDbHelper.Blur.Radius,40)` | `40` | Gaussian blur radius in pixels. |
+| `Skin.SetString(TMDbHelper.Corner.Radius,20)` | `20` | Corner radius in pixels for the additional rounded-corner diffuse image generated alongside the blur. This does not round the standard `BlurImage` output. |
+
+Use positive integers. Empty, invalid, or zero values fall back to the defaults above; zero does not disable blur or rounded corners. These settings are read when the image module loads. Restart Kodi after changing them to ensure the service uses the new values.
 
 ### Source image
 ```
