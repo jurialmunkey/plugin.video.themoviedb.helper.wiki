@@ -70,6 +70,9 @@ plugin://plugin.video.themoviedb.helper?info=reviews&amp;tmdb_type=movie&amp;tmd
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
 
+Review `created_at.*` and `updated_at.*` date properties, their `.time` properties,
+and the review's `premiered` infolabel use local time. Time properties use `HH:MM`.
+
 ## Posters 
 ```
 plugin://plugin.video.themoviedb.helper?info=posters&amp;tmdb_type=movie&amp;tmdb_id=348

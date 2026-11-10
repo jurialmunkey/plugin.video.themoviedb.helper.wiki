@@ -97,6 +97,14 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Editor.X.Thumb) | Thumb of Editor at X position |
 | ListItem.Property(original_language) | Original language of the production |
 
+### Synced dates
+
+Movie and episode `ListItem.Property(lastplayed)` date properties use local time,
+including `.long`, `.short`, `.day`, `.day_short`, `.year`, `.custom`, and relative-day properties.
+`ListItem.Property(lastplayed.original)` contains the local ISO timestamp with a UTC offset.
+Movie and TV show `ListItem.Property(collected_date)` uses the local date in `YYYY-MM-DD` format.
+Date-only metadata such as premiere dates is displayed without timezone conversion.
+
 ### Movie Specific
 | InfoLabel | Description |
 | :--- | :--- |

@@ -86,6 +86,6 @@ retained with retry dates. Failed requests preserve previously fetched details.
 | `collection_id` | TMDb collection ID used for this recommendation. |
 | `collection_position` | One-based position of the recommended movie among released, dated members. |
 | `collection_total` | Number of released, dated members used for progress. |
-| `collection_reset_at` | Original UTC watch timestamp that established the inferred reset; absent when no reset is inferred. |
+| `collection_reset_at` | Watch timestamp that established the inferred reset, converted to local ISO date/time with a UTC offset; absent when no reset is inferred. |
 | `collection_reset_date` | Reset's local date using `Skin.String(TMDbHelper.Date.Format)`, with `%d %b %Y` as fallback. |
 | `collection_reset_date_long` | Reset's local date using Kodi's regional long-date format. |

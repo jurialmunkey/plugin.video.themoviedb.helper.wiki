@@ -4,6 +4,9 @@ The `sync_*` lists use the providers selected in TMDbHelper's Sync settings for 
 
 The remaining `trakt_*` lists browse Trakt through the installed and enabled `script.module.tmdbhelper.sync.trakt` module. Some require an authenticated Trakt account.
 
+Where a Trakt list entry supplies `ListItem.Property(listed_at)`, the property
+contains the local ISO timestamp with a UTC offset.
+
 | Additional Supported Parameters | [Filter](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#optional-exclusion-and-filter-parameters) | [Widget](https://github.com/jurialmunkey/plugin.video.themoviedb.helper/wiki/Lists-Additional-Params#additional-widget-parameters) |
 | :--- | :--- | :--- |
 
