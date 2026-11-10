@@ -219,3 +219,7 @@ Luminance and Saturation values can be fixed to a floating point value between 0
 | Fixed Saturation (0.0 - 1.0) | `Skin.SetString(TMDbHelper.Colors.Saturation,0.75)` |
 | Output Main | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Main)]` |
 | Output Complimentary | `$INFO[Window(Home).Property(TMDbHelper.ListItem.Colors.Comp)]` |
+
+## Aggregate sync statistics
+
+Watched and collected totals are separate Home-window properties, independent of the focused ListItem and Player output. See [Sync Stats](Sync-Stats) for names, counting rules, and publication behavior.

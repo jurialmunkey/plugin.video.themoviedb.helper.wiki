@@ -43,9 +43,9 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Studio.X.Icon) | Icon of Studio at X position |
 | ListItem.Property(Studio.X.TMDb_ID) | TMDb_ID of Studio at X position |
 | ListItem.Property(Country.X.Name) | Name of Country at X position |
-| ListItem.Property(Country.X.TMDb_ID) | TMDb_ID of Country at X position |
+| ListItem.Property(Country.X.ISO_Country) | Country code at X position |
 | ListItem.Property(Language.X.Name) | Name of Language at X position |
-| ListItem.Property(Language.X.ISO) | ISO of Language at X position |
+| ListItem.Property(Language.X.ISO_Language) | Language code at X position |
 | ListItem.Property(Cast.X.Name) | Name of Cast at X position |
 | ListItem.Property(Cast.X.Role) | Role of Cast at X position |
 | ListItem.Property(Cast.X.Character) | Character of Cast at X position |
@@ -249,4 +249,63 @@ Ratings and award-summary fields depend on the enabled ratings providers and the
 | ListItem.Art(Landscape) | Landscape (TMDb or Fanart.tv) |
 | ListItem.Art(Banner) | Banner (Fanart.tv) |
 
+### Additional rating properties
 
+These properties are present only when a supplying source returns the field. They use `ListItem.Property(NAME)` like the ratings above; the service monitor exposes the corresponding `TMDbHelper.ListItem.NAME` or `TMDbHelper.Player.NAME` window properties when available.
+
+| Property | Display scale or value |
+| :--- | :--- |
+| `metacriticuser_rating` | 0-10, one decimal place. |
+| `letterboxd_rating` | 0-5 stars, one decimal place. |
+| `letterboxd_votes` | Integer vote count. |
+| `mdblist_rating` | 0-100. |
+| `mdblist_votes` | Integer vote count. |
+| `rogerebert_rating` | 0-4 stars, one decimal place. |
+| `rogerebert_image` | Source-supplied rating image/classification value. |
+| `myanimelist_rating` | 0-10, one decimal place. |
+| `metacritic_image` | Source-supplied rating image/classification value. |
+| `rottentomatoes_usermeter_image` | Source-supplied audience rating image/classification value. |
+| `goldenglobe_wins`, `goldenglobe_nominations` | Award-summary counts, separate from the TVDb award-breakdown properties. |
+
+For an integer-backed field whose name ends in `_rating`, the mapper also supplies normalized variants. Use the full field name after the prefix:
+
+| Pattern | Example for a normalized rating of 83 |
+| :--- | :--- |
+| `percent_FIELD` | `percent_imdb_rating=83` (0-100). |
+| `decimal_FIELD` | `decimal_imdb_rating=8.3` (0-10). |
+| `starred_FIELD` | `starred_imdb_rating=4.2` (0-5, formatted to one decimal place). |
+| `comma_FIELD` | For integer fields not ending in `_rating`, for example `comma_imdb_votes=12,345`. This also applies to supported counts and ranks. |
+
+The unprefixed rating retains its service's display scale. For example, the same normalized value displays as IMDb `8.3`, Letterboxd `4.2`, or Roger Ebert `3.3`. Numeric zero ratings remain available; zero-valued award fields ending in `_wins` or `_nominations` are omitted. Empty or missing source values do not create a property. `rottentomatoes_usermeter` does not end in `_rating`, so it has the integer `comma_` variant, not the three normalized-rating variants.
+
+### Translation properties
+
+On directories, request `translated=true&detailed=true&cacheonly=false` to fetch and expose translation metadata. `detailed=true` maps the extended properties, while `translated=true` requests the translation data. With cache-only mode, only already cached data can be used. The service monitor uses its translation/extended-property controls described in [Service Monitor](Service-Monitor).
+
+| Property pattern | Example | Meaning |
+| :--- | :--- | :--- |
+| `LANG_title`, `LANG_plot`, `LANG_tagline` | `de_title` | First available non-empty value for that language. |
+| `LANG-COUNTRY_title`, `LANG-COUNTRY_plot`, `LANG-COUNTRY_tagline` | `de-DE_title` | Value for a specific language/country translation. |
+| `LANG_tvshowtitle`, `LANG_tvshowplot`, `LANG_tvshowtagline` | `de_tvshowtitle` | Parent-show translation on season and episode items. Country-specific forms such as `de-DE_tvshowtitle` also apply. |
+| `LANG_seasontitle`, `LANG_seasonplot`, `LANG_seasontagline` | `de_seasontitle` | Parent-season translation on episode items. Country-specific forms also apply. |
+
+Replace `LANG` and `COUNTRY` with the codes actually returned by TMDb. There is no dot between the parent name and field in these translation keys. Missing translations are omitted; these ListItem properties do not use the player formatter's translated-title fallback rules.
+
+### Additional indexed metadata
+
+Indexes start at `1`. These properties require detailed output and source data, as do the existing indexed fields above.
+
+| Property | Meaning |
+| :--- | :--- |
+| `Country.X.ISO_Country` | Two-letter country code. Country entries do not have a TMDb numeric ID. |
+| `Language.X.ISO_Language` | Language code; this is the current key for the language ISO value. |
+| `Language.X.English_Name` | English language name. |
+| `Studio.X.Country`, `Network.X.Country` | Country associated with the studio/network. |
+| `Provider.X.TMDb_ID` | TMDb's watch-service identifier. |
+| `numitems.tmdb.cast`, `numitems.tmdb.crew` | Person credit totals across movies and TV, in each credit category. A title credited in both categories contributes to both category totals. |
+
+### Parent artwork and disc art
+
+`ListItem.Art(discart)` exposes disc artwork when available. Season items can expose `ListItem.Art(tvshow.KEY)`; episode items can expose both `ListItem.Art(tvshow.KEY)` and `ListItem.Art(season.KEY)`. Supported parent keys are `poster`, `fanart`, `landscape`, `clearlogo`, `clearart`, and `banner`, subject to available source artwork. Parent artwork may also fill an otherwise missing unprefixed artwork slot.
+
+Parent artwork is accessed through `Art(...)`, not `Property(...)`. Artwork choice still follows regional/language preferences and custom-artwork configuration; an empty key means that artwork was not supplied.

@@ -35,6 +35,33 @@ Several lists support filtering and excluding items based upon item properties.
 | `nextpage=true` | Displays the "Next Page" item at the end of lists with a next page. Set to `false` to override any user settings and force the nextpage item to be hidden. |
 | `nextepisodes=true` | Replaces TV shows with the user's next episode from the same source as Your Next Episodes. Shows without a next episode use S01E01. Defaults to `false`. List order and pagination are preserved; other item types are unchanged. |
 | `fanarttv=true` | ~Gets additional artwork from FanartTV. Used if you required additional artwork for a widget in video info dialog. Set to `false` to override user's settings and prevent unneeded additional artwork lookups~ Depreciated. This param no longer has any effect. |
-| `cacheonly=true` | Skips detailed item lookups for items and only applies previously cached details. Only the basic details retrieved from lists will be used (note that Trakt and MDbList lists require cacheonly=false). As of v6.7.0+ use `cacheonly=false` to force extra details to be looked up as user level setting has been removed. Further control for skinners is provided via `Skin.SetBool(TMDbHelper.DisableDefaultCacheOnly)` to flip the default value for basic lists to be `cacheonly=false` if no value is specified (v6.7.5+)  |
+| `cacheonly=true` | Reuse cached item details without retrieving or refreshing missing details. `cacheonly=false` allows retrieval. The default belongs to the concrete list class: common directories default to `false`, while cache-only views default to `true`. `detailed=true` controls extended output separately. The former `TMDbHelper.DisableDefaultCacheOnly` skin setting is no longer read. |
 | `widget=true` | This param is automatically appended if the widget was added via skinshortcuts dialog in skin settings. Applies any "widget" based TMDbHelper user settings |
 | `detailed=true` | For performance purposes, default indexed properties (e.g. Cast.X.Name) are not set on lists even if details are available. If you are using a widget which requires these properties set the detailed param to true (v4.10.30+) |
+
+## Detail and presentation controls
+
+These parameters apply to directories using the normal item-finalisation pipeline. Concrete list classes can fix or override a value; they are not universal switches for every endpoint.
+
+| Parameter | Default | Contract |
+| :--- | :--- | :--- |
+| `translated=true` | `false` | Request TMDb translation metadata when details are retrieved. Use `detailed=true` as well to expose the translated item properties. `cacheonly=true` does not fetch missing translations; use `cacheonly=false` for a lookup. See [translation output](Detailed-Item#translation-properties). |
+| `labelformatting=false` | `true` | Disable the normal unaired-item colour/italic label formatting. Does not itself hide items, alter the title infolabel, or disable unaired filtering. |
+| `hide_unaired=true` | `false` in the common container | Hide items identified as unaired. Season directories and episode directories can override this from their own settings. |
+| `only_unaired=true` | `false` | Keep only unaired items. Combining with `hide_unaired=true` removes both aired and unaired ordinary entries. |
+| `localonly=true` | `false` | On standard TMDb and Discover result lists, retain matches found in the Kodi library. The list may scan up to eight upstream pages to find up to 20 matches; the next-page callback advances the upstream position. This is not a general filter implemented by every directory. |
+
+Unaired filtering is bypassed for special-season entries and for routes that suppress unaired handling, including `details`, `trakt_calendar`, `library_nextaired`, `videos`, `sync_watchlist_anticipated`, its legacy alias, and `trakt_anticipated`. Setting `labelformatting=false` does not change this routing rule. Filtering can leave a page with fewer entries; it does not promise to backfill the page.
+
+```text
+plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=movie&translated=true&detailed=true&cacheonly=false
+plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=tv&hide_unaired=true&labelformatting=false
+```
+
+## Pagination and inherited defaults
+
+`page` starts at `1`. `length` is a page multiplier for lists based on the standard list-properties implementation: its usual item limit is 20 times the effective multiplier. It is capped at eight in cache-only mode, or at the list's configured page multiplier when fetching details. Other lists may use an explicit `limit`, fixed page size, or no pagination; see the [endpoint reference](List-Endpoints).
+
+`nextpage=false` always suppresses the next-page entry. `nextpage=true` permits it but does not override a disabled Widget next page setting when `widget=true`.
+
+`detailed=true` enables indexed metadata mapping; it does not imply `translated=true`. `cacheonly=true` permits reuse of cached details without refreshing them. `cacheonly=false` permits retrieval, with the detail level determined by the list and `detailed`. The `details` endpoint fixes detailed output on and cache-only mode off. These controls do not guarantee that a particular field exists in the source data.
