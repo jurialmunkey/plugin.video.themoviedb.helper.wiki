@@ -2,6 +2,6 @@
 
 Welcome to the TMDbHelper wiki!
 
-TMDbHelper provides several tools to assist skinners with retrieving information from TMDb, OMDb and Trakt APIs.
+TMDbHelper provides movie, TV show, and person information from TMDb, additional ratings and artwork, and tools for Kodi skins. User lists, watched history, and other account features use the configured service providers.
 
 See the sidebar for details.

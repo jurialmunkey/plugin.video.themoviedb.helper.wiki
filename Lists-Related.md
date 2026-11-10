@@ -29,13 +29,15 @@ plugin://plugin.video.themoviedb.helper?info=similar&amp;tmdb_type=movie&amp;tmd
 
 ## Cast 
 ```
-plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348`
+plugin://plugin.video.themoviedb.helper?info=cast&amp;tmdb_type=movie&amp;tmdb_id=348
 ```
 
 | Param | Options |
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
-| `aggregate=` | Optional. By default cast will return main cast of current season. Use `aggregate=true` param to retrieve the full aggregated cast from all seasons and episodes. |
+
+Returns cast for the requested movie or TV show. For TV, pass `season` and optionally `episode` to retrieve credits for that season or episode. TV show and season credits are aggregated for the requested scope; `aggregate` is no longer a supported parameter.
+
 
 ## Crew 
 ```
@@ -46,7 +48,9 @@ plugin://plugin.video.themoviedb.helper?info=crew&amp;tmdb_type=movie&amp;tmdb_i
 | Param | Options |
 | :--- | :--- |
 | `tmdb_type=` | `movie` `tv` |
-| `aggregate=` | Optional. By default cast will return main crew of current season. Use `aggregate=true` param to retrieve the full aggregated crew from all seasons and episodes. |
+
+Returns crew for the requested movie or TV show. For TV, pass `season` and optionally `episode` to retrieve credits for that season or episode. TV show and season credits are aggregated for the requested scope; `aggregate` is no longer a supported parameter.
+
 
 ## Keywords 
 ```
@@ -141,7 +145,7 @@ plugin://plugin.video.themoviedb.helper?info=episode_thumbs&amp;tmdb_type=tv&amp
 
 ## Movies as Cast 
 ```
-plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp;tmdb_id=1100
+plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;tmdb_type=person&amp;tmdb_id=1100
 ```
 
 | Param | Options |
@@ -151,7 +155,7 @@ plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp
 
 ## TV as Cast 
 ```
-plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;type=person&amp;tmdb_id=1100
+plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=1100
 ```
 
 
@@ -161,7 +165,7 @@ plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;type=person&am
 
 ## Movies as Crew 
 ```
-plugin://plugin.video.themoviedb.helper?info=crew_in_movies&amp;type=person&amp;tmdb_id=1100
+plugin://plugin.video.themoviedb.helper?info=crew_in_movies&amp;tmdb_type=person&amp;tmdb_id=1100
 ```
 
 
@@ -172,7 +176,7 @@ plugin://plugin.video.themoviedb.helper?info=crew_in_movies&amp;type=person&amp;
 
 ## TV as Crew 
 ```
-plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;type=person&amp;tmdb_id=1100
+plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=1100
 ```
 
 
@@ -183,7 +187,7 @@ plugin://plugin.video.themoviedb.helper?info=crew_in_tvshows&amp;type=person&amp
 
 ## Person images 
 ```
-plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;tmdb_id=1100
+plugin://plugin.video.themoviedb.helper?info=images&amp;tmdb_type=person&amp;tmdb_id=1100
 ```
 
 
@@ -194,7 +198,7 @@ plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;tmdb_id=
 
 ## Collection (aka Set) 
 ```
-plugin://plugin.video.themoviedb.helper?info=collection&amp;type=collection&amp;tmdb_id=10
+plugin://plugin.video.themoviedb.helper?info=collection&amp;tmdb_type=collection&amp;tmdb_id=10
 ```
 
 | Param | Options |
@@ -204,7 +208,7 @@ plugin://plugin.video.themoviedb.helper?info=collection&amp;type=collection&amp;
 
 ## Recommended next item to watch. 
 ```
-plugin://plugin.video.themoviedb.helper?info=next_recommendation&amp;type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=4
+plugin://plugin.video.themoviedb.helper?info=next_recommendation&amp;tmdb_type=tv&amp;tmdb_id=48891&amp;season=2&amp;episode=4
 ```
 
 
@@ -218,7 +222,7 @@ Displays next episode for tvshow or next movie for collection. If there is no ne
 
 ## Search
 ```
-plugin://plugin.video.themoviedb.helper?info=search&amp;type=movie&amp;query=Alien
+plugin://plugin.video.themoviedb.helper?info=search&amp;tmdb_type=movie&amp;query=Alien
 ```
 
 | Param | Options |

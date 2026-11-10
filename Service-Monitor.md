@@ -189,8 +189,8 @@ RunScript(plugin.video.themoviedb.helper,blur_image=special://skin/extras/backgr
 ```
 $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]
 $INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage.Original)]
-$INFO[Container(99950).ListItem.Art(blurimage)
-$INFO[Container(99950).ListItem.Art(blurimage.original)
+$INFO[Container(99950).ListItem.Art(blurimage)]
+$INFO[Container(99950).ListItem.Art(blurimage.original)]
 ```
 Original contains the unblurred image to allow syncing of image change with blur
 

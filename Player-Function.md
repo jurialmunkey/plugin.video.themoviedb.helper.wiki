@@ -162,9 +162,9 @@ Many plugins expect the plugin:// URI to have a specific encoding. You can apply
 | {KEY_+} | replaces spaces with `+` and removes commas |
 | {KEY_-} | replaces spaces with `-` and removes commas |
 | {KEY_url} | url percent encode keys - spaces as `%20` |
-| {KEY_url+} | url percent encode keys - spaces as `%2B` i.e. `+` |
+| {KEY_url+} | url percent encode keys - spaces as `+`; literal plus signs as `%2B` |
 | {KEY_escaped} | double url percent encode keys - spaces as `%2520` |
-| {KEY_escaped+} | double url percent encode keys - spaces as `%252B` i.e. `+` |
+| {KEY_escaped+} | URL encode twice using plus encoding first - spaces as `%2B`; literal plus signs as `%252B` |
 | {KEY_filename} | removes invalid filename characters `< > : " / \ | ? *` |
 | {KEY_filename+} | removes invalid filename characters `< > : " / \ | ? *` - spaces as `+` |
 | {KEY_filename-} | removes invalid filename characters `< > : " / \ | ? *` - spaces as `-` |
@@ -172,7 +172,7 @@ Many plugins expect the plugin:// URI to have a specific encoding. You can apply
 
 The following keys can have encoding applied: `{name}` `{showname}` `{clearname}` `{tvshowtitle}` `{title}` `{thumbnail}` `{poster}` `{fanart}` `{originaltitle}` `{plot}` `{cast}` `{actors}`
 
-For instance `{plot}` can be substituted for `{plot_+}` `{plot_-}` `{plot_url}` `{plot_url+}` `{plot_escaped}` or `{plot_escape+}`
+For instance `{plot}` can be substituted for `{plot_+}` `{plot_-}` `{plot_url}` `{plot_url+}` `{plot_escaped}` or `{plot_escaped+}`
 
 
 ## Regex Substitutions
@@ -337,7 +337,7 @@ https://dl.icewarp.com/online_help/203030104.htm
 ## Calling Players via RunScript
 | Type | Path |
 | :--- | :--- |
-| Movie | `Runscript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
+| Movie | `Runscript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
 | Episode | `Runscript(plugin.video.themoviedb.helper,play=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
 
 Optional params to help identify the item to play
@@ -348,7 +348,7 @@ By default the play function will attempt to play using the default player setti
 Alternatively, you can play using a specific player with `play_using=` instead of play:
 | Type | Path |
 | :--- | :--- |
-| Movie | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)]),imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
+| Movie | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=movie,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],imdb_id=$INFO[ListItem.UniqueID(imdb)])` |
 | Episode | `Runscript(plugin.video.themoviedb.helper,play_using=youtube.json,tmdb_type=tv,query=$INFO[ListItem.TVShowTitle],ep_year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])` |
 
 The `play_using` function will use the `play_episode|movie` method of the player. You can use the `search_episode|movie` methods by adding `mode=search` param.

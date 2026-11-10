@@ -6,7 +6,7 @@ Dates are matched in the local timezone. Supply at least one of `day`, `month`, 
 
 | Parameter | Description |
 | :--- | :--- |
-| `type` | Required. Use `movie` for movies, `tv` for TV shows, or `both` for movies and TV shows. |
+| `tmdb_type` | Required. Use `movie` for movies, `tv` for TV shows, or `both` for movies and TV shows. |
 | `year` | Four-digit year from `1000` to `9999`, e.g. `2026`. Use `0` for the current year, `-1` for last year, etc. |
 | `month` | Number from `1` to `12`, three-letter English abbreviation, or full English month name, e.g. `10`, `Oct`, or `October`. Names are case insensitive. Use `0` for the current month, `-1` for last month, etc. Relative months also select the resulting year. |
 | `day` | Number from `1` to `31` for day-of-month, or a three-letter/full English weekday name, e.g. `28`, `Wed`, or `Wednesday`. Names are case insensitive. Numeric `3` means the third day of the month, not Wednesday. Use `0` for today, `-1` for yesterday, etc. Relative days also select the resulting month and year. |
@@ -16,16 +16,16 @@ Dates are matched in the local timezone. Supply at least one of `day`, `month`, 
 
 | Selection | Path |
 | :--- | :--- |
-| TV shows watched in 2026 | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;year=2026` |
-| TV shows watched in any October | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;month=Oct` |
-| TV shows watched in October 2026 | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;month=Oct&amp;year=2026` |
-| TV shows watched on any Wednesday | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;day=Wed` |
-| TV shows watched on Wednesdays in any October | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;month=Oct&amp;day=Wed` |
-| TV shows watched on Wednesdays in October 2026 | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;month=Oct&amp;day=Wed&amp;year=2026` |
-| Movies watched on October 28, 2026, sorted by title | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=movie&amp;day=28&amp;month=10&amp;year=2026&amp;sort_by=title&amp;sort_how=asc` |
-| TV shows watched this month | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;month=0` |
-| TV shows watched last month | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=tv&amp;month=-1` |
-| Movies watched yesterday | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;type=movie&amp;day=-1` |
+| TV shows watched in 2026 | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;year=2026` |
+| TV shows watched in any October | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;month=Oct` |
+| TV shows watched in October 2026 | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;month=Oct&amp;year=2026` |
+| TV shows watched on any Wednesday | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;day=Wed` |
+| TV shows watched on Wednesdays in any October | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;month=Oct&amp;day=Wed` |
+| TV shows watched on Wednesdays in October 2026 | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;month=Oct&amp;day=Wed&amp;year=2026` |
+| Movies watched on October 28, 2026, sorted by title | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=movie&amp;day=28&amp;month=10&amp;year=2026&amp;sort_by=title&amp;sort_how=asc` |
+| TV shows watched this month | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;month=0` |
+| TV shows watched last month | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=tv&amp;month=-1` |
+| Movies watched yesterday | `plugin://plugin.video.themoviedb.helper?info=sync_watchedon&amp;tmdb_type=movie&amp;day=-1` |
 
 Relative values use one snapshot of today's local date and carry into other components. For example, on January 1, 2026, `month=-1` selects December 2025 and `day=-1` selects December 31, 2025. `month=Oct` alone continues to select Octobers across all years.
 

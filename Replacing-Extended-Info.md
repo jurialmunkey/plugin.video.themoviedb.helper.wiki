@@ -95,7 +95,7 @@ String.IsEqual(ListItem.Property(tmdb_type),person)
 
 Since Kodi doesn't have a DialogPersonInfo, the DialogVideoInfo dialog will be used to display information about people. Your skin will need to modify the video info dialog to show relevant info for people. One of the above conditions can be used for this purpose.
 
-Note that `type` params (and all variations such as `item.type`) are depreciated in v5+ to be replaced with the more specific `tmdb_type` naming. In v6+ the depreciated `type` param will be removed entirely. This change is to avoid namespace clashes with the python function name `type`
+The legacy `type` parameter and property names such as `item.type` are deprecated. Use `tmdb_type` and `item.tmdb_type` instead. The `type` parameter is still accepted for compatibility in v6 and will be removed in v7. The more specific name avoids clashes with the Python built-in `type`.
 
 ## Closing the window manager and info dialog
 

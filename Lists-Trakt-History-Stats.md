@@ -1,22 +1,22 @@
-## Trakt History Stats
+## History Stats
 
 TMDbHelper provides a stats list with one item per day or calendar month. These items are useful for displaying watched counts in a widget or a Custom Skin Window, including charts using the count and percentage properties.
 
-The list uses synced watched data from the History source selected in TMDbHelper's sync settings. Authenticate your Trakt account, or configure your MDbList account if using MDbList as the source.
+The list uses synced watched data from the History source selected in TMDbHelper's Sync settings. Configure the selected provider before using the list. The legacy `trakt_history_stats` URL remains an alias for `sync_history_stats` and uses the same selected source.
 
 | Examples | Path |
 | :--- | :--- |
-| Movies watched over the last 30 days | `plugin://plugin.video.themoviedb.helper?info=trakt_history_stats&amp;type=movie` |
-| Episodes watched over the last 7 days | `plugin://plugin.video.themoviedb.helper?info=trakt_history_stats&amp;type=tv&amp;days=7` |
-| Movies and episodes watched over the last 30 days | `plugin://plugin.video.themoviedb.helper?info=trakt_history_stats&amp;type=both&amp;days=30` |
-| Movies and episodes watched per month over the last 12 months | `plugin://plugin.video.themoviedb.helper?info=trakt_history_stats&amp;type=both&amp;period=month&amp;months=12` |
-| Episodes watched per month over the last 6 months, oldest first | `plugin://plugin.video.themoviedb.helper?info=trakt_history_stats&amp;type=tv&amp;period=month&amp;months=6&amp;sort_how=asc` |
+| Movies watched over the last 30 days | `plugin://plugin.video.themoviedb.helper?info=sync_history_stats&amp;tmdb_type=movie` |
+| Episodes watched over the last 7 days | `plugin://plugin.video.themoviedb.helper?info=sync_history_stats&amp;tmdb_type=tv&amp;days=7` |
+| Movies and episodes watched over the last 30 days | `plugin://plugin.video.themoviedb.helper?info=sync_history_stats&amp;tmdb_type=both&amp;days=30` |
+| Movies and episodes watched per month over the last 12 months | `plugin://plugin.video.themoviedb.helper?info=sync_history_stats&amp;tmdb_type=both&amp;period=month&amp;months=12` |
+| Episodes watched per month over the last 6 months, oldest first | `plugin://plugin.video.themoviedb.helper?info=sync_history_stats&amp;tmdb_type=tv&amp;period=month&amp;months=6&amp;sort_how=asc` |
 
 ## Available Parameters
 
 | Param | Description |
 | :--- | :--- |
-| `&amp;type=` | Type of item. Required! Use `movie` for movies, `tv` for episodes, or `both` to combine movies and episodes. TV show and season counts are not added to episode counts. |
+| `&amp;tmdb_type=` | Type of item. Required! Use `movie` for movies, `tv` for episodes, or `both` to combine movies and episodes. TV show and season counts are not added to episode counts. |
 | `&amp;period=` | Use `day` for daily counts (default) or `month` for monthly counts. |
 | `&amp;days=` | Number of days to include for `period=day`, including today. Default is `30`. Use a positive integer e.g. `days=7` includes today and the previous six days. Ignored for monthly lists. |
 | `&amp;months=` | Number of calendar months to include for `period=month`, including the current month. Default is `12`. Use a positive integer e.g. `months=3` includes the current month and the previous two months. Ignored for daily lists. |

@@ -30,9 +30,9 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Cast | List of Cast Members |
 | ListItem.Director | List of Directors |
 | ListItem.Writer | List of Writers |
-| ListItem.PlayCount | Playcount (Trakt) |
-| ListItem.Overlay | Watched Indicator (Trakt) |
-| ListItem.LastPlayed | Last Played Date (Trakt) |
+| ListItem.PlayCount | Playcount from synced history or the Kodi library |
+| ListItem.Overlay | Watched indicator from synced history or the Kodi library |
+| ListItem.LastPlayed | Last played date from synced history or the Kodi library |
 | ListItem.Property(Param.Info) | The value of the `info=` param key in Container.FolderPath. Works with other params. Replace `Info` with desired param |
 | ListItem.Property(TMDb_ID) | TMDb ID |
 | ListItem.Property(IMDb_ID) | IMDb ID |
@@ -144,7 +144,7 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Network.X.Name) | Name of Network at X position. Note for TV Shows `Studio.X` properties contain only Production Studios. Use `Network.X` properties to retrieve TV Networks. |
 | ListItem.Property(Network.X.Icon) | Icon of Network at X position |
 | ListItem.Property(Network.X.TMDb_ID) | TMDb_ID of Network at X position |
-| ListItem.Property(UnWatchedEpisodes) | Number of Episodes Remaining (Trakt) |
+| ListItem.Property(UnWatchedEpisodes) | Number of episodes remaining, based on synced history or Kodi library details |
 
 ### Person Specific
 | InfoLabel | Description |
@@ -153,25 +153,21 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Age) | Age |
 | ListItem.Property(Birthday) | Date of Birth |
 | ListItem.Property(Deathday) | Date of Death |
-| ListItem.Property(Character) | Character Person is Known For |
+| ListItem.Property(Character) | Character in a cast entry, when supplied by the source list |
 | ListItem.Property(Department) | Department Most Commonly Associated With Person |
-| ListItem.Property(Job) | Job Most Commonly Associated With Person |
-| ListItem.Property(Known_For) | List of Title Person is Known For |
-| ListItem.Property(Role) | Role Person is Known For |
+| ListItem.Property(Job) | Job in a crew entry, when supplied by the source list |
+| ListItem.Property(Role) | Role in a cast or crew entry, when supplied by the source list |
 | ListItem.Property(Born) | Place Person Was Born |
 | ListItem.Property(Gender) | Gender |
 | ListItem.Property(Aliases) | Other Names Person is Known By |
-| ListItem.Property(Known_For.X.Title) | Title of Known For Item at X Position. Also accepts TMDb_ID, Rating, TMDb_Type in place of Title. |
-| ListItem.Property(Movie.Cast.X.Title) | Title of Movie person starred in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Character in place of Title. |
-| ListItem.Property(Movie.Crew.X.Title) | Title of Movie person crewed in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Department, Job in place of Title. |
-| ListItem.Property(TVShow.Cast.X.Title) | Title of TVShow person starred in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Character, Episodes in place of Title. |
-| ListItem.Property(TVShow.Crew.X.Title) | Title of TVShow person crewed in at X position. Also accepts TMDb_ID, Rating, Votes, Plot, Premiered, Poster, Fanart, Department, Job, Episodes in place of Title. |
+| ListItem.Property(Movie.Cast.X.Title) | Title of Movie person starred in at X position. Also accepts TMDb_ID, Role, Character, Year, Premiered, Status in place of Title. |
+| ListItem.Property(Movie.Crew.X.Title) | Title of Movie person crewed in at X position. Also accepts TMDb_ID, Role, Job, Department, Year, Premiered, Status in place of Title. |
+| ListItem.Property(TVShow.Cast.X.Title) | Title of TVShow person starred in at X position. Also accepts TMDb_ID, Role, Character, Year, Premiered, Status in place of Title. |
+| ListItem.Property(TVShow.Crew.X.Title) | Title of TVShow person crewed in at X position. Also accepts TMDb_ID, Role, Job, Department, Year, Premiered, Status in place of Title. |
 | ListItem.Property(numitems.tmdb.movies.cast) | Number of credited movies as a cast member |
 | ListItem.Property(numitems.tmdb.movies.crew) | Number of credited movies as a crew member |
-| ListItem.Property(numitems.tmdb.movies.total) | Number of credited movies in total |
 | ListItem.Property(numitems.tmdb.tvshows.cast) | Number of credited tvshows as a cast member |
 | ListItem.Property(numitems.tmdb.tvshows.crew) | Number of credited tvshows as a crew member |
-| ListItem.Property(numitems.tmdb.tvshows.total) | Number of credited tvshows in total |
 
 ### Movie Set Specific
 | InfoLabel | Description |
@@ -184,9 +180,6 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Property(Set.X.Year) | Year of Movie at X Position in Set |
 | ListItem.Property(Set.X.Rating) | Rating of Movie at X Position in Set |
 | ListItem.Property(Set.X.Votes) | Votes of Movie at X Position in Set |
-| ListItem.Property(Set.X.Poster) | Poster of Movie at X Position in Set |
-| ListItem.Property(Set.X.Fanart) | Fanart of Movie at X Position in Set |
-| ListItem.Property(Set.X.Genre) | Genres of Movie at X Position in Set |
 | ListItem.Property(Set.Year.First) | Year of First Movie in Set |
 | ListItem.Property(Set.Year.Last) | Year of Last Movie in Set |
 | ListItem.Property(Set.Years) | Earliest and Latest Years |
@@ -197,31 +190,33 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 
 ### Ratings Specific
 
+Ratings and award-summary fields depend on the enabled ratings providers and their available data. Configure providers and their priority under Services > Ratings in TMDbHelper settings. Higher-priority providers take precedence when they supply the same field; lower-priority providers can fill missing fields. A rating property's name identifies the rating service, which may differ from the provider that retrieves it. TVDb award breakdowns are read from TMDbHelper's bundled awards database.
+
 | InfoLabel | Description |
 | :--- | :--- |
-| ListItem.Property(Awards) | Oscars and Other Awards/Nominations (OMDb) |
-| ListItem.Property(Oscar_Wins) | Number of Oscar wins (OMDb) |
-| ListItem.Property(Oscar_Nominations) | Number of Oscar nominations (OMDb) |
-| ListItem.Property(Award_Wins) | Number of other award wins (OMDb) |
-| ListItem.Property(Award_Nominations) | Number of other award nominations (OMDb) |
+| ListItem.Property(Awards) | Oscars and Other Awards/Nominations |
+| ListItem.Property(Oscar_Wins) | Number of Oscar wins |
+| ListItem.Property(Oscar_Nominations) | Number of Oscar nominations |
+| ListItem.Property(Award_Wins) | Number of other award wins |
+| ListItem.Property(Award_Nominations) | Number of other award nominations |
 | ListItem.Property(TMDb_Rating) | TMDb Rating |
 | ListItem.Property(TMDb_Votes) | TMDb Votes |
-| ListItem.Property(Trakt_Rating) | Trakt Rating (Trakt) |
-| ListItem.Property(Trakt_Votes) | Trakt Votes (Trakt) |
-| ListItem.Property(Metacritic_Rating) | Metacritic Rating (OMDb) |
-| ListItem.Property(IMDb_Rating) | IMDb_Rating (OMDb) |
-| ListItem.Property(IMDb_Votes) | IMDb_Votes (OMDb) |
-| ListItem.Property(RottenTomatoes_Rating) | RottenTomatoes_Rating (OMDb) |
-| ListItem.Property(RottenTomatoes_Image) | RottenTomatoes_Image (OMDb) |
-| ListItem.Property(RottenTomatoes_ReviewsTotal) | RottenTomatoes_ReviewsTotal (OMDb) |
-| ListItem.Property(RottenTomatoes_ReviewsFresh) | RottenTomatoes_ReviewsFresh (OMDb) |
-| ListItem.Property(RottenTomatoes_ReviewsRotten) | RottenTomatoes_ReviewsRotten (OMDb) |
-| ListItem.Property(RottenTomatoes_Consensus) | RottenTomatoes_Consensus (OMDb) |
-| ListItem.Property(RottenTomatoes_UserMeter) | RottenTomatoes_UserMeter (OMDb) |
-| ListItem.Property(RottenTomatoes_UserReviews) | RottenTomatoes_UserReviews (OMDb) |
-| ListItem.Property(emmy_wins) | Emmy Wins (OMDb) |
-| ListItem.Property(emmy_nominations) | Emmy Nominations (OMDb) |
-| ListItem.Property(top250) | IMDb Top250 Position (IMDb via Trakt list) |
+| ListItem.Property(Trakt_Rating) | Trakt Rating |
+| ListItem.Property(Trakt_Votes) | Trakt Votes |
+| ListItem.Property(Metacritic_Rating) | Metacritic Rating |
+| ListItem.Property(IMDb_Rating) | IMDb_Rating |
+| ListItem.Property(IMDb_Votes) | IMDb_Votes |
+| ListItem.Property(RottenTomatoes_Rating) | RottenTomatoes_Rating |
+| ListItem.Property(RottenTomatoes_Image) | RottenTomatoes_Image |
+| ListItem.Property(RottenTomatoes_ReviewsTotal) | RottenTomatoes_ReviewsTotal |
+| ListItem.Property(RottenTomatoes_ReviewsFresh) | RottenTomatoes_ReviewsFresh |
+| ListItem.Property(RottenTomatoes_ReviewsRotten) | RottenTomatoes_ReviewsRotten |
+| ListItem.Property(RottenTomatoes_Consensus) | RottenTomatoes_Consensus |
+| ListItem.Property(RottenTomatoes_UserMeter) | RottenTomatoes_UserMeter |
+| ListItem.Property(RottenTomatoes_UserReviews) | RottenTomatoes_UserReviews |
+| ListItem.Property(emmy_wins) | Emmy Wins |
+| ListItem.Property(emmy_nominations) | Emmy Nominations |
+| ListItem.Property(top250) | IMDb Top250 position from the first enabled provider in priority order that supplies the list |
 | ListItem.Property(total_awards_won) | Total Awards Won (TVDb) |
 | ListItem.Property(awards_won) | Separated `/` list of Awards Won (TVDb) |
 | ListItem.Property(awards_won_cr) | Separated '[CR]' list of Awards Won (TVDb) |
@@ -250,8 +245,8 @@ Supports: [Lookup Parameters](https://github.com/jurialmunkey/plugin.video.themo
 | ListItem.Art(Poster) | Poster |
 | ListItem.Art(Fanart) | Fanart |
 | ListItem.Art(ClearArt) | ClearArt (Fanart.tv) |
-| ListItem.Art(ClearLogo) | Clearlogo (Fanart.tv) |
-| ListItem.Art(Landscape) | Landscape (Fanart.tv) |
+| ListItem.Art(ClearLogo) | Clearlogo (TMDb or Fanart.tv) |
+| ListItem.Art(Landscape) | Landscape (TMDb or Fanart.tv) |
 | ListItem.Art(Banner) | Banner (Fanart.tv) |
 
 

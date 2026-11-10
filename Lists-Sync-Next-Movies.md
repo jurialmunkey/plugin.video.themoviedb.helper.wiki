@@ -6,7 +6,7 @@ The list is available in the Movies menu under the same group as Your Next
 Episodes and In-Progress.
 
 ```text
-plugin://plugin.video.themoviedb.helper?info=sync_nextmovies&type=movie
+plugin://plugin.video.themoviedb.helper?info=sync_nextmovies&tmdb_type=movie
 ```
 
 Collections are ordered by their most recent synced watch activity. Each
@@ -14,7 +14,7 @@ collection contributes at most one movie, and duplicate movie recommendations
 are combined. `page` starts at 1 and uses the normal sync-list page size.
 
 Movie [Currently Watching](Lists-Sync-Currently-Watching) combines these
-recommendations with in-progress movies. Its `type=both` version keeps the
+recommendations with in-progress movies. Its `tmdb_type=both` version keeps the
 existing TV and paused-movie behavior without collection recommendations.
 
 ### Viewing order and resets
@@ -72,8 +72,8 @@ at most five detail attempts, paced at one per second. Progress, retry dates and
 daily usage survive addon and Kodi restarts. Unused budget does not accumulate.
 Daily export downloads are separate from the detail-request budget.
 
-Settings under General control background updates and the daily request limit
-(Advanced level). Refresh intervals are one month for a latest release under
+Settings under Lists > Next movies control background updates and the daily
+request limit (Advanced level). Refresh intervals are one month for a latest release under
 four years old, three months for four to under eight years, six months for eight
 to under sixteen years, and twelve months thereafter. Collections with upcoming
 or undated movies, or no members, use the monthly interval. Unavailable IDs are
